@@ -1,0 +1,350 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head id="Head1"><meta charset="utf-8" /><title>
+	SMV -- Superintendencia del Mercado de Valores -- Información Financiera
+</title><script src="/SIMV/Scripts/modernizr-2.6.2.js"></script>
+<link href="/SIMV/Content/bootstrap.css" rel="stylesheet"/>
+<link href="/SIMV/Content/Site.css" rel="stylesheet"/>
+<link href="/SIMV/Content/languages.min.css" rel="stylesheet"/>
+<link href="/SIMV/Content/bootstrap-datepicker.css" rel="stylesheet"/>
+<link href="/SIMV/Content/social-share/css/social-share-kit.css" rel="stylesheet"/>
+<link href="/SIMV/Content/jquery.bxslider.css" rel="stylesheet"/>
+<link href="/SIMV/Content/animate.css" rel="stylesheet"/>
+<link href="/SIMV/Content/font-awesome-4.7.0/css/font-awesome.css" rel="stylesheet"/>
+<meta name="description" content="Portal de la Superintendencia del Mercado de Valores" /><meta name="keywords" content="conasev, peru, mercado de valores" /><link rel="shortcut icon" type="image/png" href="img/favicons/favicon.png" /><link rel="icon" type="image/png" href="img/favicons/favicon.png" /><link href="css/css.css" rel="stylesheet" type="text/css" /><link href="css/estilos_ad.css" rel="stylesheet" type="text/css" />
+    <script src="../js/jquery-1.4.2.min.js" type="text/javascript"></script>
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+            $('#lnkBalance').click(function () {
+                $('#hdnFlagReporte').val(0);
+             });
+
+            $('#lnkEstadoGP').click(function () {
+                $('#hdnFlagReporte').val(1);
+            });
+
+            $('#lnkEstadoPatrimonio').click(function () {
+                $('#hdnFlagReporte').val(2);
+            });
+
+            $('#lnkEstadoFlujo').click(function () {
+                $('#hdnFlagReporte').val(3);
+            }); //ResultadosIntegrales
+
+            $('#lnkResultadosIntegrales').click(function () {
+                $('#hdnFlagReporte').val(4);
+            });
+
+            $('#lnktbnFirmates').click(function () {
+                $('#hdnFlagReporte').val(5);
+              });
+        });
+
+        function AplyVisibleTabs(t1, t2, t3, t4, t5) {
+            if (t1 == 0)
+                $("#home").hide();
+            if (t2 == 0)
+                $("#menu1").hide();
+            if (t3 == 0)
+                $("#menu2").hide();
+            if (t4 == 0)
+                $("#menu3").hide();
+            if (t5 == 0)
+                $("#menu4").hide();
+        }
+    </script>
+
+
+
+</head>
+
+
+<body>
+    <!-- Google Tag Manager -->
+    <noscript>
+        <iframe src="//www.googletagmanager.com/ns.html?id=GTM-WG7KF7"
+            height="0" width="0" style="display: none; visibility: hidden"></iframe>
+    </noscript>
+    <script> (function (w, d, s, l, i) {
+     w[l] = w[l] || []; w[l].push({
+         'gtm.start':
+         new Date().getTime(), event: 'gtm.js'
+     }); var f = d.getElementsByTagName(s)[0],
+     j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+     '//www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+ })(window, document, 'script', 'dataLayer', 'GTM-WG7KF7');</script>
+    <!-- End Google Tag Manager -->
+
+    <form method="post" action="./Frm_DetalleInfoFinanciera.aspx?data=85736E1D83232F6011796F85BE8D8D4CC418A9C9B1AE44D495181C5B4106D19656701DB32EC1EFEF821758AD1A623E5671B1DCC330EC473411B74D340DEDD327639EA75B595ED5497BEE55E388D9E98530BBE7BD168DBC519370FD98E2CFBAE28A1393F47B5E66F3D52C0CBA496C633E20093B5F1DCE9F415A9B88650BD99B33" id="form1">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="/wEPDwUKLTU4MzI4Mjc2Mg9kFgICAw9kFhACCA88KwARAQwUKwAAZAIMDzwrABEBDBQrAABkAg0PZBYCAgcPPCsAEQEMFCsAAGQCEQ88KwARAQwUKwAAZAIVDzwrABEBDBQrAABkAhkPPCsAEQIBEBYAFgAWAAwUKwAAZAIaDw8WAh4HVmlzaWJsZWhkZAIbDw8WBB4EVGV4dGUfAGhkZBgGBQxncmRGaXJtYW50ZXMPZ2QFDmdyZEVzdGFkb0ZsdWpvD2dkBQtncmRFc3RhZG9HUA9nZAURZ3JkQmFsYW5jZUdlbmVyYWwPZ2QFF2dyZEVzdGFkb1BhdHJpbW9uaW9OZXRvD2dkBQ1ncmRJbnRlZ3JhbGVzD2dkhgzJjwbk3slB7jGtE19ABMamURnZioG11+/d7IjTpVk=" />
+
+
+<script src="/SIMV/bundles/MsAjaxJs?v=c42ygB2U07n37m_Sfa8ZbLGVu4Rr2gsBo7MvUEnJeZ81" type="text/javascript"></script>
+<script type="text/javascript">
+//<![CDATA[
+if (typeof(Sys) === 'undefined') throw new Error('ASP.NET Ajax client-side framework failed to load.');
+//]]>
+</script>
+
+<script src="Scripts/jquery-1.10.2.js" type="text/javascript"></script>
+<script src="Scripts/bootstrap.js" type="text/javascript"></script>
+<script src="Scripts/respond.js" type="text/javascript"></script>
+<script src="Scripts/bootstrap-datepicker.js" type="text/javascript"></script>
+<script src="Scripts/bootstrap-datepicker.es.min.js" type="text/javascript"></script>
+<script src="/SIMV/bundles/WebFormsJs?v=AAyiAYwMfvmwjNSBfIMrBAqfU5exDukMVhrRuZ-PDU01" type="text/javascript"></script>
+<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="CD6283CF" />
+<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="/wEdAARmn25OKkrregUs50jjY+Hh8rpP/TAY+IQXyd9V+EAHz9CrQLdaSqJbcpmmnL4yjgvScR1W5DvKqTSDI1iUVZ8muy3ewjhATInMe41Utid3sk9u9hNBU/ClFHdIRL5xlQI=" />
+        
+        
+
+        <script type="text/javascript">
+            function setCookie(c_name, value, exdays) {
+                var exdate = new Date();
+                exdate.setDate(exdate.getDate() + exdays);
+                var c_value = escape(value) + ((exdays == null) ? "" : "; expires=" + exdate.toUTCString());
+                document.cookie = c_name + "=" + c_value;
+            }
+        </script>
+        <style type="text/css">
+            .contenedor_centrado td {
+                font-size: 10px;
+                margin-left: 15px;
+            }
+            .Ocultar {
+                display: none !important;
+            }
+        </style>
+        <nav id="navegador_vistaprevia">
+            <section class="derecha">
+                <a id="cbPDF" title="Exportar a PDF" class="boton " href="javascript:__doPostBack(&#39;cbPDF&#39;,&#39;&#39;)">
+                <img src="Content/images/pdf.png" width="16px" height="16px" alt="Exportar a PDF"  class="icon" id="Ipdf"  />
+                </a>
+                <a id="cbExcel" title="Exportar a EXCEL" class="boton " href="javascript:__doPostBack(&#39;cbExcel&#39;,&#39;&#39;)">
+                <img  src="Content/images/excel.png" width="16px" height="16px" alt="Exportar a EXCEL" class="icon" id="Iexcel" />
+                </a>
+                
+            </section>
+        </nav>
+         <input type="hidden" name="hdnFlagReporte" id="hdnFlagReporte" />
+        <div id="print_area">
+            <table class="contenedor_infodetalle">
+                <tr>
+                    <td>
+                        
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <ul class="nav nav-pills">
+                            <li class="active "><a id="lnkBalance" data-toggle="pill" href="#home"></a></li>
+                            <li class=" "><a id="lnkEstadoGP" data-toggle="pill" href="#menu1"></a></li>
+                            <li class=" "><a id="lnkEstadoPatrimonio" data-toggle="pill" href="#menu2"></a></li>
+                            <li class=" "><a id="lnkEstadoFlujo" data-toggle="pill" href="#menu3"></a></li>
+                            <li class=" "><a id="lnkResultadosIntegrales" data-toggle="pill" href="#menu4"></a></li>
+                            <li class=" "><a id="lnktbnFirmates" data-toggle="pill" href="#menu5"></a></li>
+                        </ul>
+
+                        <div class="tab-content">
+                            <div id="home" class="tab-pane fade in active">
+                                <table class="contenedor_centrado">
+                                    <tr>
+                                        <td>
+                                            <br />
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="grid_cabecera_info">
+                                            <span id="lblEmpresa"></span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="grid_cabecera_info2">
+                                            <span id="lblEstados">ESTADOS FINANCIEROS</span>
+                                            |
+                                    <span id="lblTrimestre"></span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div>
+
+</div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                            <div id="menu1" class="tab-pane fade in ">
+                                <table class="contenedor_centrado">
+                                    <tr>
+                                        <td>
+                                            <br />
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="grid_cabecera_info">
+                                            <span id="lblEmpresa01"></span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="grid_cabecera_info2">
+                                            <span id="lblEstados01">ESTADOS FINANCIEROS</span>
+                                            |
+                                    <span id="lblBimestre01"></span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div>
+
+</div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                            <div id="menu2" class="tab-pane fade in ">
+                                <div id="tblgrdEstadoPatrimonioNeto">
+                                    <table class="contenedor_centrado">
+                                        <tr>
+                                            <td>
+                                                <br />
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="background: #6b8fb3; color: #ffffff; text-align: left; vertical-align: middle; font-weight: bold; height: 22px; font-size: 12px; font-family: Arial, Helvetica, sans-serif; padding-left: 5px;">
+                                                <span id="lblEmpresa02"></span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="background: #96afc9; color: #ffffff; text-align: left; vertical-align: middle; font-weight: bold; height: 22px; font-size: 12px; font-family: Arial, Helvetica, sans-serif; padding-left: 5px;">
+                                                <span id="lblEstados02">ESTADOS FINANCIEROS</span>
+                                                |
+                                        <span id="lblBimestre02"></span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div>
+
+</div>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div id="menu3" class="tab-pane fade in ">
+                                <table class="contenedor_centrado">
+                                    <tr>
+                                        <td>
+                                            <br />
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="grid_cabecera_info">
+                                            <span id="lblEmpresa03"></span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="grid_cabecera_info2">
+                                            <span id="lblEstados03">ESTADOS FINANCIEROS</span>
+                                            |
+                                        <span id="lblBimestre03"></span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div>
+
+</div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                            <div id="menu4" class="tab-pane fade in ">
+                                <table class="contenedor_centrado">
+                                    <tr>
+                                        <td>
+                                            <br />
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="grid_cabecera_info">
+                                            <span id="lblEmpresa04"></span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="grid_cabecera_info2">
+                                            <span id="lblEstados04">ESTADOS FINANCIEROS</span>
+                                            |
+                                        <span id="lblBimestre04"></span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div>
+
+</div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                            <div id="menu5" class="tab-pane fade in ">
+                                <table class="contenedor_centrado">
+                                    <tr>
+                                        <td>
+                                            <br />
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="grid_cabecera_info">
+                                            <span id="Label1"></span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="grid_cabecera_info2">
+                                            <span id="Label2">ESTADOS FINANCIEROS</span>
+                                            <span id="Label3"></span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div>
+
+</div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="derecha">
+                        <br />
+                        <b>
+                            
+                        </b>
+                        <br />
+                        
+                        <br />
+                        <br />
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </form>
+    <style type="text/css">
+        .contenedor_centrado td {
+            font-size: 10px;
+        }
+    </style>
+</body>
+</html>
