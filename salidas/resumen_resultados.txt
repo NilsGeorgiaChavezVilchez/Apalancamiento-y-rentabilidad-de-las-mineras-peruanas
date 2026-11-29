@@ -1,0 +1,15 @@
+RESUMEN DE RESULTADOS CLAVE (generado por 04_analisis.py)
+
+Muestra: 1489 observaciones, 17 empresas, 2000T1-2025T4; regresión base con 1457 observaciones.
+Varianza de ln(ROE): margen 66.6 %, rotación 26.9 %, multiplicador 6.4 %.
+Hausman = 37.91 (p = 0.0000); F efectos de empresa = 32.28; LM = 2479.61.
+Diagnóstico: Wald = 912.1, Wooldridge F = 35.34, Pesaran CD = 8.60 (todas p < 0.05 si así lo indica la tabla 12).
+EF Driscoll-Kraay - Deuda / patrimonio: -0.446 (e.e. 0.513, p = 0.3843)
+EF Driscoll-Kraay - ln(precio del cobre): 7.556 (e.e. 1.208, p = 0.0000)
+EF Driscoll-Kraay - ln(activos): -3.800 (e.e. 0.673, p = 0.0000)
+EF Driscoll-Kraay - Tipo de cambio: -0.338 (e.e. 1.374, p = 0.8059)
+Granger: deuda -> ROE p = 0.2360; ROE -> deuda p = 0.0001
+EF-VI: deuda = 1.920 (p = 0.0951); F primera etapa = 201.0; Wu-Hausman p = 0.0000; Sargan p = 0.0064
+Anderson-Hsiao: persistencia ROE = 0.313; cobre = 11.626
+Cobre +10 % -> ROE +0.72 p.p.
+Monte Carlo 2026T4: ROE panel mediano 7.42 %, IC90 [-2.18; 16.98], P(ROE<0) = 10.1 %
