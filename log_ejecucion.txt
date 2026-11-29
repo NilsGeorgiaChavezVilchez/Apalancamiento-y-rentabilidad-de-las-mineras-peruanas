@@ -2619,3 +2619,33 @@
 2026-11-26 19:12:55,859 | 04_analisis | Bootstrap por bloques de empresa: 1000 réplicas válidas de 1000
 2026-11-26 19:12:55,905 | 04_analisis | Monte Carlo: 10000 trayectorias, semilla 493; cobre: mu=0.0177, sigma=0.1215; P(ROE panel < 0) = 10.1 %
 2026-11-26 19:13:01,782 | 04_analisis | 14 tablas (CSV y LaTeX), detalle_modelos.txt y 11 figuras guardadas en /salidas
+2026-11-28 11:54:45,833 | 04_analisis | Procesado leído: 1489 filas, 17 empresas
+2026-11-28 11:54:45,865 | 04_analisis | Muestra de estimación: 1457 observaciones
+2026-11-28 11:54:46,164 | 04_analisis | Identidad DuPont: error máximo absoluto = 1.38e-03
+2026-11-28 11:54:46,200 | 04_analisis | Descomposición de varianza DuPont (N=1171): {'Total (%)': {'Margen neto': 66.64, 'Rotación': 26.93, 'Multiplicador': 6.43, 'Suma': 100.0}, 'Dentro de cada empresa (%)': {'Margen neto': 78.86, 'Rotación': 19.45, 'Multiplicador': 1.69, 'Suma': 100.0}}
+2026-11-28 11:54:47,221 | 04_analisis | F=32.28 (p=0.0000); LM=2479.61 (p=0.0000); Hausman=37.91 (p=0.0000)
+2026-11-28 11:54:47,405 | 04_analisis | Wald=912.1 (p=0.0000); Wooldridge F=35.34 (p=0.0000); CD=8.60 (p=0.0000); JB=794.1
+2026-11-28 11:55:19,323 | 04_analisis | Bootstrap por bloques de empresa: 1000 réplicas válidas de 1000
+2026-11-28 11:55:19,361 | 04_analisis | Monte Carlo: 10000 trayectorias, semilla 493; cobre: mu=0.0177, sigma=0.1215; P(ROE panel < 0) = 10.1 %
+2026-11-28 11:55:24,218 | 04_analisis | 14 tablas (CSV y LaTeX), detalle_modelos.txt y 11 figuras guardadas en /salidas
+2026-11-28 22:01:35,901 | 04_analisis | Procesado leído: 1489 filas, 17 empresas
+2026-11-28 22:01:35,939 | 04_analisis | Muestra de estimación: 1457 observaciones
+2026-11-28 22:01:36,109 | 04_analisis | Auditoría: duplicados=0, desvío contable máx=0.0000 %
+2026-11-28 22:01:36,147 | 04_analisis | Identidad DuPont: error máximo absoluto = 1.38e-03
+2026-11-28 22:01:36,279 | 04_analisis | Descomposición de varianza DuPont (N=1171): {'Total (%)': {'Margen neto': 66.64, 'Rotación': 26.93, 'Multiplicador': 6.43, 'Suma': 100.0}, 'Dentro de cada empresa (%)': {'Margen neto': 78.86, 'Rotación': 19.45, 'Multiplicador': 1.69, 'Suma': 100.0}}
+2026-11-28 22:01:37,067 | 04_analisis | F=32.28 (p=0.0000); LM=2479.61 (p=0.0000); Hausman=37.91 (p=0.0000)
+2026-11-28 22:01:37,477 | 04_analisis | Wald=912.1 (p=0.0000); Wooldridge F=35.34 (p=0.0000); CD=8.60 (p=0.0000); JB=794.1
+2026-11-28 22:01:37,642 | 04_analisis | VI: F primera etapa=201.0; Wu-Hausman p=0.000; Sargan p=0.006
+2026-11-28 22:02:11,792 | 04_analisis | Bootstrap por bloques de empresa: 1000 réplicas válidas de 1000
+2026-11-28 22:02:11,840 | 04_analisis | Monte Carlo: 10000 trayectorias, semilla 493; cobre: mu=0.0177, sigma=0.1215; P(ROE panel < 0) = 10.1 %
+2026-11-28 22:04:18,096 | 04_analisis | Procesado leído: 1489 filas, 17 empresas
+2026-11-28 22:04:18,147 | 04_analisis | Muestra de estimación: 1457 observaciones
+2026-11-28 22:04:18,287 | 04_analisis | Auditoría: duplicados=0, desvío contable máx=0.0000 %
+2026-11-28 22:04:18,343 | 04_analisis | Identidad DuPont: error máximo absoluto = 1.38e-03
+2026-11-28 22:04:18,545 | 04_analisis | Descomposición de varianza DuPont (N=1171): {'Total (%)': {'Margen neto': 66.64, 'Rotación': 26.93, 'Multiplicador': 6.43, 'Suma': 100.0}, 'Dentro de cada empresa (%)': {'Margen neto': 78.86, 'Rotación': 19.45, 'Multiplicador': 1.69, 'Suma': 100.0}}
+2026-11-28 22:04:19,418 | 04_analisis | F=32.28 (p=0.0000); LM=2479.61 (p=0.0000); Hausman=37.91 (p=0.0000)
+2026-11-28 22:04:19,800 | 04_analisis | Wald=912.1 (p=0.0000); Wooldridge F=35.34 (p=0.0000); CD=8.60 (p=0.0000); JB=794.1
+2026-11-28 22:04:19,967 | 04_analisis | VI: F primera etapa=201.0; Wu-Hausman p=0.000; Sargan p=0.006
+2026-11-28 22:04:51,240 | 04_analisis | Bootstrap por bloques de empresa: 1000 réplicas válidas de 1000
+2026-11-28 22:04:51,278 | 04_analisis | Monte Carlo: 10000 trayectorias, semilla 493; cobre: mu=0.0177, sigma=0.1215; P(ROE panel < 0) = 10.1 %
+2026-11-28 22:04:59,218 | 04_analisis | 22 tablas (CSV y LaTeX), detalle_modelos.txt, resumen_resultados.txt y 16 figuras guardadas en /salidas
