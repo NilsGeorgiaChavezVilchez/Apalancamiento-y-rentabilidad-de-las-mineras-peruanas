@@ -1,6 +1,0 @@
-__pycache__/
-*.pyc
-.env
-.venv/
-venv/
-datos_crudos/*_reejecucion_*

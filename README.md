@@ -75,7 +75,7 @@ datos_procesados/  datos_procesados_2024200493L.csv (base final)
                    control_trimestral_vs_acumulado.csv (control de calidad que genera 03 y usa 04 en la tabla05)
 salidas/           tabla01 a tabla28 (.csv y .tex), figura01 a figura15 (.svg y .png de 300 ppp),
                    resultados_clave.json, detalle_modelos.txt, resumen_resultados.txt
-README.md, diccionario_variables.md, requirements.txt, .env.example, .gitignore, log_ejecucion.txt
+README.md, diccionario_variables.md, requirements.txt, .env.example, log_ejecucion.txt
 ```
 
 La matriz de los 20 antecedentes (tabla01) va escrita dentro de `04_analisis.py`, así la carpeta solo tiene lo que pide la consigna.
