@@ -10,17 +10,29 @@
 
 ## Base obtenida
 
-`datos_procesados/datos_procesados_2024200493L.csv`: panel no balanceado de **17 mineras, 2000T1-2025T4, 1489 observaciones empresa-trimestre**, 29 columnas separadas por punto y coma (`;`), con punto decimal. La primera columna es `Id` (1, 2, 3...), seguida de `anio`, `periodo` y `trimestre`; las filas están ordenadas por año, trimestre y empresa. Llave común: `empresa` + `anio` + `trimestre`.
+`datos_procesados/datos_procesados_2024200493L.csv`: panel no balanceado de **17 mineras, 2000T1-2025T4, 1489 observaciones empresa-trimestre**, 47 columnas separadas por punto y coma (`;`), con punto decimal. Las 29 columnas originales no cambian (mismos valores que la versión 1); la versión 2 agrega 18 columnas al final (deuda financiera, gastos financieros, EBIT, EBT, DuPont de cinco factores, saldos promedio y marcas de calidad; ver `diccionario_variables.md`). La primera columna es `Id` (1, 2, 3...), seguida de `anio`, `periodo` y `trimestre`; las filas están ordenadas por año, trimestre y empresa. Llave común: `empresa` + `anio` + `trimestre`.
 
 - 13 mineras vigentes en la SMV y 4 que ya dejaron de reportar (Raura, Condestable, Yanacocha y Gold Fields La Cima). Incluir a las retiradas reduce el sesgo de supervivencia.
 - Todas las filas son reales. Hay 31 trimestres con patrimonio negativo (Nexa Atacocha, Condestable y San Ignacio de Morococha) y 1 con activos totales en cero (Shougang 2005T1, inconsistencia de la fuente). En esas filas se conservan las cuentas, pero el ROE y las razones quedan vacías, así que la regresión usa **1457 observaciones**.
 - Los estados de 2000-2010 siguen el plan contable anterior a las NIIF. Por eso `03_limpieza_datos.py` busca cada cuenta con varios nombres posibles (p. ej. "Ventas Netas (ingresos operacionales)" hasta 2010, "Ingresos de Actividades Ordinarias" desde 2011).
 
-**SHA-256 de `datos_procesados_2024200493L.csv`:**
+**SHA-256 de `datos_procesados_2024200493L.csv` (30 de noviembre de 2026; `03_limpieza_datos.py` lo calcula y lo escribe en el log):**
 
 ```
-78bc3773ed2c2b9d869b47c35f1abf55d02caa11f0a4a90b2561b383c3851f91
+dcff5280d0460aa671c18dcf07809bf0af380e49785f90e9779cce8e08f8582f
 ```
+
+El archivo se guarda con fin de línea `\n` para que el SHA-256 sea el mismo en Windows y en Linux. El hash de la versión 1 (29 columnas) era `66efc57b...c54d`. El 30 de noviembre de 2026 la base se regeneró con los datos crudos entregados (extracción de Yahoo Finance del 26 de noviembre a las 14:21, la última del log); solo cambian `precio_accion` (hasta 0.000015) y `retorno_accion` (hasta 0.000163 puntos porcentuales). El hash anterior era `d48d0c8a...88b9`.
+
+## Control de calidad (versión 2)
+
+- **Pasivo total ≠ deuda financiera.** `pasivos` es el pasivo total; `deuda_financiera` suma solo los pasivos con costo financiero (sobregiros, préstamos, obligaciones financieras, deudas de largo plazo y "otros pasivos financieros" corrientes y no corrientes). En promedio la deuda financiera es el 12.7 % de los activos y el pasivo sin costo el 25.3 %.
+- **Trimestral frente a acumulado.** El ROE usa la columna "Específico" (flujo del trimestre). `datos_procesados/control_trimestral_vs_acumulado.csv` compara la suma de los trimestres con la columna "Acumulado" del año: coinciden el 91.8 % de los ingresos y el 88.0 % de las utilidades; las diferencias restantes son reexpresiones de trimestres anteriores (mediana 1.27 % del acumulado). Solo 1 trimestre tiene "Específico" igual al "Acumulado" (Gold Fields La Cima 2008T3, ingresos, con ventas nulas en los trimestres previos).
+- **Saldos de cierre y promedio.** El ROE principal usa el patrimonio al cierre del trimestre (`roe`); `roe_prom` y `roa_prom` usan el promedio del cierre actual y el anterior (solo trimestres consecutivos en la misma moneda) y se usan como robustez.
+- **Moneda.** 748 estados en US$ y 741 en soles, con 14 cambios de moneda dentro de una empresa. Las razones no dependen de la moneda; los activos se convierten a US$ con el tipo de cambio del trimestre.
+- **Patrimonio negativo, ceros y logaritmos.** Con patrimonio ≤ 0 el ROE, el multiplicador y las razones de deuda quedan vacíos (`patrimonio_negativo = 1`). Los logaritmos solo se toman de valores positivos (función `log_seguro`).
+- **Winsorización.** Solo se winsorizan (1 % y 99 %) las variables de la regresión (`roe_w`, `apalancamiento_w`, `deuda_fin_patrimonio_w`). La identidad DuPont se verifica y se descompone siempre con las razones originales (error máximo 1.4e-14).
+- **Atípicos.** 42 ROE fuera de 3 rangos intercuartílicos se marcan (`atipico_roe`) y se conservan; la robustez reestima el modelo sin ellos.
 
 ## Fuentes y endpoints
 
@@ -34,7 +46,7 @@ Empresas (código SMV). **Vigentes:** Buenaventura (50), Cerro Verde (93832), So
 
 Ninguna fuente necesita clave (`.env.example` se deja como plantilla). El scraping de la SMV usa una pausa de 1,5 s entre solicitudes y un User-Agent identificable. El `robots.txt` de www.smv.gob.pe redirige (301) a gob.pe/smv, y el de gob.pe no prohíbe la ruta `/SIMV/`. No hubo bloqueos, por eso no hay `incidencias_fuente.md`.
 
-¿Por qué los estados financieros salen de la SMV y no de yfinance? yfinance solo entrega 4 o 5 trimestres de estados financieros, lo que no alcanza para 40 trimestres. Por eso yfinance se usa para los precios de las acciones (retorno trimestral, Tabla 3 y Figura 4).
+¿Por qué los estados financieros salen de la SMV y no de yfinance? yfinance solo entrega 4 o 5 trimestres de estados financieros, lo que no alcanza para los 104 trimestres del panel. Por eso yfinance se usa para los precios de las acciones (retorno trimestral: tablas 06 y 10a a 10c, figura 07).
 
 ## Orden de ejecución
 
@@ -45,8 +57,10 @@ pip install -r requirements.txt
 python codigo/01_extraccion_api.py     # BCRP + yfinance  -> datos_crudos/api_*.csv / .json  (~30 s)
 python codigo/02_scraping_web.py       # SMV              -> datos_crudos/smv_html/ y datos_crudos_2024200493L.csv (~3 a 4 h desde cero)
 python codigo/03_limpieza_datos.py     # une y limpia     -> datos_procesados/datos_procesados_2024200493L.csv
-python codigo/04_analisis.py           # tablas y figuras -> salidas/
+python codigo/04_analisis.py           # tablas y figuras -> salidas/  (~1 a 3 min)
 ```
+
+Si los crudos ya existen, `01_extraccion_api.py` no los sobrescribe: guarda la descarga nueva como `*_reejecucion_AAAAMMDD_HHMM` (Yahoo Finance puede recalcular los precios ajustados, por eso una descarga puede diferir un poco). Así el hash de la base declarada no cambia; para reemplazarlos, poner `PROTEGER_CRUDOS = False`.
 
 `02_scraping_web.py` abre una sesión nueva del portal por empresa (si una consulta falla, la sesión ASP.NET queda inválida) y guarda cada página HTML descargada. Si los HTML ya existen en `datos_crudos/smv_html/`, no los vuelve a pedir (`USAR_CACHE = True`). Para una descarga completa desde cero, borra esa carpeta o pon `USAR_CACHE = False`.
 
@@ -57,40 +71,55 @@ codigo/            01_extraccion_api.py, 02_scraping_web.py, 03_limpieza_datos.p
 datos_crudos/      datos_crudos_2024200493L.csv (SMV, cuentas tal como aparecen en el portal, en texto)
                    smv_html/ (1490 páginas originales de la SMV), smv_indice_documentos.csv
                    api_bcrp_crudo.json / .csv, api_yfinance_crudo.csv
-datos_procesados/  datos_procesados_2024200493L.csv
-salidas/           tabla01 a tabla22 (.csv y .tex), detalle_modelos.txt, resumen_resultados.txt, figura01 a figura16 (.png, 300 dpi)
-diccionario_variables.md, requirements.txt, .env.example, log_ejecucion.txt
+datos_procesados/  datos_procesados_2024200493L.csv (base final)
+                   control_trimestral_vs_acumulado.csv (control de calidad que genera 03 y usa 04 en la tabla05)
+salidas/           tabla01 a tabla28 (.csv y .tex), figura01 a figura15 (.svg y .png de 300 ppp),
+                   resultados_clave.json, detalle_modelos.txt, resumen_resultados.txt
+README.md, diccionario_variables.md, requirements.txt, .env.example, .gitignore, log_ejecucion.txt
 ```
 
-## Modelo y análisis econométrico
+La matriz de los 20 antecedentes (tabla01) va escrita dentro de `04_analisis.py`, así la carpeta solo tiene lo que pide la consigna.
 
-ROE_it = a_i + b1·(Deuda/Patrimonio)_it + b2·ln(Cobre)_t + b3·ln(Activos)_it + b4·TC_t (o ln Oro_t) + e_it
+## Modelo y análisis econométrico (versión 3, 30 de noviembre de 2026)
 
-La variable dependiente es el ROE trimestral, winsorizado al 1 % y 99 %, igual que la deuda/patrimonio. El margen, la rotación y el multiplicador DuPont solo se usan de forma descriptiva. Nunca entran como regresores, porque su producto es exactamente el ROE.
+La versión 3 solo modifica `04_analisis.py` (la base de datos y su SHA-256 no cambian): agrega el bootstrap por bloques móviles de trimestres comunes para H3, la prueba CIPS de Pesaran con valores críticos simulados, la especificación en primeras diferencias, la sensibilidad de Driscoll-Kraay al ancho de banda (tabla28), la separación de H4 entre crecimiento del pasivo, del patrimonio y de la deuda financiera (tabla18c) y reduce el Monte Carlo a su validación.
 
-| Paso | Salida | Contenido |
+Modelo central (identidad contable): **ROE = margen neto × rotación de activos × multiplicador de capital**.
+
+Modelo de panel (definido antes de ver los resultados y sin cambios respecto de la versión 1):
+
+ROE_it = a_i + b1·(Pasivo/Patrimonio)_it + b2·ln(Cobre)_t + b3·ln(Activos)_it + b4·TC_t (o ln Oro_t) + e_it
+
+El margen, la rotación y el multiplicador nunca entran como regresores del ROE (su producto es el ROE); se usan como variables dependientes en los canales DuPont.
+
+**Hipótesis** (las cuatro originales, sin cambios de enunciado; tabla 24 con H0, H1, prueba, α = 0.05, estimación, EE, estadístico, p, IC 95 %, decisión e interpretación):
+
+- H1: β1 > 0 (t unilateral, efectos fijos con errores Driscoll-Kraay). **No se rechaza H0.**
+- H2: β2 > 0 (t unilateral). **Se rechaza H0.**
+- H3: la contribución de Shapley del margen a la varianza de las variaciones del ROE supera a la de la rotación y a la del multiplicador (dos contrastes unilaterales con 1999 réplicas bootstrap por bloques de empresa y por bloques de 5 trimestres comunes, con sensibilidad a 4 y 8; p = el mayor; intersección-unión). **Se rechaza H0.**
+- H4: los rezagos del ROE preceden al pasivo/patrimonio (Wald de Granger, 4 rezagos). **Se rechaza H0**; se interpreta como precedencia predictiva, no como causalidad económica. La tabla18c muestra que el ajuste ocurre por crecimiento del patrimonio y no por reducción del pasivo.
+
+| Paso | Salidas | Contenido |
 |---|---|---|
-| Descriptivos | tabla01 a tabla06, figuras 01 a 04, 12 y 16 | Estadísticos, DuPont por empresa, correlaciones, evolución del ROE y del cobre, mapa de calor y distribución del ROE por empresa |
-| DuPont | tabla07, figura07 | Qué parte de la varianza de ln(ROE) explica cada componente (margen, rotación, multiplicador), total y dentro de cada empresa |
-| Pruebas previas | tabla08, tabla09 | VIF (multicolinealidad); Fisher-ADF de panel (Maddala-Wu) y ADF de las series macro (raíz unitaria) |
-| Elección del estimador | tabla10 | Prueba F (agrupado vs efectos fijos), Breusch-Pagan LM para panel no balanceado (agrupado vs aleatorios), Hausman (fijos vs aleatorios) |
-| Resultados principales | tabla11 | MCO agrupado, efectos aleatorios, efectos fijos (Modelos 1 y 2, errores por cluster y Driscoll-Kraay) y efectos fijos de dos vías |
-| Diagnóstico | tabla12 | Wald modificado (heterocedasticidad por grupos), Wooldridge (autocorrelación), Pesaran CD (dependencia transversal), Jarque-Bera |
-| Robustez | tabla17, figura06 | ROE sin winsorizar, ROA, regresores rezagados, modelo dinámico, 2011-2025, 2000-2010, sin empresas retiradas, macro en diferencias |
-| Apalancamiento en detalle | tabla18, figuras 05 y 14 | Efecto palanca (deuda × ciclo del cobre), no linealidad (deuda²) y heterogeneidad por metal principal |
-| Mercado | figura08 | ROE contable frente al retorno bursátil |
-| Causalidad y endogeneidad | tabla13, tabla14, tabla15 | Causalidad tipo Granger, variables instrumentales (MC2E) y modelo dinámico de Anderson-Hsiao |
-| Canales DuPont | tabla16, figura13 | Por qué componente (margen, rotación o multiplicador) actúa el cobre sobre el ROE |
-| Magnitud y bootstrap | tabla19, tabla20, figuras 11 y 15 | Magnitud económica de los efectos y bootstrap por bloques de empresa (semilla 493) |
-| Monte Carlo | tabla21, tabla22, figuras 09 y 10 | Escenarios del precio del cobre y ROE simulado por empresa (semilla 493) |
+| Marco | tabla01 a tabla05, figuras 01 y 02 | Matriz de antecedentes, operacionalización, fundamentación de hipótesis, caracterización de empresas, auditoría y control de calidad, disponibilidad de datos |
+| Descriptivos | tabla06 a tabla08, figuras 03 a 06 y 13 | Estadísticos del panel y por empresa, perfil DuPont de 3 y 5 factores, evolución, estructura financiera, mapas de calor, matriz rentabilidad-apalancamiento |
+| Contribuciones (H3) | tabla09, tabla09b, figura 08 | Shapley trimestral (incluye pérdidas) con IC bootstrap por bloques de empresa y de trimestres, episodios 2011→2016 y 2016→2025, y la varianza de ln(ROE) de la versión 1 |
+| Correlaciones | tabla10a a tabla10d, tabla11, figuras 07 y 12 | Pearson, Spearman, intra-empresa, parciales; cobre con rezagos y adelantos; rezagos distribuidos |
+| Pruebas previas | tabla12a, tabla12b, tabla13 | VIF; Fisher-ADF, CIPS de Pesaran y ADF en niveles y diferencias; F, Breusch-Pagan LM y Hausman; tabla28: sensibilidad de Driscoll-Kraay al ancho de banda (0 a 12) |
+| Resultados | tabla14 a tabla17, figura 09 | Siete estimadores; diagnóstico (justifica Driscoll-Kraay); canales DuPont; deuda financiera, saldos promedio, cobre en diferencias, cíclico y con rezagos; modelo en primeras diferencias |
+| Endogeneidad | tabla18a, tabla18b, tabla18c, figura 10 | Precedencia de Granger y sus canales (pasivo, patrimonio, deuda financiera); EF con variables instrumentales (dos juegos de instrumentos; Sargan rechaza ambos) y Anderson-Hsiao |
+| Robustez | tabla19 a tabla23, figuras 10, 11 y 14 | 13 especificaciones, leave-one-out, heterogeneidad por metal, magnitud y coeficientes estandarizados, bootstrap por bloques |
+| Hipótesis | tabla24 | Contraste consolidado |
+| Monte Carlo | tabla25a, figura 15 | Solo validación de supuestos y fuera de muestra (2022-2025). **No se valida** (cobertura del ROE 56 % < 80 %; Ljung-Box rechaza), así que desde la versión 3 no se generan escenarios |
+| Fuentes y muestras | tabla26, tabla27 | Fuentes con fecha de consulta; muestra efectiva de cada análisis |
 
-`detalle_modelos.txt` guarda la salida completa de cada estimación.
+Semilla aleatoria del bootstrap y del Monte Carlo: **493**, los últimos cuatro dígitos del código de matrícula (0493), como pide la consigna. `resultados_clave.json` guarda los números que cita el artículo.
 
 ## Uso de cada fuente en los resultados
 
-- SMV: todas las tablas y figuras (ROE, DuPont, apalancamiento, tamaño).
-- BCRP: tablas 01 a 03, 05, 06 y 08 a 22 (cobre, oro, tipo de cambio) y figuras 01, 05, 06 y 09 a 15 (cobre).
-- Yahoo Finance: tablas 01 a 03, 05 y 06 y figuras 08 y 12 (retorno de la acción).
+- SMV: todas las tablas y figuras (ROE, DuPont, pasivo y deuda financiera, tamaño).
+- BCRP: cobre, oro y tipo de cambio en las tablas 06, 10 a 25 y en las figuras 03, 07, 09, 10, 12, 14 y 15.
+- Yahoo Finance: retorno de la acción en las tablas 06 y 10a a 10c y en la figura 07.
 
 ## Versiones
 
@@ -98,6 +127,6 @@ Python 3.13.18. Las librerías, con su versión exacta, están en `requirements.
 
 ## Citas (APA 7)
 
-- Banco Central de Reserva del Perú. (2026). *BCRPData: Series estadísticas mensuales* [Base de datos]. Consultado el 25 de noviembre de 2026, de https://estadisticas.bcrp.gob.pe/estadisticas/series/api/
+- Banco Central de Reserva del Perú. (2026). *BCRPData: Series estadísticas mensuales* [Base de datos]. Consultado el 26 de noviembre de 2026, de https://estadisticas.bcrp.gob.pe/estadisticas/series/api/
 - Superintendencia del Mercado de Valores. (2026). *Información financiera de empresas emisoras* [Base de datos]. Consultado el 25 de noviembre de 2026, de https://www.smv.gob.pe/SIMV/Frm_InformacionFinanciera?data=A70181B60967D74090DCD93C4920AA1D769614EC12
-- Yahoo Finance. (2026). *Historical prices* [Base de datos, vía la librería yfinance 1.8.0]. Consultado el 25 de noviembre de 2026, de https://finance.yahoo.com/
+- Yahoo Finance. (2026). *Historical prices* [Base de datos, vía la librería yfinance 1.8.0]. Consultado el 26 de noviembre de 2026, de https://finance.yahoo.com/

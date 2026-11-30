@@ -2649,3 +2649,164 @@
 2026-11-28 22:04:51,240 | 04_analisis | Bootstrap por bloques de empresa: 1000 réplicas válidas de 1000
 2026-11-28 22:04:51,278 | 04_analisis | Monte Carlo: 10000 trayectorias, semilla 493; cobre: mu=0.0177, sigma=0.1215; P(ROE panel < 0) = 10.1 %
 2026-11-28 22:04:59,218 | 04_analisis | 22 tablas (CSV y LaTeX), detalle_modelos.txt, resumen_resultados.txt y 16 figuras guardadas en /salidas
+2026-11-29 19:08:03,775 | 03_limpieza_datos | SMV crudo leído: 415770 filas
+2026-11-29 19:08:04,530 | 03_limpieza_datos | Deuda financiera identificada en 1489 de 1489 empresa-trimestres; EBIT en 1489; EBT en 1489
+2026-11-29 19:08:05,481 | 03_limpieza_datos | Control trimestral vs acumulado (ingresos): 1359 de 1481 empresa-trimestres coinciden (91.8 %); discrepancias nuevas (reexpresiones) = 113, mediana 1.05 % del acumulado; trimestres con Específico = Acumulado: 1
+2026-11-29 19:08:05,482 | 03_limpieza_datos | Control trimestral vs acumulado (utilidad_neta): 1304 de 1481 empresa-trimestres coinciden (88.0 %); discrepancias nuevas (reexpresiones) = 143, mediana 1.83 % del acumulado; trimestres con Específico = Acumulado: 0
+2026-11-29 19:08:05,484 | 03_limpieza_datos | Trimestres duplicados por cambio de código SMV eliminados: 0
+2026-11-29 19:08:05,486 | 03_limpieza_datos | SMV: 1489 empresa-trimestres; monedas: {'USD': 748, 'PEN': 741}
+2026-11-29 19:08:05,496 | 03_limpieza_datos | BCRP: 104 trimestres armonizados
+2026-11-29 19:08:05,545 | 03_limpieza_datos | yfinance: 680 empresa-trimestres con precio de cierre
+2026-11-29 19:08:05,560 | 03_limpieza_datos | Cambios de moneda de presentación dentro de una empresa: 14
+2026-11-29 19:08:05,560 | 03_limpieza_datos | Observaciones con alguna cuenta faltante (se eliminan): 0
+2026-11-29 19:08:05,561 | 03_limpieza_datos | Observaciones con patrimonio <= 0 (razones -> NaN, se conservan): 31
+2026-11-29 19:08:05,562 | 03_limpieza_datos | Observaciones con activos <= 0 (estado inconsistente, razones -> NaN): 1
+2026-11-29 19:08:05,564 | 03_limpieza_datos | Observaciones sin ingresos (margen no definido -> NaN): 28
+2026-11-29 19:08:05,567 | 03_limpieza_datos | Winsorización roe: p1=-25.128, p99=37.957, 30 valores recortados
+2026-11-29 19:08:05,568 | 03_limpieza_datos | Winsorización apalancamiento: p1=0.056, p99=7.154, 30 valores recortados
+2026-11-29 19:08:05,569 | 03_limpieza_datos | Identidad DuPont con razones originales: error máximo = 1.42e-14 p.p.
+2026-11-29 19:08:05,571 | 03_limpieza_datos | ROE atípico (fuera de 3 RIC, se marca y se conserva): 42
+2026-11-29 19:08:05,619 | 03_limpieza_datos | Procesado guardado: datos_procesados_2024200493L.csv (1489 filas de 1489, 17 empresas, 104 trimestres, 47 columnas)
+2026-11-29 19:08:05,619 | 03_limpieza_datos | SHA-256 de datos_procesados_2024200493L.csv: d48d0c8a1f33ca490e3eb8660dd3bdc2e0409593544d6398355df203dfff88b9
+2026-11-29 19:08:07,126 | 04_analisis | Procesado leído: 1489 filas, 17 empresas, 49 columnas
+2026-11-29 19:08:07,159 | 04_analisis | Muestra de estimación base: 1457 observaciones
+2026-11-29 19:08:07,300 | 04_analisis | Shapley: 1409 variaciones trimestrales; error máximo de la suma = 1.5e-03
+2026-11-29 19:08:41,569 | 04_analisis | Monte Carlo: validado=False (cobertura cobre 100 %, ROE 56 %); P(ROE panel < 0) = 10.7 %
+2026-11-29 19:08:51,910 | 04_analisis | 34 tablas (CSV y LaTeX), 15 figuras (SVG y PNG), resultados_clave.json, detalle_modelos.txt y resumen_resultados.txt guardados en /salidas
+2026-11-29 19:14:47,275 | 04_analisis | Procesado leído: 1489 filas, 17 empresas, 49 columnas
+2026-11-29 19:14:47,314 | 04_analisis | Muestra de estimación base: 1457 observaciones
+2026-11-29 19:14:47,460 | 04_analisis | Shapley: 1409 variaciones trimestrales; error máximo de la suma = 1.5e-03
+2026-11-29 19:15:22,507 | 04_analisis | Monte Carlo: validado=False (cobertura cobre 100 %, ROE 56 %); P(ROE panel < 0) = 10.7 %
+2026-11-29 19:15:32,939 | 04_analisis | 34 tablas (CSV y LaTeX), 15 figuras (SVG y PNG), resultados_clave.json, detalle_modelos.txt y resumen_resultados.txt guardados en /salidas
+2026-11-29 19:27:51,180 | 04_analisis | Procesado leído: 1489 filas, 17 empresas, 49 columnas
+2026-11-29 19:27:51,219 | 04_analisis | Muestra de estimación base: 1457 observaciones
+2026-11-29 19:27:51,364 | 04_analisis | Shapley: 1409 variaciones trimestrales; error máximo de la suma = 1.5e-03
+2026-11-29 19:28:25,982 | 04_analisis | Monte Carlo: validado=False (cobertura cobre 100 %, ROE 56 %); P(ROE panel < 0) = 10.7 %
+2026-11-29 19:28:36,870 | 04_analisis | 34 tablas (CSV y LaTeX), 15 figuras (SVG y PNG), resultados_clave.json, detalle_modelos.txt y resumen_resultados.txt guardados en /salidas
+2026-11-30 04:32:16,036 | 04_analisis | Procesado leído: 1489 filas, 17 empresas, 49 columnas
+2026-11-30 04:32:16,089 | 04_analisis | Muestra de estimación base: 1457 observaciones
+2026-11-30 04:32:16,268 | 04_analisis | Shapley: 1409 variaciones trimestrales; error máximo de la suma = 1.5e-03
+2026-11-30 04:32:17,990 | 04_analisis | Bootstrap de Shapley: 1999 réplicas por esquema; bloques de 5 trimestres (103 trimestres)
+2026-11-30 04:33:03,176 | 04_analisis | Monte Carlo: validado=False (cobertura cobre 100 %, ROE 56 %); no se generan escenarios
+2026-11-30 04:33:11,516 | 04_analisis | 35 tablas (CSV y LaTeX), 15 figuras (SVG y PNG), resultados_clave.json, detalle_modelos.txt y resumen_resultados.txt guardados en /salidas
+2026-11-30 04:35:39,946 | 04_analisis | Procesado leído: 1489 filas, 17 empresas, 49 columnas
+2026-11-30 04:35:39,984 | 04_analisis | Muestra de estimación base: 1457 observaciones
+2026-11-30 04:35:40,135 | 04_analisis | Shapley: 1409 variaciones trimestrales; error máximo de la suma = 1.5e-03
+2026-11-30 04:35:41,801 | 04_analisis | Bootstrap de Shapley: 1999 réplicas por esquema; bloques de 5 trimestres (103 trimestres)
+2026-11-30 04:36:26,957 | 04_analisis | Monte Carlo: validado=False (cobertura cobre 100 %, ROE 56 %); no se generan escenarios
+2026-11-30 04:36:35,635 | 04_analisis | 35 tablas (CSV y LaTeX), 15 figuras (SVG y PNG), resultados_clave.json, detalle_modelos.txt y resumen_resultados.txt guardados en /salidas
+2026-11-30 04:37:38,688 | 04_analisis | Procesado leído: 1489 filas, 17 empresas, 49 columnas
+2026-11-30 04:37:38,732 | 04_analisis | Muestra de estimación base: 1457 observaciones
+2026-11-30 04:37:38,884 | 04_analisis | Shapley: 1409 variaciones trimestrales; error máximo de la suma = 1.5e-03
+2026-11-30 04:37:40,463 | 04_analisis | Bootstrap de Shapley: 1999 réplicas por esquema; bloques de 5 trimestres (103 trimestres)
+2026-11-30 04:38:26,908 | 04_analisis | Monte Carlo: validado=False (cobertura cobre 100 %, ROE 56 %); no se generan escenarios
+2026-11-30 04:38:35,452 | 04_analisis | 35 tablas (CSV y LaTeX), 15 figuras (SVG y PNG), resultados_clave.json, detalle_modelos.txt y resumen_resultados.txt guardados en /salidas
+2026-11-30 04:39:14,884 | 04_analisis | Procesado leído: 1489 filas, 17 empresas, 49 columnas
+2026-11-30 04:39:14,922 | 04_analisis | Muestra de estimación base: 1457 observaciones
+2026-11-30 04:39:15,072 | 04_analisis | Shapley: 1409 variaciones trimestrales; error máximo de la suma = 1.5e-03
+2026-11-30 04:39:16,604 | 04_analisis | Bootstrap de Shapley: 1999 réplicas por esquema; bloques de 5 trimestres (103 trimestres)
+2026-11-30 04:40:01,575 | 04_analisis | Monte Carlo: validado=False (cobertura cobre 100 %, ROE 56 %); no se generan escenarios
+2026-11-30 04:40:09,963 | 04_analisis | 35 tablas (CSV y LaTeX), 15 figuras (SVG y PNG), resultados_clave.json, detalle_modelos.txt y resumen_resultados.txt guardados en /salidas
+2026-11-30 10:52:13,508 | 03_limpieza_datos | SMV crudo leído: 415770 filas
+2026-11-30 10:52:15,222 | 03_limpieza_datos | Deuda financiera identificada en 1489 de 1489 empresa-trimestres; EBIT en 1489; EBT en 1489
+2026-11-30 10:52:18,026 | 03_limpieza_datos | Control trimestral vs acumulado (ingresos): 1359 de 1481 empresa-trimestres coinciden (91.8 %); discrepancias nuevas (reexpresiones) = 113, mediana 1.05 % del acumulado; trimestres con Específico = Acumulado: 1
+2026-11-30 10:52:18,028 | 03_limpieza_datos | Control trimestral vs acumulado (utilidad_neta): 1304 de 1481 empresa-trimestres coinciden (88.0 %); discrepancias nuevas (reexpresiones) = 143, mediana 1.83 % del acumulado; trimestres con Específico = Acumulado: 0
+2026-11-30 10:52:18,035 | 03_limpieza_datos | Trimestres duplicados por cambio de código SMV eliminados: 0
+2026-11-30 10:52:18,042 | 03_limpieza_datos | SMV: 1489 empresa-trimestres; monedas: {'USD': 748, 'PEN': 741}
+2026-11-30 10:52:18,064 | 03_limpieza_datos | BCRP: 104 trimestres armonizados
+2026-11-30 10:52:18,193 | 03_limpieza_datos | yfinance: 680 empresa-trimestres con precio de cierre
+2026-11-30 10:52:18,231 | 03_limpieza_datos | Cambios de moneda de presentación dentro de una empresa: 14
+2026-11-30 10:52:18,232 | 03_limpieza_datos | Observaciones con alguna cuenta faltante (se eliminan): 0
+2026-11-30 10:52:18,233 | 03_limpieza_datos | Observaciones con patrimonio <= 0 (razones -> NaN, se conservan): 31
+2026-11-30 10:52:18,237 | 03_limpieza_datos | Observaciones con activos <= 0 (estado inconsistente, razones -> NaN): 1
+2026-11-30 10:52:18,240 | 03_limpieza_datos | Observaciones sin ingresos (margen no definido -> NaN): 28
+2026-11-30 10:52:18,247 | 03_limpieza_datos | Winsorización roe: p1=-25.128, p99=37.957, 30 valores recortados
+2026-11-30 10:52:18,249 | 03_limpieza_datos | Winsorización apalancamiento: p1=0.056, p99=7.154, 30 valores recortados
+2026-11-30 10:52:18,250 | 03_limpieza_datos | Identidad DuPont con razones originales: error máximo = 1.42e-14 p.p.
+2026-11-30 10:52:18,254 | 03_limpieza_datos | ROE atípico (fuera de 3 RIC, se marca y se conserva): 42
+2026-11-30 10:52:18,349 | 03_limpieza_datos | Procesado guardado: datos_procesados_2024200493L.csv (1489 filas de 1489, 17 empresas, 104 trimestres, 47 columnas)
+2026-11-30 10:52:18,396 | 03_limpieza_datos | SHA-256 de datos_procesados_2024200493L.csv: dcff5280d0460aa671c18dcf07809bf0af380e49785f90e9779cce8e08f8582f
+2026-11-30 10:53:09,311 | 04_analisis | Procesado leído: 1489 filas, 17 empresas, 49 columnas
+2026-11-30 10:53:09,540 | 04_analisis | Muestra de estimación base: 1457 observaciones
+2026-11-30 10:53:10,029 | 04_analisis | Shapley: 1409 variaciones trimestrales; error máximo de la suma = 1.5e-03
+2026-11-30 10:53:12,494 | 04_analisis | Bootstrap de Shapley: 1999 réplicas por esquema; bloques de 5 trimestres (103 trimestres)
+2026-11-30 10:54:14,169 | 04_analisis | Monte Carlo: validado=False (cobertura cobre 100 %, ROE 56 %); no se generan escenarios
+2026-11-30 10:54:27,161 | 04_analisis | 35 tablas (CSV y LaTeX), 15 figuras (SVG y PNG), resultados_clave.json, detalle_modelos.txt y resumen_resultados.txt guardados en /salidas
+2026-11-30 10:58:00,151 | 03_limpieza_datos | SMV crudo leído: 415770 filas
+2026-11-30 10:58:02,469 | 03_limpieza_datos | Deuda financiera identificada en 1489 de 1489 empresa-trimestres; EBIT en 1489; EBT en 1489
+2026-11-30 10:58:04,666 | 03_limpieza_datos | Control trimestral vs acumulado (ingresos): 1359 de 1481 empresa-trimestres coinciden (91.8 %); discrepancias nuevas (reexpresiones) = 113, mediana 1.05 % del acumulado; trimestres con Específico = Acumulado: 1
+2026-11-30 10:58:04,667 | 03_limpieza_datos | Control trimestral vs acumulado (utilidad_neta): 1304 de 1481 empresa-trimestres coinciden (88.0 %); discrepancias nuevas (reexpresiones) = 143, mediana 1.83 % del acumulado; trimestres con Específico = Acumulado: 0
+2026-11-30 10:58:04,673 | 03_limpieza_datos | Trimestres duplicados por cambio de código SMV eliminados: 0
+2026-11-30 10:58:04,679 | 03_limpieza_datos | SMV: 1489 empresa-trimestres; monedas: {'USD': 748, 'PEN': 741}
+2026-11-30 10:58:04,698 | 03_limpieza_datos | BCRP: 104 trimestres armonizados
+2026-11-30 10:58:04,795 | 03_limpieza_datos | yfinance: 680 empresa-trimestres con precio de cierre
+2026-11-30 10:58:04,828 | 03_limpieza_datos | Cambios de moneda de presentación dentro de una empresa: 14
+2026-11-30 10:58:04,829 | 03_limpieza_datos | Observaciones con alguna cuenta faltante (se eliminan): 0
+2026-11-30 10:58:04,830 | 03_limpieza_datos | Observaciones con patrimonio <= 0 (razones -> NaN, se conservan): 31
+2026-11-30 10:58:04,832 | 03_limpieza_datos | Observaciones con activos <= 0 (estado inconsistente, razones -> NaN): 1
+2026-11-30 10:58:04,836 | 03_limpieza_datos | Observaciones sin ingresos (margen no definido -> NaN): 28
+2026-11-30 10:58:04,844 | 03_limpieza_datos | Winsorización roe: p1=-25.128, p99=37.957, 30 valores recortados
+2026-11-30 10:58:04,847 | 03_limpieza_datos | Winsorización apalancamiento: p1=0.056, p99=7.154, 30 valores recortados
+2026-11-30 10:58:04,848 | 03_limpieza_datos | Identidad DuPont con razones originales: error máximo = 1.42e-14 p.p.
+2026-11-30 10:58:04,851 | 03_limpieza_datos | ROE atípico (fuera de 3 RIC, se marca y se conserva): 42
+2026-11-30 10:58:04,922 | 03_limpieza_datos | Procesado guardado: datos_procesados_2024200493L.csv (1489 filas de 1489, 17 empresas, 104 trimestres, 47 columnas)
+2026-11-30 10:58:04,930 | 03_limpieza_datos | SHA-256 de datos_procesados_2024200493L.csv: dcff5280d0460aa671c18dcf07809bf0af380e49785f90e9779cce8e08f8582f
+2026-11-30 10:58:14,087 | 04_analisis | Procesado leído: 1489 filas, 17 empresas, 49 columnas
+2026-11-30 10:58:14,155 | 04_analisis | Muestra de estimación base: 1457 observaciones
+2026-11-30 10:58:14,444 | 04_analisis | Shapley: 1409 variaciones trimestrales; error máximo de la suma = 1.5e-03
+2026-11-30 10:58:17,000 | 04_analisis | Bootstrap de Shapley: 1999 réplicas por esquema; bloques de 5 trimestres (103 trimestres)
+2026-11-30 10:59:11,284 | 04_analisis | Monte Carlo: validado=False (cobertura cobre 100 %, ROE 56 %); no se generan escenarios
+2026-11-30 10:59:25,196 | 04_analisis | 35 tablas (CSV y LaTeX), 15 figuras (SVG y PNG), resultados_clave.json, detalle_modelos.txt y resumen_resultados.txt guardados en /salidas
+2026-11-30 11:00:58,198 | 04_analisis | Procesado leído: 1489 filas, 17 empresas, 49 columnas
+2026-11-30 11:00:58,267 | 04_analisis | Muestra de estimación base: 1457 observaciones
+2026-11-30 11:00:58,549 | 04_analisis | Shapley: 1409 variaciones trimestrales; error máximo de la suma = 1.5e-03
+2026-11-30 11:01:00,658 | 04_analisis | Bootstrap de Shapley: 1999 réplicas por esquema; bloques de 5 trimestres (103 trimestres)
+2026-11-30 11:01:56,725 | 04_analisis | Monte Carlo: validado=False (cobertura cobre 100 %, ROE 56 %); no se generan escenarios
+2026-11-30 11:02:09,561 | 04_analisis | 35 tablas (CSV y LaTeX), 15 figuras (SVG y PNG), resultados_clave.json, detalle_modelos.txt y resumen_resultados.txt guardados en /salidas
+2026-11-30 11:06:46,610 | 04_analisis | Procesado leído: 1489 filas, 17 empresas, 49 columnas
+2026-11-30 11:06:46,706 | 04_analisis | Muestra de estimación base: 1457 observaciones
+2026-11-30 11:06:47,121 | 04_analisis | Shapley: 1409 variaciones trimestrales; error máximo de la suma = 1.5e-03
+2026-11-30 11:06:50,303 | 04_analisis | Bootstrap de Shapley: 1999 réplicas por esquema; bloques de 5 trimestres (103 trimestres)
+2026-11-30 11:08:10,035 | 04_analisis | Monte Carlo: validado=False (cobertura cobre 100 %, ROE 56 %); no se generan escenarios
+2026-11-30 11:08:25,752 | 04_analisis | 35 tablas (CSV y LaTeX), 15 figuras (SVG y PNG), resultados_clave.json, detalle_modelos.txt y resumen_resultados.txt guardados en /salidas
+2026-11-30 11:10:19,078 | 01_extraccion_api | Inicio extracción API (2000-01-01 a 2025-12-31)
+2026-11-30 11:10:20,299 | 01_extraccion_api | BCRP PN01652XM: HTTP 200 - https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01652XM/json/2000-1/2025-12
+2026-11-30 11:10:20,302 | 01_extraccion_api | BCRP PN01652XM: 312 meses - Cotizaciones de productos (promedio del periodo) - Cobre - LME (¢US$ por libras)
+2026-11-30 11:10:22,572 | 01_extraccion_api | BCRP PN01654XM: HTTP 200 - https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01654XM/json/2000-1/2025-12
+2026-11-30 11:10:22,575 | 01_extraccion_api | BCRP PN01654XM: 312 meses - Cotizaciones de productos (promedio del periodo) - Oro - LME (US$ por onzas troy)
+2026-11-30 11:10:24,719 | 01_extraccion_api | BCRP PN01207PM: HTTP 200 - https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01207PM/json/2000-1/2025-12
+2026-11-30 11:10:24,722 | 01_extraccion_api | BCRP PN01207PM: 312 meses - Tipo de cambio - promedio del periodo (S/ por US$) - Interbancario - Promedio
+2026-11-30 11:10:25,723 | 01_extraccion_api | api_bcrp_crudo.json ya existe (crudo entregado): la descarga nueva se guarda como api_bcrp_crudo_reejecucion_20261130_1110.json
+2026-11-30 11:10:25,736 | 01_extraccion_api | api_bcrp_crudo.csv ya existe (crudo entregado): la descarga nueva se guarda como api_bcrp_crudo_reejecucion_20261130_1110.csv
+2026-11-30 11:10:25,751 | 01_extraccion_api | BCRP: 936 filas guardadas en api_bcrp_crudo_reejecucion_20261130_1110.csv
+2026-11-30 11:10:28,376 | 01_extraccion_api | yfinance BVN.LM: 4516 filas diarias (respuesta OK)
+2026-11-30 11:10:29,969 | 01_extraccion_api | yfinance CVERDEC1.LM: 4516 filas diarias (respuesta OK)
+2026-11-30 11:10:31,849 | 01_extraccion_api | yfinance SCCO: 6539 filas diarias (respuesta OK)
+2026-11-30 11:10:33,520 | 01_extraccion_api | yfinance MINSURI1.LM: 4518 filas diarias (respuesta OK)
+2026-11-30 11:10:35,404 | 01_extraccion_api | yfinance VOLCABC1.LM: 4516 filas diarias (respuesta OK)
+2026-11-30 11:10:37,109 | 01_extraccion_api | yfinance NEXAPEC1.LM: 4519 filas diarias (respuesta OK)
+2026-11-30 11:10:38,606 | 01_extraccion_api | yfinance ATACOBC1.LM: 4525 filas diarias (respuesta OK)
+2026-11-30 11:10:40,070 | 01_extraccion_api | yfinance BROCALI1.LM: 4523 filas diarias (respuesta OK)
+2026-11-30 11:10:41,646 | 01_extraccion_api | yfinance CORAREI1.LM: 4519 filas diarias (respuesta OK)
+2026-11-30 11:10:42,649 | 01_extraccion_api | api_yfinance_crudo.csv ya existe (crudo entregado): la descarga nueva se guarda como api_yfinance_crudo_reejecucion_20261130_1110.csv
+2026-11-30 11:10:42,741 | 01_extraccion_api | yfinance: total 42691 filas guardadas en api_yfinance_crudo_reejecucion_20261130_1110.csv
+2026-11-30 11:10:42,743 | 01_extraccion_api | Fin extracción API
+2026-11-30 11:11:00,598 | 03_limpieza_datos | SMV crudo leído: 415770 filas
+2026-11-30 11:11:02,707 | 03_limpieza_datos | Deuda financiera identificada en 1489 de 1489 empresa-trimestres; EBIT en 1489; EBT en 1489
+2026-11-30 11:11:05,564 | 03_limpieza_datos | Control trimestral vs acumulado (ingresos): 1359 de 1481 empresa-trimestres coinciden (91.8 %); discrepancias nuevas (reexpresiones) = 113, mediana 1.05 % del acumulado; trimestres con Específico = Acumulado: 1
+2026-11-30 11:11:05,567 | 03_limpieza_datos | Control trimestral vs acumulado (utilidad_neta): 1304 de 1481 empresa-trimestres coinciden (88.0 %); discrepancias nuevas (reexpresiones) = 143, mediana 1.83 % del acumulado; trimestres con Específico = Acumulado: 0
+2026-11-30 11:11:05,575 | 03_limpieza_datos | Trimestres duplicados por cambio de código SMV eliminados: 0
+2026-11-30 11:11:05,584 | 03_limpieza_datos | SMV: 1489 empresa-trimestres; monedas: {'USD': 748, 'PEN': 741}
+2026-11-30 11:11:05,616 | 03_limpieza_datos | BCRP: 104 trimestres armonizados
+2026-11-30 11:11:05,760 | 03_limpieza_datos | yfinance: 680 empresa-trimestres con precio de cierre
+2026-11-30 11:11:05,815 | 03_limpieza_datos | Cambios de moneda de presentación dentro de una empresa: 14
+2026-11-30 11:11:05,817 | 03_limpieza_datos | Observaciones con alguna cuenta faltante (se eliminan): 0
+2026-11-30 11:11:05,818 | 03_limpieza_datos | Observaciones con patrimonio <= 0 (razones -> NaN, se conservan): 31
+2026-11-30 11:11:05,823 | 03_limpieza_datos | Observaciones con activos <= 0 (estado inconsistente, razones -> NaN): 1
+2026-11-30 11:11:05,835 | 03_limpieza_datos | Observaciones sin ingresos (margen no definido -> NaN): 28
+2026-11-30 11:11:05,841 | 03_limpieza_datos | Winsorización roe: p1=-25.128, p99=37.957, 30 valores recortados
+2026-11-30 11:11:05,847 | 03_limpieza_datos | Winsorización apalancamiento: p1=0.056, p99=7.154, 30 valores recortados
+2026-11-30 11:11:05,849 | 03_limpieza_datos | Identidad DuPont con razones originales: error máximo = 1.42e-14 p.p.
+2026-11-30 11:11:05,856 | 03_limpieza_datos | ROE atípico (fuera de 3 RIC, se marca y se conserva): 42
+2026-11-30 11:11:06,006 | 03_limpieza_datos | Procesado guardado: datos_procesados_2024200493L.csv (1489 filas de 1489, 17 empresas, 104 trimestres, 47 columnas)
+2026-11-30 11:11:06,021 | 03_limpieza_datos | SHA-256 de datos_procesados_2024200493L.csv: dcff5280d0460aa671c18dcf07809bf0af380e49785f90e9779cce8e08f8582f

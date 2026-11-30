@@ -17,6 +17,7 @@ como llegan (el JSON del BCRP sin modificar y los precios de Yahoo en CSV).
 import json
 import time
 import logging
+from datetime import datetime
 from pathlib import Path
 
 import pandas as pd
@@ -29,6 +30,13 @@ import yfinance as yf
 FECHA_INICIO = "2000-01-01"
 FECHA_CORTE = "2025-12-31"
 USER_AGENT = "UNCP-FinanzasI-Estudiante/1.0 (proyecto academico, codigo 2024200493L)"
+
+# Protección de la evidencia: si el crudo entregado ya existe, una nueva ejecución NO lo
+# sobrescribe; la descarga nueva se guarda con fecha y hora en el nombre. Yahoo Finance
+# puede recalcular los precios ajustados pasados (dividendos), por eso una descarga puede diferir.
+# Para reemplazar los crudos a propósito, poner PROTEGER_CRUDOS = False.
+PROTEGER_CRUDOS = True
+SELLO = datetime.now().strftime("%Y%m%d_%H%M")
 
 # Series del BCRP (frecuencia mensual)
 SERIES_BCRP = {
@@ -73,6 +81,15 @@ logging.basicConfig(
 log = logging.getLogger()
 
 
+def ruta_salida(nombre):
+    """Devuelve la ruta donde guardar un crudo sin pisar el archivo entregado."""
+    ruta = DIR_CRUDOS / nombre
+    if PROTEGER_CRUDOS and ruta.exists():
+        ruta = DIR_CRUDOS / f"{ruta.stem}_reejecucion_{SELLO}{ruta.suffix}"
+        log.info(f"{nombre} ya existe (crudo entregado): la descarga nueva se guarda como {ruta.name}")
+    return ruta
+
+
 # ----------------------------------------------------------------------------
 # 3. BCRPData
 # ----------------------------------------------------------------------------
@@ -106,12 +123,13 @@ def extraer_bcrp():
         time.sleep(1)
 
     # (a) respuestas originales, sin tocar
-    (DIR_CRUDOS / "api_bcrp_crudo.json").write_text(
+    ruta_salida("api_bcrp_crudo.json").write_text(
         json.dumps(respuestas, ensure_ascii=False, indent=1), encoding="utf-8")
     # (b) la misma información en tabla larga
     df = pd.DataFrame(filas)
-    df.to_csv(DIR_CRUDOS / "api_bcrp_crudo.csv", index=False, encoding="utf-8")
-    log.info(f"BCRP: {len(df)} filas guardadas en api_bcrp_crudo.csv")
+    ruta = ruta_salida("api_bcrp_crudo.csv")
+    df.to_csv(ruta, index=False, encoding="utf-8")
+    log.info(f"BCRP: {len(df)} filas guardadas en {ruta.name}")
     return df
 
 
@@ -141,8 +159,9 @@ def extraer_yfinance():
         log.info(f"yfinance {ticker}: {len(h)} filas diarias (respuesta OK)")
         time.sleep(1)
     df = pd.concat(tablas, ignore_index=True)
-    df.to_csv(DIR_CRUDOS / "api_yfinance_crudo.csv", index=False, encoding="utf-8")
-    log.info(f"yfinance: total {len(df)} filas guardadas")
+    ruta = ruta_salida("api_yfinance_crudo.csv")
+    df.to_csv(ruta, index=False, encoding="utf-8")
+    log.info(f"yfinance: total {len(df)} filas guardadas en {ruta.name}")
     return df
 
 

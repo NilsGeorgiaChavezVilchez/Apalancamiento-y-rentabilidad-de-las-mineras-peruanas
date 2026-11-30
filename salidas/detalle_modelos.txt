@@ -1,4 +1,4 @@
-Variable dependiente: ROE trimestral winsorizado (%). *** p<0.01, ** p<0.05, * p<0.10
+Variable dependiente: ROE trimestral winsorizado (%) salvo indicación. *** p<0.01, ** p<0.05, * p<0.10
 
 ===== MCO agrupado =====
                           PooledOLS Estimation Summary                          
@@ -6,8 +6,8 @@ Variable dependiente: ROE trimestral winsorizado (%). *** p<0.01, ** p<0.05, * p
 Dep. Variable:                  roe_w   R-squared:                        0.0479
 Estimator:                  PooledOLS   R-squared (Between):              0.0227
 No. Observations:                1457   R-squared (Within):               0.0546
-Date:                Sat, Nov 28 2026   R-squared (Overall):              0.0479
-Time:                        22:04:19   Log-likelihood                   -5250.8
+Date:                Mon, Nov 30 2026   R-squared (Overall):              0.0479
+Time:                        11:07:07   Log-likelihood                   -5250.8
 Cov. Estimator:             Clustered                                           
                                         F-statistic:                      18.272
 Entities:                          17   P-value                           0.0000
@@ -37,8 +37,8 @@ tipo_cambio         -1.3563     1.4180    -0.9565     0.3390     -4.1379      1.
 Dep. Variable:                  roe_w   R-squared:                        0.1145
 Estimator:              RandomEffects   R-squared (Between):             -1.0134
 No. Observations:                1457   R-squared (Within):               0.1246
-Date:                Sat, Nov 28 2026   R-squared (Overall):             -0.1708
-Time:                        22:04:19   Log-likelihood                   -5046.0
+Date:                Mon, Nov 30 2026   R-squared (Overall):             -0.1708
+Time:                        11:07:07   Log-likelihood                   -5046.0
 Cov. Estimator:             Clustered                                           
                                         F-statistic:                      46.114
 Entities:                          17   P-value                           0.0000
@@ -68,8 +68,8 @@ tipo_cambio         -0.4989     1.5455    -0.3228     0.7469     -3.5306      2.
 Dep. Variable:                  roe_w   R-squared:                        0.1268
 Estimator:                   PanelOLS   R-squared (Between):             -10.438
 No. Observations:                1457   R-squared (Within):               0.1268
-Date:                Sat, Nov 28 2026   R-squared (Overall):             -4.7648
-Time:                        22:04:19   Log-likelihood                   -5027.0
+Date:                Mon, Nov 30 2026   R-squared (Overall):             -4.7648
+Time:                        11:07:07   Log-likelihood                   -5027.0
 Cov. Estimator:             Clustered                                           
                                         F-statistic:                      52.114
 Entities:                          17   P-value                           0.0000
@@ -104,8 +104,8 @@ Included effects: Entity
 Dep. Variable:                  roe_w   R-squared:                        0.1268
 Estimator:                   PanelOLS   R-squared (Between):             -10.438
 No. Observations:                1457   R-squared (Within):               0.1268
-Date:                Sat, Nov 28 2026   R-squared (Overall):             -4.7648
-Time:                        22:04:19   Log-likelihood                   -5027.0
+Date:                Mon, Nov 30 2026   R-squared (Overall):             -4.7648
+Time:                        11:07:07   Log-likelihood                   -5027.0
 Cov. Estimator:        Driscoll-Kraay                                           
                                         F-statistic:                      52.114
 Entities:                          17   P-value                           0.0000
@@ -140,8 +140,8 @@ Included effects: Entity
 Dep. Variable:                  roe_w   R-squared:                        0.1840
 Estimator:                   PanelOLS   R-squared (Between):             -61.228
 No. Observations:                1457   R-squared (Within):               0.1840
-Date:                Sat, Nov 28 2026   R-squared (Overall):             -28.008
-Time:                        22:04:19   Log-likelihood                   -4977.6
+Date:                Mon, Nov 30 2026   R-squared (Overall):             -28.008
+Time:                        11:07:07   Log-likelihood                   -4977.6
 Cov. Estimator:        Driscoll-Kraay                                           
                                         F-statistic:                      80.967
 Entities:                          17   P-value                           0.0000
@@ -176,8 +176,8 @@ Included effects: Entity
 Dep. Variable:                  roe_w   R-squared:                        0.0004
 Estimator:                   PanelOLS   R-squared (Between):              0.3394
 No. Observations:                1457   R-squared (Within):              -0.0025
-Date:                Sat, Nov 28 2026   R-squared (Overall):              0.1461
-Time:                        22:04:19   Log-likelihood                   -4856.3
+Date:                Mon, Nov 30 2026   R-squared (Overall):              0.1461
+Time:                        11:07:07   Log-likelihood                   -4856.3
 Cov. Estimator:             Clustered                                           
                                         F-statistic:                      0.2352
 Entities:                          17   P-value                           0.7904
@@ -204,23 +204,23 @@ Distribution: F(119,1335)
 
 Included effects: Entity, Time
 
-===== Efecto palanca =====
+===== Rezagos distribuidos =====
                           PanelOLS Estimation Summary                           
 ================================================================================
-Dep. Variable:                  roe_w   R-squared:                        0.1395
-Estimator:                   PanelOLS   R-squared (Between):             -12.666
-No. Observations:                1457   R-squared (Within):               0.1395
-Date:                Sat, Nov 28 2026   R-squared (Overall):             -5.7242
-Time:                        22:04:20   Log-likelihood                   -5016.3
+Dep. Variable:                  roe_w   R-squared:                        0.1831
+Estimator:                   PanelOLS   R-squared (Between):             -6.6050
+No. Observations:                1408   R-squared (Within):               0.1831
+Date:                Mon, Nov 30 2026   R-squared (Overall):             -2.9581
+Time:                        11:06:52   Log-likelihood                   -4824.7
 Cov. Estimator:        Driscoll-Kraay                                           
-                                        F-statistic:                      46.509
+                                        F-statistic:                      38.746
 Entities:                          17   P-value                           0.0000
-Avg Obs:                       85.706   Distribution:                  F(5,1435)
+Avg Obs:                       82.824   Distribution:                  F(8,1383)
 Min Obs:                       19.000                                           
-Max Obs:                       104.00   F-statistic (robust):             8.8199
+Max Obs:                      100.000   F-statistic (robust):             20.294
                                         P-value                           0.0000
-Time periods:                     104   Distribution:                  F(5,1435)
-Avg Obs:                       14.010                                           
+Time periods:                     100   Distribution:                  F(8,1383)
+Avg Obs:                       14.080                                           
 Min Obs:                       12.000                                           
 Max Obs:                       17.000                                           
                                                                                 
@@ -228,103 +228,72 @@ Max Obs:                       17.000
 ====================================================================================
                   Parameter  Std. Err.     T-stat    P-value    Lower CI    Upper CI
 ------------------------------------------------------------------------------------
-apalancamiento_w    -0.4161     0.6264    -0.6643     0.5066     -1.6449      0.8127
-ln_cobre             6.2816     1.4171     4.4327     0.0000      3.5018      9.0614
-ln_activos          -3.8403     0.6647    -5.7774     0.0000     -5.1442     -2.5364
-tipo_cambio         -0.5909     1.3780    -0.4288     0.6681     -3.2940      2.1122
-apal_x_cobre         1.4329     0.9177     1.5615     0.1186     -0.3672      3.2331
+apalancamiento_w    -0.3094     0.4687    -0.6601     0.5093     -1.2287      0.6100
+ln_cobre             19.184     2.1770     8.8122     0.0000      14.914      23.455
+ln_cobre_l1         -8.8922     3.1617    -2.8125     0.0050     -15.094     -2.6900
+ln_cobre_l2         -0.3637     3.7642    -0.0966     0.9230     -7.7479      7.0205
+ln_cobre_l3          1.9281     2.7186     0.7092     0.4783     -3.4048      7.2610
+ln_cobre_l4         -6.8128     2.9328    -2.3229     0.0203     -12.566     -1.0595
+ln_activos          -2.1765     0.8117    -2.6815     0.0074     -3.7687     -0.5843
+tipo_cambio         -1.6733     1.1035    -1.5163     0.1297     -3.8380      0.4915
 ====================================================================================
 
-F-test for Poolability: 33.432
+F-test for Poolability: 27.377
 P-value: 0.0000
-Distribution: F(16,1435)
-
-Included effects: Entity
-
-===== No linealidad =====
-                          PanelOLS Estimation Summary                           
-================================================================================
-Dep. Variable:                  roe_w   R-squared:                        0.1268
-Estimator:                   PanelOLS   R-squared (Between):             -10.393
-No. Observations:                1457   R-squared (Within):               0.1268
-Date:                Sat, Nov 28 2026   R-squared (Overall):             -4.7451
-Time:                        22:04:20   Log-likelihood                   -5026.9
-Cov. Estimator:        Driscoll-Kraay                                           
-                                        F-statistic:                      41.692
-Entities:                          17   P-value                           0.0000
-Avg Obs:                       85.706   Distribution:                  F(5,1435)
-Min Obs:                       19.000                                           
-Max Obs:                       104.00   F-statistic (robust):             8.3695
-                                        P-value                           0.0000
-Time periods:                     104   Distribution:                  F(5,1435)
-Avg Obs:                       14.010                                           
-Min Obs:                       12.000                                           
-Max Obs:                       17.000                                           
-                                                                                
-                                 Parameter Estimates                                 
-=====================================================================================
-                   Parameter  Std. Err.     T-stat    P-value    Lower CI    Upper CI
--------------------------------------------------------------------------------------
-apalancamiento_w     -0.2165     1.4307    -0.1513     0.8797     -3.0229      2.5900
-ln_cobre              7.5613     1.2086     6.2565     0.0000      5.1906      9.9320
-ln_activos           -3.8061     0.6699    -5.6820     0.0000     -5.1202     -2.4921
-tipo_cambio          -0.3514     1.3968    -0.2516     0.8014     -3.0914      2.3885
-apalancamiento_w2    -0.0356     0.2162    -0.1646     0.8693     -0.4596      0.3885
-=====================================================================================
-
-F-test for Poolability: 32.200
-P-value: 0.0000
-Distribution: F(16,1435)
+Distribution: F(16,1383)
 
 Included effects: Entity
 
 ===== Heterogeneidad por metal =====
                           PanelOLS Estimation Summary                           
 ================================================================================
-Dep. Variable:                  roe_w   R-squared:                        0.1863
-Estimator:                   PanelOLS   R-squared (Between):             -57.077
-No. Observations:                1457   R-squared (Within):               0.1863
-Date:                Sat, Nov 28 2026   R-squared (Overall):             -26.649
-Time:                        22:04:20   Log-likelihood                   -4975.6
+Dep. Variable:                  roe_w   R-squared:                        0.1563
+Estimator:                   PanelOLS   R-squared (Between):             -13.640
+No. Observations:                1457   R-squared (Within):               0.1563
+Date:                Mon, Nov 30 2026   R-squared (Overall):             -6.1132
+Time:                        11:07:11   Log-likelihood                   -5001.9
 Cov. Estimator:        Driscoll-Kraay                                           
-                                        F-statistic:                      46.863
+                                        F-statistic:                      26.493
 Entities:                          17   P-value                           0.0000
-Avg Obs:                       85.706   Distribution:                  F(7,1433)
+Avg Obs:                       85.706   Distribution:                 F(10,1430)
 Min Obs:                       19.000                                           
-Max Obs:                       104.00   F-statistic (robust):             36.845
+Max Obs:                       104.00   F-statistic (robust):             8.1335
                                         P-value                           0.0000
-Time periods:                     104   Distribution:                  F(7,1433)
+Time periods:                     104   Distribution:                 F(10,1430)
 Avg Obs:                       14.010                                           
 Min Obs:                       12.000                                           
 Max Obs:                       17.000                                           
                                                                                 
-                                  Parameter Estimates                                   
-========================================================================================
-                      Parameter  Std. Err.     T-stat    P-value    Lower CI    Upper CI
-----------------------------------------------------------------------------------------
-apalancamiento_w        -0.0815     0.4719    -0.1727     0.8629     -1.0071      0.8441
-ln_cobre                 13.489     1.5248     8.8464     0.0000      10.498      16.480
-ln_cobre_x_cuprifera    -0.0866     1.0734    -0.0807     0.9357     -2.1923      2.0190
-ln_oro                  -8.2147     2.2573    -3.6391     0.0003     -12.643     -3.7867
-ln_oro_x_aurifera        1.3047     1.7051     0.7652     0.4443     -2.0400      4.6494
-ln_activos              -1.4604     0.9266    -1.5760     0.1152     -3.2781      0.3573
-tipo_cambio              0.8401     1.2358     0.6798     0.4967     -1.5840      3.2642
-========================================================================================
+                                    Parameter Estimates                                    
+===========================================================================================
+                         Parameter  Std. Err.     T-stat    P-value    Lower CI    Upper CI
+-------------------------------------------------------------------------------------------
+apal_x_Cobre               -0.3937     1.9466    -0.2023     0.8397     -4.2122      3.4247
+apal_x_Oro                 -0.8897     0.5468    -1.6271     0.1039     -1.9623      0.1829
+apal_x_Polimetálica        -1.7150     0.6529    -2.6267     0.0087     -2.9958     -0.4342
+apal_x_Estaño y hierro      1.5620     1.0733     1.4553     0.1458     -0.5434      3.6674
+cobre_x_Cobre               8.8286     1.5971     5.5280     0.0000      5.6957      11.961
+cobre_x_Oro                 6.0368     1.3891     4.3459     0.0000      3.3120      8.7617
+cobre_x_Polimetálica        7.7084     1.3020     5.9205     0.0000      5.1544      10.262
+cobre_x_Estaño y hierro     10.852     1.5364     7.0635     0.0000      7.8384      13.866
+ln_activos                 -4.4497     0.7354    -6.0510     0.0000     -5.8921     -3.0072
+tipo_cambio                -0.1777     1.3253    -0.1341     0.8933     -2.7775      2.4221
+===========================================================================================
 
-F-test for Poolability: 25.382
+F-test for Poolability: 16.056
 P-value: 0.0000
-Distribution: F(16,1433)
+Distribution: F(16,1430)
 
 Included effects: Entity
 
-===== (1) Base =====
+===== Base (Modelo 1) =====
                           PanelOLS Estimation Summary                           
 ================================================================================
 Dep. Variable:                  roe_w   R-squared:                        0.1268
 Estimator:                   PanelOLS   R-squared (Between):             -10.438
 No. Observations:                1457   R-squared (Within):               0.1268
-Date:                Sat, Nov 28 2026   R-squared (Overall):             -4.7648
-Time:                        22:04:20   Log-likelihood                   -5027.0
+Date:                Mon, Nov 30 2026   R-squared (Overall):             -4.7648
+Time:                        11:07:10   Log-likelihood                   -5027.0
 Cov. Estimator:        Driscoll-Kraay                                           
                                         F-statistic:                      52.114
 Entities:                          17   P-value                           0.0000
@@ -353,14 +322,14 @@ Distribution: F(16,1436)
 
 Included effects: Entity
 
-===== (2) ROE sin winsorizar =====
+===== ROE sin winsorizar =====
                           PanelOLS Estimation Summary                           
 ================================================================================
 Dep. Variable:                    roe   R-squared:                        0.1105
 Estimator:                   PanelOLS   R-squared (Between):             -9.7181
 No. Observations:                1457   R-squared (Within):               0.1105
-Date:                Sat, Nov 28 2026   R-squared (Overall):             -3.6170
-Time:                        22:04:20   Log-likelihood                   -5277.7
+Date:                Mon, Nov 30 2026   R-squared (Overall):             -3.6170
+Time:                        11:07:10   Log-likelihood                   -5277.7
 Cov. Estimator:        Driscoll-Kraay                                           
                                         F-statistic:                      44.598
 Entities:                          17   P-value                           0.0000
@@ -389,20 +358,56 @@ Distribution: F(16,1436)
 
 Included effects: Entity
 
-===== (3) ROA =====
+===== ROE con saldos promedio =====
                           PanelOLS Estimation Summary                           
 ================================================================================
-Dep. Variable:                    roa   R-squared:                        0.1958
-Estimator:                   PanelOLS   R-squared (Between):             -20.759
-No. Observations:                1457   R-squared (Within):               0.1958
-Date:                Sat, Nov 28 2026   R-squared (Overall):             -8.9933
-Time:                        22:04:20   Log-likelihood                   -4086.1
+Dep. Variable:             roe_prom_w   R-squared:                        0.1187
+Estimator:                   PanelOLS   R-squared (Between):             -9.4578
+No. Observations:                1424   R-squared (Within):               0.1187
+Date:                Mon, Nov 30 2026   R-squared (Overall):             -4.8015
+Time:                        11:07:10   Log-likelihood                   -4934.2
 Cov. Estimator:        Driscoll-Kraay                                           
-                                        F-statistic:                      87.384
+                                        F-statistic:                      47.254
+Entities:                          17   P-value                           0.0000
+Avg Obs:                       83.765   Distribution:                  F(4,1403)
+Min Obs:                       18.000                                           
+Max Obs:                       103.00   F-statistic (robust):             8.9567
+                                        P-value                           0.0000
+Time periods:                     103   Distribution:                  F(4,1403)
+Avg Obs:                       13.825                                           
+Min Obs:                       12.000                                           
+Max Obs:                       17.000                                           
+                                                                                
+                                Parameter Estimates                                 
+====================================================================================
+                  Parameter  Std. Err.     T-stat    P-value    Lower CI    Upper CI
+------------------------------------------------------------------------------------
+apalancamiento_w    -0.4706     0.5586    -0.8425     0.3996     -1.5664      0.6252
+ln_cobre             7.4173     1.2621     5.8768     0.0000      4.9414      9.8932
+ln_activos          -3.8455     0.7050    -5.4548     0.0000     -5.2284     -2.4625
+tipo_cambio         -0.3288     1.4419    -0.2280     0.8197     -3.1573      2.4997
+====================================================================================
+
+F-test for Poolability: 32.044
+P-value: 0.0000
+Distribution: F(16,1403)
+
+Included effects: Entity
+
+===== ROA como dependiente =====
+                          PanelOLS Estimation Summary                           
+================================================================================
+Dep. Variable:                  roa_w   R-squared:                        0.2090
+Estimator:                   PanelOLS   R-squared (Between):             -19.609
+No. Observations:                1457   R-squared (Within):               0.2090
+Date:                Mon, Nov 30 2026   R-squared (Overall):             -9.0927
+Time:                        11:07:10   Log-likelihood                   -3987.5
+Cov. Estimator:        Driscoll-Kraay                                           
+                                        F-statistic:                      94.837
 Entities:                          17   P-value                           0.0000
 Avg Obs:                       85.706   Distribution:                  F(4,1436)
 Min Obs:                       19.000                                           
-Max Obs:                       104.00   F-statistic (robust):             13.718
+Max Obs:                       104.00   F-statistic (robust):             13.824
                                         P-value                           0.0000
 Time periods:                     104   Distribution:                  F(4,1436)
 Avg Obs:                       14.010                                           
@@ -413,26 +418,62 @@ Max Obs:                       17.000
 ====================================================================================
                   Parameter  Std. Err.     T-stat    P-value    Lower CI    Upper CI
 ------------------------------------------------------------------------------------
-apalancamiento_w    -0.6916     0.1352    -5.1168     0.0000     -0.9567     -0.4265
-ln_cobre             4.6873     0.7721     6.0708     0.0000      3.1727      6.2019
-ln_activos          -2.6412     0.4353    -6.0676     0.0000     -3.4951     -1.7873
-tipo_cambio         -0.5098     0.8703    -0.5858     0.5581     -2.2169      1.1973
+apalancamiento_w    -0.6886     0.1343    -5.1262     0.0000     -0.9521     -0.4251
+ln_cobre             4.5450     0.7337     6.1948     0.0000      3.1058      5.9842
+ln_activos          -2.5223     0.4062    -6.2098     0.0000     -3.3190     -1.7255
+tipo_cambio         -0.5472     0.8786    -0.6228     0.5335     -2.2707      1.1764
 ====================================================================================
 
-F-test for Poolability: 30.794
+F-test for Poolability: 33.628
 P-value: 0.0000
 Distribution: F(16,1436)
 
 Included effects: Entity
 
-===== (4) Regresores rezagados =====
+===== Modelo 2 (oro en vez de tipo de cambio) =====
+                          PanelOLS Estimation Summary                           
+================================================================================
+Dep. Variable:                  roe_w   R-squared:                        0.1840
+Estimator:                   PanelOLS   R-squared (Between):             -61.228
+No. Observations:                1457   R-squared (Within):               0.1840
+Date:                Mon, Nov 30 2026   R-squared (Overall):             -28.008
+Time:                        11:07:10   Log-likelihood                   -4977.6
+Cov. Estimator:        Driscoll-Kraay                                           
+                                        F-statistic:                      80.967
+Entities:                          17   P-value                           0.0000
+Avg Obs:                       85.706   Distribution:                  F(4,1436)
+Min Obs:                       19.000                                           
+Max Obs:                       104.00   F-statistic (robust):             42.184
+                                        P-value                           0.0000
+Time periods:                     104   Distribution:                  F(4,1436)
+Avg Obs:                       14.010                                           
+Min Obs:                       12.000                                           
+Max Obs:                       17.000                                           
+                                                                                
+                                Parameter Estimates                                 
+====================================================================================
+                  Parameter  Std. Err.     T-stat    P-value    Lower CI    Upper CI
+------------------------------------------------------------------------------------
+apalancamiento_w    -0.0799     0.4613    -0.1731     0.8626     -0.9847      0.8250
+ln_cobre             12.989     1.5015     8.6503     0.0000      10.043      15.934
+ln_activos          -1.3684     0.9076    -1.5078     0.1318     -3.1488      0.4119
+ln_oro              -7.8282     2.2477    -3.4828     0.0005     -12.237     -3.4191
+====================================================================================
+
+F-test for Poolability: 26.238
+P-value: 0.0000
+Distribution: F(16,1436)
+
+Included effects: Entity
+
+===== Regresores rezagados un trimestre =====
                           PanelOLS Estimation Summary                           
 ================================================================================
 Dep. Variable:                  roe_w   R-squared:                        0.1466
 Estimator:                   PanelOLS   R-squared (Between):             -12.466
 No. Observations:                1437   R-squared (Within):               0.1466
-Date:                Sat, Nov 28 2026   R-squared (Overall):             -6.1254
-Time:                        22:04:20   Log-likelihood                   -4926.6
+Date:                Mon, Nov 30 2026   R-squared (Overall):             -6.1254
+Time:                        11:07:10   Log-likelihood                   -4926.6
 Cov. Estimator:        Driscoll-Kraay                                           
                                         F-statistic:                      60.817
 Entities:                          17   P-value                           0.0000
@@ -461,14 +502,14 @@ Distribution: F(16,1416)
 
 Included effects: Entity
 
-===== (5) Dinámico =====
+===== Dinámico (con ROE t-1) =====
                           PanelOLS Estimation Summary                           
 ================================================================================
 Dep. Variable:                  roe_w   R-squared:                        0.3862
 Estimator:                   PanelOLS   R-squared (Between):             -1.2215
 No. Observations:                1437   R-squared (Within):               0.3862
-Date:                Sat, Nov 28 2026   R-squared (Overall):             -0.4513
-Time:                        22:04:20   Log-likelihood                   -4689.8
+Date:                Mon, Nov 30 2026   R-squared (Overall):             -0.4513
+Time:                        11:07:10   Log-likelihood                   -4689.8
 Cov. Estimator:        Driscoll-Kraay                                           
                                         F-statistic:                      178.06
 Entities:                          17   P-value                           0.0000
@@ -498,14 +539,14 @@ Distribution: F(16,1415)
 
 Included effects: Entity
 
-===== (6) 2011-2025 (NIIF) =====
+===== Periodo NIIF (2011–2025) =====
                           PanelOLS Estimation Summary                           
 ================================================================================
 Dep. Variable:                  roe_w   R-squared:                        0.0717
 Estimator:                   PanelOLS   R-squared (Between):              0.1074
 No. Observations:                 794   R-squared (Within):               0.0717
-Date:                Sat, Nov 28 2026   R-squared (Overall):              0.0766
-Time:                        22:04:20   Log-likelihood                   -2656.8
+Date:                Mon, Nov 30 2026   R-squared (Overall):              0.0766
+Time:                        11:07:10   Log-likelihood                   -2656.8
 Cov. Estimator:        Driscoll-Kraay                                           
                                         F-statistic:                      14.960
 Entities:                          15   P-value                           0.0000
@@ -534,14 +575,14 @@ Distribution: F(14,775)
 
 Included effects: Entity
 
-===== (7) 2000-2010 =====
+===== Periodo pre-NIIF (2000–2010) =====
                           PanelOLS Estimation Summary                           
 ================================================================================
 Dep. Variable:                  roe_w   R-squared:                        0.3435
 Estimator:                   PanelOLS   R-squared (Between):             -18.432
 No. Observations:                 663   R-squared (Within):               0.3435
-Date:                Sat, Nov 28 2026   R-squared (Overall):             -8.4062
-Time:                        22:04:20   Log-likelihood                   -2237.3
+Date:                Mon, Nov 30 2026   R-squared (Overall):             -8.4062
+Time:                        11:07:10   Log-likelihood                   -2237.3
 Cov. Estimator:        Driscoll-Kraay                                           
                                         F-statistic:                      83.964
 Entities:                          17   P-value                           0.0000
@@ -570,14 +611,14 @@ Distribution: F(16,642)
 
 Included effects: Entity
 
-===== (8) Sin retiradas =====
+===== Sin empresas retiradas =====
                           PanelOLS Estimation Summary                           
 ================================================================================
 Dep. Variable:                  roe_w   R-squared:                        0.1525
 Estimator:                   PanelOLS   R-squared (Between):             -18.315
 No. Observations:                1307   R-squared (Within):               0.1525
-Date:                Sat, Nov 28 2026   R-squared (Overall):             -7.3640
-Time:                        22:04:20   Log-likelihood                   -4451.2
+Date:                Mon, Nov 30 2026   R-squared (Overall):             -7.3640
+Time:                        11:07:10   Log-likelihood                   -4451.2
 Cov. Estimator:        Driscoll-Kraay                                           
                                         F-statistic:                      58.027
 Entities:                          13   P-value                           0.0000
@@ -606,39 +647,111 @@ Distribution: F(12,1290)
 
 Included effects: Entity
 
-===== (9) Macro en diferencias =====
+===== Sin ROE atípicos (3 RIC) =====
                           PanelOLS Estimation Summary                           
 ================================================================================
-Dep. Variable:                  roe_w   R-squared:                        0.0879
-Estimator:                   PanelOLS   R-squared (Between):              0.0956
-No. Observations:                1445   R-squared (Within):               0.0879
-Date:                Sat, Nov 28 2026   R-squared (Overall):              0.0975
-Time:                        22:04:20   Log-likelihood                   -5019.3
+Dep. Variable:                  roe_w   R-squared:                        0.1206
+Estimator:                   PanelOLS   R-squared (Between):             -9.4537
+No. Observations:                1415   R-squared (Within):               0.1206
+Date:                Mon, Nov 30 2026   R-squared (Overall):             -5.3490
+Time:                        11:07:10   Log-likelihood                   -4623.1
 Cov. Estimator:        Driscoll-Kraay                                           
-                                        F-statistic:                      34.305
+                                        F-statistic:                      47.802
 Entities:                          17   P-value                           0.0000
-Avg Obs:                       85.000   Distribution:                  F(4,1424)
+Avg Obs:                       83.235   Distribution:                  F(4,1394)
 Min Obs:                       19.000                                           
-Max Obs:                       103.00   F-statistic (robust):             4.2680
-                                        P-value                           0.0019
-Time periods:                     103   Distribution:                  F(4,1424)
-Avg Obs:                       14.029                                           
-Min Obs:                       12.000                                           
+Max Obs:                       104.00   F-statistic (robust):             12.298
+                                        P-value                           0.0000
+Time periods:                     104   Distribution:                  F(4,1394)
+Avg Obs:                       13.606                                           
+Min Obs:                       11.000                                           
 Max Obs:                       17.000                                           
                                                                                 
                                 Parameter Estimates                                 
 ====================================================================================
                   Parameter  Std. Err.     T-stat    P-value    Lower CI    Upper CI
 ------------------------------------------------------------------------------------
-apalancamiento_w    -0.6735     0.4457    -1.5109     0.1310     -1.5478      0.2009
-d_ln_cobre           13.284     4.7073     2.8221     0.0048      4.0502      22.518
-ln_activos           0.1534     0.6726     0.2281     0.8196     -1.1659      1.4727
-d_tipo_cambio       -15.083     5.7136    -2.6398     0.0084     -26.291     -3.8747
+apalancamiento_w    -0.2489     0.5249    -0.4743     0.6354     -1.2786      0.7807
+ln_cobre             6.1076     1.0381     5.8835     0.0000      4.0712      8.1440
+ln_activos          -3.1142     0.5257    -5.9243     0.0000     -4.1454     -2.0830
+tipo_cambio         -0.7473     1.2390    -0.6031     0.5465     -3.1778      1.6833
 ====================================================================================
 
-F-test for Poolability: 23.605
+F-test for Poolability: 30.100
 P-value: 0.0000
-Distribution: F(16,1424)
+Distribution: F(16,1394)
+
+Included effects: Entity
+
+===== Solo estados en US$ =====
+                          PanelOLS Estimation Summary                           
+================================================================================
+Dep. Variable:                  roe_w   R-squared:                        0.2865
+Estimator:                   PanelOLS   R-squared (Between):             -21.913
+No. Observations:                 729   R-squared (Within):               0.2865
+Date:                Mon, Nov 30 2026   R-squared (Overall):             -21.427
+Time:                        11:07:10   Log-likelihood                   -2382.3
+Cov. Estimator:        Driscoll-Kraay                                           
+                                        F-statistic:                      71.489
+Entities:                          13   P-value                           0.0000
+Avg Obs:                       56.077   Distribution:                   F(4,712)
+Min Obs:                       4.0000                                           
+Max Obs:                       101.00   F-statistic (robust):             18.239
+                                        P-value                           0.0000
+Time periods:                     101   Distribution:                   F(4,712)
+Avg Obs:                       7.2178                                           
+Min Obs:                       1.0000                                           
+Max Obs:                       11.000                                           
+                                                                                
+                                Parameter Estimates                                 
+====================================================================================
+                  Parameter  Std. Err.     T-stat    P-value    Lower CI    Upper CI
+------------------------------------------------------------------------------------
+apalancamiento_w     1.7214     0.7667     2.2452     0.0251      0.2161      3.2267
+ln_cobre             12.815     2.1079     6.0793     0.0000      8.6761      16.953
+ln_activos          -6.8513     1.0356    -6.6155     0.0000     -8.8845     -4.8180
+tipo_cambio         -2.4063     1.5763    -1.5266     0.1273     -5.5010      0.6884
+====================================================================================
+
+F-test for Poolability: 34.814
+P-value: 0.0000
+Distribution: F(12,712)
+
+Included effects: Entity
+
+===== Solo estados en soles =====
+                          PanelOLS Estimation Summary                           
+================================================================================
+Dep. Variable:                  roe_w   R-squared:                        0.1850
+Estimator:                   PanelOLS   R-squared (Between):              0.1293
+No. Observations:                 728   R-squared (Within):               0.1850
+Date:                Mon, Nov 30 2026   R-squared (Overall):              0.0384
+Time:                        11:07:10   Log-likelihood                   -2518.2
+Cov. Estimator:        Driscoll-Kraay                                           
+                                        F-statistic:                      40.241
+Entities:                          15   P-value                           0.0000
+Avg Obs:                       48.533   Distribution:                   F(4,709)
+Min Obs:                       18.000                                           
+Max Obs:                       104.00   F-statistic (robust):             13.453
+                                        P-value                           0.0000
+Time periods:                     104   Distribution:                   F(4,709)
+Avg Obs:                       7.0000                                           
+Min Obs:                       3.0000                                           
+Max Obs:                       15.000                                           
+                                                                                
+                                Parameter Estimates                                 
+====================================================================================
+                  Parameter  Std. Err.     T-stat    P-value    Lower CI    Upper CI
+------------------------------------------------------------------------------------
+apalancamiento_w    -1.3400     0.6624    -2.0229     0.0435     -2.6406     -0.0395
+ln_cobre             7.2927     1.2888     5.6587     0.0000      4.7625      9.8229
+ln_activos          -0.3734     0.5195    -0.7187     0.4725     -1.3935      0.6466
+tipo_cambio          2.8379     1.6600     1.7096     0.0878     -0.4212      6.0970
+====================================================================================
+
+F-test for Poolability: 19.638
+P-value: 0.0000
+Distribution: F(14,709)
 
 Included effects: Entity
 

@@ -1,0 +1,12 @@
+\begin{tabular}{llllrrrrrlll}
+\toprule
+Hipótesis & H0 & H1 & Prueba & α & Estimación & EE & Estadístico & p & IC 95 % & Decisión & Interpretación económica \\
+\midrule
+H1 & β1 ≤ 0 & β1 > 0 & t unilateral (EF, Driscoll-Kraay) & 0.050 & -0.446 & 0.513 & -0.870 & 0.808 & [-1.451; 0.559] & No se rechaza H0 & Dentro de cada empresa, más pasivo por sol de patrimonio no se asocia con un ROE mayor. \\
+H2 & β2 ≤ 0 & β2 > 0 & t unilateral (EF, Driscoll-Kraay) & 0.050 & 7.556 & 1.208 & 6.254 & 0.000 & [5.188; 9.924] & Se rechaza H0 & Dentro de cada empresa, un precio del cobre más alto se asocia con un ROE mayor. \\
+H3 (frente a rotación) & s_margen ≤ s_rotación & s_margen > s_rotación & Bootstrap unilateral por bloques de empresa y de 5 trimestres comunes (p = el mayor) & 0.050 & 84.232 & 10.633 & 7.922 & 0.001 & [60.59; 103.13] & Se rechaza H0 & El margen aporta más que la rotación a la varianza de las variaciones del ROE. \\
+H3 (frente a multiplicador) & s_margen ≤ s_multiplicador & s_margen > s_multiplicador & Bootstrap unilateral por bloques de empresa y de 5 trimestres comunes (p = el mayor) & 0.050 & 84.217 & 7.764 & 10.847 & 0.001 & [65.67; 97.22] & Se rechaza H0 & El margen aporta más que el multiplicador a la varianza de las variaciones del ROE. \\
+H3 (conjunta) & s_margen ≤ máx(s_rotación, s_multiplicador) & s_margen > ambos & Intersección-unión & 0.050 & NaN & NaN & NaN & 0.001 &  & Se rechaza H0 & El margen es el componente que más contribuye a la variabilidad del ROE. \\
+H4 & γ1 = … = γ4 = 0 & Algún γk ≠ 0 & Wald χ²(4), EF con Driscoll-Kraay & 0.050 & -0.009 & 0.003 & 24.572 & 0.000 & [-0.015; -0.004] & Se rechaza H0 & El ROE pasado anticipa el pasivo/patrimonio futuro; la suma de coeficientes negativa es coherente con la jerarquía financiera. Es precedencia predictiva, no causalidad económica. \\
+\bottomrule
+\end{tabular}

@@ -1,3 +1,0 @@
-Hipótesis nula,Chi2 de Wald,gl,p-valor,Suma de coeficientes,Observaciones,Conclusión
-Deuda/patrimonio -> ROE: no hay causalidad,5.5426,4,0.236,1.0709,1377,No hay causalidad
-ROE -> Deuda/patrimonio: no hay causalidad,24.572,4,0.0001,-0.0093,1377,Hay causalidad de Granger
