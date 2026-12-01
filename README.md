@@ -10,7 +10,7 @@
 
 ## Base obtenida
 
-`datos_procesados/datos_procesados_2024200493L.csv`: panel no balanceado de **17 mineras, 2000T1-2025T4, 1489 observaciones empresa-trimestre**, 47 columnas separadas por punto y coma (`;`), con punto decimal. Las 29 columnas originales no cambian (mismos valores que la versión 1); la versión 2 agrega 18 columnas al final (deuda financiera, gastos financieros, EBIT, EBT, DuPont de cinco factores, saldos promedio y marcas de calidad; ver `diccionario_variables.md`). La primera columna es `Id` (1, 2, 3...), seguida de `anio`, `periodo` y `trimestre`; las filas están ordenadas por año, trimestre y empresa. Llave común: `empresa` + `anio` + `trimestre`.
+`datos_procesados/datos_procesados_2024200493L.csv`: panel no balanceado de **17 mineras, 2000T1-2025T4, 1489 observaciones empresa-trimestre**, 47 columnas separadas por punto y coma (`;`), con punto decimal. Las primeras 29 columnas son las variables básicas del panel y las 18 últimas son derivadas (deuda financiera, gastos financieros, EBIT, EBT, DuPont de cinco factores, saldos promedio y marcas de calidad; ver `diccionario_variables.md`). La primera columna es `Id` (1, 2, 3...), seguida de `anio`, `periodo` y `trimestre`; las filas están ordenadas por año, trimestre y empresa. Llave común: `empresa` + `anio` + `trimestre`.
 
 - 13 mineras vigentes en la SMV y 4 que ya dejaron de reportar (Raura, Condestable, Yanacocha y Gold Fields La Cima). Incluir a las retiradas reduce el sesgo de supervivencia.
 - El único hueco interno del panel es Nexa Perú 2004T4: la SMV no lista ese documento. Cerro Verde empieza en 2000T4.
@@ -23,9 +23,9 @@
 dcff5280d0460aa671c18dcf07809bf0af380e49785f90e9779cce8e08f8582f
 ```
 
-El archivo se guarda con fin de línea `\n` para que el SHA-256 sea el mismo en Windows y en Linux. El hash de la versión 1 (29 columnas) era `66efc57b...c54d`. El 30 de noviembre de 2026 la base se regeneró con los datos crudos entregados (extracción de Yahoo Finance del 26 de noviembre a las 14:21, la última del log); solo cambian `precio_accion` (hasta 0.000015) y `retorno_accion` (hasta 0.000163 puntos porcentuales). El hash anterior era `d48d0c8a...88b9`.
+El archivo se guarda con fin de línea `\n` para que el SHA-256 sea el mismo en Windows y en Linux. Los hashes anteriores están en «Historial de la base», al final.
 
-## Control de calidad (versión 2)
+## Tratamiento y calidad de los datos
 
 - **Pasivo total ≠ deuda financiera.** `pasivos` es el pasivo total; `deuda_financiera` suma solo los pasivos con costo financiero (sobregiros, préstamos, obligaciones financieras, deudas de largo plazo y "otros pasivos financieros" corrientes y no corrientes). En promedio la deuda financiera es el 12.7 % de los activos y el pasivo sin costo el 25.3 %.
 - **Trimestral frente a acumulado.** El ROE usa la columna "Específico" (flujo del trimestre). `datos_procesados/control_trimestral_vs_acumulado.csv` compara la suma de los trimestres con la columna "Acumulado" del año: coinciden el 91.8 % de los ingresos y el 88.0 % de las utilidades; las diferencias se concentran en 2000–2004, cuando coinciden el 61.1 % de los ingresos y el 59.3 % de las utilidades, frente al 98.8 % y el 94.6 % desde 2005; la fuente no registra la causa (posibles reexpresiones). De las 80 diferencias posteriores a 2004, 16 son de empresas que cambiaron de moneda de presentación durante 2006 (Southern Peru en 2006T2; Buenaventura, Corona, El Brocal, Nexa Perú y Raura en 2006T4). La mediana de las diferencias nuevas es 1.27 % del acumulado. El ROE usa el flujo trimestral ("Específico"), por lo que no depende del acumulado. Solo 1 trimestre tiene "Específico" igual al "Acumulado" (Gold Fields La Cima 2008T3, ingresos, con ventas nulas en los trimestres previos).
@@ -81,17 +81,15 @@ README.md, diccionario_variables.md, requirements.txt, .env.example, log_ejecuci
 
 La matriz de los 20 antecedentes (tabla01) va escrita dentro de `04_analisis.py`, así la carpeta solo tiene lo que pide la consigna.
 
-## Modelo y análisis econométrico (versión 3, 30 de noviembre de 2026)
+## Modelo y análisis econométrico
 
-La versión 3 solo modifica `04_analisis.py` (la base de datos y su SHA-256 no cambian): agrega el bootstrap por bloques móviles de trimestres comunes para H3, la prueba CIPS de Pesaran con valores críticos simulados, la especificación en primeras diferencias, la sensibilidad de Driscoll-Kraay al ancho de banda (tabla28), la separación de H4 entre crecimiento del pasivo, del patrimonio y de la deuda financiera (tabla18c) y reduce el Monte Carlo a su validación.
+La tabla21 incluye la heterogeneidad por moneda de presentación: un modelo con pendientes de pasivo/patrimonio y cobre propias de los estados en US$ y en soles (N = 1457). Pasivo/patrimonio: US$ 1.351 (p = 0.059) y soles −0.829 (p = 0.215); Wald de igualdad χ² = 5.11 (p = 0.024). Cobre: χ² = 0.06 (p = 0.800). Ninguna pendiente de pasivo/patrimonio es significativa al 5 %, aunque la diferencia entre monedas sí lo es (p = 0.024).
 
-El 1 de diciembre de 2026 se volvió a ejecutar solo `04_analisis.py` (la base y su SHA-256 no cambian). La tabla21 incluye la heterogeneidad por moneda de presentación: un modelo con pendientes de pasivo/patrimonio y cobre propias de los estados en US$ y en soles (N = 1457). Pasivo/patrimonio: US$ 1.351 (p = 0.059) y soles −0.829 (p = 0.215); Wald de igualdad χ² = 5.11 (p = 0.024). Cobre: χ² = 0.06 (p = 0.800). Ninguna pendiente de pasivo/patrimonio es significativa al 5 %, aunque la diferencia entre monedas sí lo es (p = 0.024).
-
-Ese mismo día se corrigió la tabla18c (complemento de H4): el pasivo y el patrimonio están en la moneda de presentación, así que su crecimiento ahora excluye los 14 trimestres en que una empresa cambia de moneda (`cambio_moneda` = 1), donde la variación mezclaba el cambio de moneda con el crecimiento real. Las conclusiones no cambian: el ROE pasado anticipa el crecimiento del patrimonio (χ² = 88.45, p < 0.001) y no el del pasivo (χ² = 2.60, p = 0.627). Solo cambian la tabla18c, la tabla27 (muestras efectivas) y `resultados_clave.json`.
+En la tabla18c (complemento de H4), el pasivo y el patrimonio están en la moneda de presentación, así que su crecimiento excluye los 14 trimestres en que una empresa cambia de moneda (`cambio_moneda` = 1), donde la variación mezclaría el cambio de moneda con el crecimiento real. El ROE pasado anticipa el crecimiento del patrimonio (χ² = 88.45, p < 0.001) y no el del pasivo (χ² = 2.60, p = 0.627).
 
 Modelo central (identidad contable): **ROE = margen neto × rotación de activos × multiplicador de capital**.
 
-Modelo de panel (definido antes de ver los resultados y sin cambios respecto de la versión 1):
+Modelo de panel (definido antes de ver los resultados):
 
 ROE_it = a_i + b1·(Pasivo/Patrimonio)_it + b2·ln(Cobre)_t + b3·ln(Activos)_it + b4·TC_t (o ln Oro_t) + e_it
 
@@ -108,14 +106,14 @@ El margen, la rotación y el multiplicador nunca entran como regresores del ROE 
 |---|---|---|
 | Marco | tabla01 a tabla05, figuras 01 y 02 | Matriz de antecedentes, operacionalización, fundamentación de hipótesis, caracterización de empresas, auditoría y control de calidad, disponibilidad de datos |
 | Descriptivos | tabla06 a tabla08, figuras 03 a 06 y 13 | Estadísticos del panel y por empresa, perfil DuPont de 3 y 5 factores, evolución, estructura financiera, mapas de calor, matriz rentabilidad-apalancamiento |
-| Contribuciones (H3) | tabla09, tabla09b, figura 08 | Shapley trimestral (incluye pérdidas) con IC bootstrap por bloques de empresa y de trimestres, episodios 2011→2016 y 2016→2025, y la varianza de ln(ROE) de la versión 1 |
+| Contribuciones (H3) | tabla09, tabla09b, figura 08 | Shapley trimestral (incluye pérdidas) con IC bootstrap por bloques de empresa y de trimestres, episodios 2011→2016 y 2016→2025, y la descomposición de la varianza de ln(ROE) como comparación |
 | Correlaciones | tabla10a a tabla10d, tabla11, figuras 07 y 12 | Pearson, Spearman, intra-empresa, parciales; cobre con rezagos y adelantos; rezagos distribuidos |
 | Pruebas previas | tabla12a, tabla12b, tabla13 | VIF; Fisher-ADF, CIPS de Pesaran y ADF en niveles y diferencias; F, Breusch-Pagan LM y Hausman; tabla28: sensibilidad de Driscoll-Kraay al ancho de banda (0 a 12) |
 | Resultados | tabla14 a tabla17, figura 09 | Siete estimadores; diagnóstico (justifica Driscoll-Kraay); canales DuPont; deuda financiera, saldos promedio, cobre en diferencias, cíclico y con rezagos; modelo en primeras diferencias |
 | Endogeneidad | tabla18a, tabla18b, tabla18c, figura 10 | Precedencia de Granger y sus canales (pasivo, patrimonio, deuda financiera); EF con variables instrumentales (dos juegos de instrumentos; Sargan rechaza ambos) y Anderson-Hsiao |
 | Robustez | tabla19 a tabla23, figuras 10, 11 y 14 | 13 especificaciones, leave-one-out, heterogeneidad por metal y por moneda (tabla21), magnitud y coeficientes estandarizados, bootstrap por bloques |
 | Hipótesis | tabla24 | Contraste consolidado |
-| Monte Carlo | tabla25a, figura 15 | Solo validación de supuestos y fuera de muestra (2022-2025). **No se valida** (cobertura del ROE 56 % < 80 %; Ljung-Box rechaza), así que desde la versión 3 no se generan escenarios |
+| Monte Carlo | tabla25a, figura 15 | Solo validación de supuestos y fuera de muestra (2022-2025). **No se valida** (cobertura del ROE 56 % < 80 %; Ljung-Box rechaza), así que no se generan escenarios |
 | Fuentes y muestras | tabla26, tabla27 | Fuentes con fecha de consulta; muestra efectiva de cada análisis |
 
 Semilla aleatoria del bootstrap y del Monte Carlo: **493**, los últimos cuatro dígitos del código de matrícula (0493), como pide la consigna. `resultados_clave.json` guarda los números que cita el artículo.
@@ -129,6 +127,16 @@ Semilla aleatoria del bootstrap y del Monte Carlo: **493**, los últimos cuatro 
 ## Versiones
 
 `04_analisis.py` produce los mismos resultados con Python 3.13.18 y con Python 3.14.0 (ejecución del 1 de diciembre de 2026). Las librerías, con su versión exacta, están en `requirements.txt`.
+
+## Historial de la base
+
+El hash vigente es el de arriba (`dcff5280...582f`). Los anteriores se conservan para trazabilidad:
+
+- `66efc57b...c54d`: primera base, con 29 columnas.
+- `d48d0c8a...88b9`: base con las 18 columnas derivadas, construida con una descarga anterior de Yahoo Finance.
+- `dcff5280...582f` (30 de noviembre de 2026): misma base regenerada con los datos crudos entregados (extracción de Yahoo Finance del 26 de noviembre a las 14:21, la última del log). Frente a la anterior solo cambian `precio_accion` (hasta 0.000015) y `retorno_accion` (hasta 0.000163 puntos porcentuales).
+
+Del 30 de noviembre al 1 de diciembre de 2026 solo se modificó y volvió a ejecutar `04_analisis.py`: bootstrap por bloques de trimestres comunes para H3, prueba CIPS, modelo en primeras diferencias, tabla28, separación de H4 en la tabla18c (con exclusión de los cambios de moneda), heterogeneidad por moneda en la tabla21 y Monte Carlo reducido a su validación. La base y su SHA-256 no cambiaron.
 
 ## Citas (APA 7)
 
