@@ -159,82 +159,82 @@
   "ROE|Niveles": {
    "est": -3.957,
    "p": 0.002,
-   "concl": "Estacionaria"
+   "concl": "Se rechaza la raíz unitaria"
   },
   "ROE|Primeras diferencias": {
    "est": -6.035,
    "p": 0.002,
-   "concl": "Estacionaria"
+   "concl": "Se rechaza la raíz unitaria"
   },
   "Pasivo / patrimonio|Niveles": {
    "est": -2.668,
    "p": 0.002,
-   "concl": "Estacionaria"
+   "concl": "Se rechaza la raíz unitaria"
   },
   "Pasivo / patrimonio|Primeras diferencias": {
    "est": -5.415,
    "p": 0.002,
-   "concl": "Estacionaria"
+   "concl": "Se rechaza la raíz unitaria"
   },
   "Deuda financiera / patrimonio|Niveles": {
    "est": -2.389,
    "p": 0.008,
-   "concl": "Estacionaria"
+   "concl": "Se rechaza la raíz unitaria"
   },
   "Deuda financiera / patrimonio|Primeras diferencias": {
    "est": -5.449,
    "p": 0.002,
-   "concl": "Estacionaria"
+   "concl": "Se rechaza la raíz unitaria"
   },
   "ln(activos)|Niveles": {
    "est": -2.287,
    "p": 0.036,
-   "concl": "Estacionaria"
+   "concl": "Se rechaza la raíz unitaria"
   },
   "ln(activos)|Primeras diferencias": {
    "est": -5.748,
    "p": 0.002,
-   "concl": "Estacionaria"
+   "concl": "Se rechaza la raíz unitaria"
   },
   "ln(cobre)|Niveles": {
    "est": -1.55,
    "p": 0.5084770398180288,
-   "concl": "Raíz unitaria"
+   "concl": "No se rechaza la raíz unitaria"
   },
   "ln(cobre)|Primeras diferencias": {
    "est": -7.616,
    "p": 2.189794140412685e-11,
-   "concl": "Estacionaria"
+   "concl": "Se rechaza la raíz unitaria"
   },
   "ln(oro)|Niveles": {
    "est": -0.16,
    "p": 0.9431170860984887,
-   "concl": "Raíz unitaria"
+   "concl": "No se rechaza la raíz unitaria"
   },
   "ln(oro)|Primeras diferencias": {
    "est": -7.122,
    "p": 3.704943392314119e-10,
-   "concl": "Estacionaria"
+   "concl": "Se rechaza la raíz unitaria"
   },
   "Tipo de cambio|Niveles": {
    "est": -1.238,
    "p": 0.6570676764276734,
-   "concl": "Raíz unitaria"
+   "concl": "No se rechaza la raíz unitaria"
   },
   "Tipo de cambio|Primeras diferencias": {
    "est": -7.22,
    "p": 2.1204693514624065e-10,
-   "concl": "Estacionaria"
+   "concl": "Se rechaza la raíz unitaria"
   },
   "Cobre cíclico|Niveles": {
    "est": -2.141,
    "p": 0.22825087542372408,
-   "concl": "Raíz unitaria"
+   "concl": "No se rechaza la raíz unitaria"
   },
   "Cobre cíclico|Primeras diferencias": {
    "est": -7.185,
    "p": 2.588519812906195e-10,
-   "concl": "Estacionaria"
+   "concl": "Se rechaza la raíz unitaria"
   }
  },
  "dk_T": 104,
@@ -508,22 +508,22 @@
  },
  "h4_canales": {
   "g_pasivo": {
-   "chi2": 1.044,
-   "p": 0.9030023012426643,
-   "suma": -0.1368,
-   "se": 0.1488,
-   "p_suma": 0.35803650190484204,
-   "n": 1359,
-   "media": 1.82
+   "chi2": 2.6,
+   "p": 0.6267978563562672,
+   "suma": 0.0326,
+   "se": 0.118,
+   "p_suma": 0.782000009499207,
+   "n": 1294,
+   "media": 2.479
   },
   "g_patrimonio": {
-   "chi2": 90.646,
-   "p": 9.598144347930555e-19,
-   "suma": 0.3636,
-   "se": 0.1022,
-   "p_suma": 0.000375277554680644,
-   "n": 1359,
-   "media": 1.402
+   "chi2": 88.45,
+   "p": 2.8095448602069785e-18,
+   "suma": 0.4448,
+   "se": 0.096,
+   "p_suma": 3.599211827739782e-06,
+   "n": 1294,
+   "media": 2.153
   },
   "d_deuda_fin_act": {
    "chi2": 19.605,
@@ -720,6 +720,29 @@
    "b": -0.115,
    "p": 0.9327774574627484
   }
+ },
+ "moneda": {
+  "USD": {
+   "apal_b": 1.351,
+   "apal_p": 0.05929073547491173,
+   "cobre_b": 8.792,
+   "cobre_p": 4.337704399035165e-06
+  },
+  "PEN": {
+   "apal_b": -0.829,
+   "apal_p": 0.21515604622107895,
+   "cobre_b": 9.228,
+   "cobre_p": 3.1940308810160367e-19
+  },
+  "wald_apal": {
+   "chi2": 5.11,
+   "p": 0.023817998168967337
+  },
+  "wald_cobre": {
+   "chi2": 0.06,
+   "p": 0.8001951526684057
+  },
+  "n": 1457
  },
  "magnitud": {
   "Pasivo / patrimonio": {

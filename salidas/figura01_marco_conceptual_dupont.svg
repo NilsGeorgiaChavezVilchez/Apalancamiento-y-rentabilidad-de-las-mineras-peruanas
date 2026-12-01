@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="382.83925pt" height="241.704pt" viewBox="0 0 382.83925 241.704" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="373.02124pt" height="241.704pt" viewBox="0 0 373.02124 241.704" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-30T11:08:10.430563</dc:date>
+    <dc:date>2026-12-01T09:43:20.048171</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -22,133 +22,133 @@
  <g id="figure_1">
   <g id="patch_1">
    <path d="M 0 241.704 
-L 382.83925 241.704 
-L 382.83925 0 
+L 373.02124 241.704 
+L 373.02124 0 
 L 0 0 
 z
 " style="fill: #ffffff"/>
   </g>
   <g id="axes_1">
    <g id="patch_2">
-    <path d="M 153.66685 41.662219 
-L 234.91165 41.662219 
-Q 239.26405 41.662219 239.26405 37.262787 
-L 239.26405 15.632245 
-Q 239.26405 11.232813 234.91165 11.232813 
-L 153.66685 11.232813 
-Q 149.31445 11.232813 149.31445 15.632245 
-L 149.31445 37.262787 
-Q 149.31445 41.662219 153.66685 41.662219 
+    <path d="M 151.703248 41.662219 
+L 230.073232 41.662219 
+Q 234.271624 41.662219 234.271624 37.262787 
+L 234.271624 15.632245 
+Q 234.271624 11.232813 230.073232 11.232813 
+L 151.703248 11.232813 
+Q 147.504856 11.232813 147.504856 15.632245 
+L 147.504856 37.262787 
+Q 147.504856 41.662219 151.703248 41.662219 
 z
-" clip-path="url(#p5a9dbd9101)" style="fill: #dbe9fb; stroke: #257de0; stroke-width: 0.9; stroke-linejoin: miter"/>
+" clip-path="url(#p60c58c9e70)" style="fill: #dbe9fb; stroke: #257de0; stroke-width: 0.9; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
-    <path d="M 52.11085 100.321316 
-L 140.60965 100.321316 
-Q 144.96205 100.321316 144.96205 95.921884 
-L 144.96205 74.291342 
-Q 144.96205 69.89191 140.60965 69.89191 
-L 52.11085 69.89191 
-Q 47.75845 69.89191 47.75845 74.291342 
-L 47.75845 95.921884 
-Q 47.75845 100.321316 52.11085 100.321316 
+    <path d="M 53.740768 100.321316 
+L 139.108072 100.321316 
+Q 143.306464 100.321316 143.306464 95.921884 
+L 143.306464 74.291342 
+Q 143.306464 69.89191 139.108072 69.89191 
+L 53.740768 69.89191 
+Q 49.542376 69.89191 49.542376 74.291342 
+L 49.542376 95.921884 
+Q 49.542376 100.321316 53.740768 100.321316 
 z
-" clip-path="url(#p5a9dbd9101)" style="fill: #eef4fc; stroke: #bcd3f2; stroke-width: 0.9; stroke-linejoin: miter"/>
+" clip-path="url(#p60c58c9e70)" style="fill: #eef4fc; stroke: #bcd3f2; stroke-width: 0.9; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
-    <path d="M 240.71485 100.321316 
-L 343.72165 100.321316 
-Q 348.07405 100.321316 348.07405 95.921884 
-L 348.07405 74.291342 
-Q 348.07405 69.89191 343.72165 69.89191 
-L 240.71485 69.89191 
-Q 236.36245 69.89191 236.36245 74.291342 
-L 236.36245 95.921884 
-Q 236.36245 100.321316 240.71485 100.321316 
+    <path d="M 235.671088 100.321316 
+L 335.033032 100.321316 
+Q 339.231424 100.321316 339.231424 95.921884 
+L 339.231424 74.291342 
+Q 339.231424 69.89191 335.033032 69.89191 
+L 235.671088 69.89191 
+Q 231.472696 69.89191 231.472696 74.291342 
+L 231.472696 95.921884 
+Q 231.472696 100.321316 235.671088 100.321316 
 z
-" clip-path="url(#p5a9dbd9101)" style="fill: #eef4fc; stroke: #bcd3f2; stroke-width: 0.9; stroke-linejoin: miter"/>
+" clip-path="url(#p60c58c9e70)" style="fill: #eef4fc; stroke: #bcd3f2; stroke-width: 0.9; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
-    <path d="M 15.84085 158.980413 
-L 93.45865 158.980413 
-Q 97.81105 158.980413 97.81105 154.580981 
-L 97.81105 132.950439 
-Q 97.81105 128.551006 93.45865 128.551006 
-L 15.84085 128.551006 
-Q 11.48845 128.551006 11.48845 132.950439 
-L 11.48845 154.580981 
-Q 11.48845 158.980413 15.84085 158.980413 
+    <path d="M 18.754168 158.980413 
+L 93.625492 158.980413 
+Q 97.823884 158.980413 97.823884 154.580981 
+L 97.823884 132.950439 
+Q 97.823884 128.551006 93.625492 128.551006 
+L 18.754168 128.551006 
+Q 14.555776 128.551006 14.555776 132.950439 
+L 14.555776 154.580981 
+Q 14.555776 158.980413 18.754168 158.980413 
 z
-" clip-path="url(#p5a9dbd9101)" style="fill: #eef4fc; stroke: #bcd3f2; stroke-width: 0.9; stroke-linejoin: miter"/>
+" clip-path="url(#p60c58c9e70)" style="fill: #eef4fc; stroke: #bcd3f2; stroke-width: 0.9; stroke-linejoin: miter"/>
    </g>
    <g id="patch_6">
-    <path d="M 110.14285 158.980413 
-L 180.50665 158.980413 
-Q 184.85905 158.980413 184.85905 154.580981 
-L 184.85905 132.950439 
-Q 184.85905 128.551006 180.50665 128.551006 
-L 110.14285 128.551006 
-Q 105.79045 128.551006 105.79045 132.950439 
-L 105.79045 154.580981 
-Q 105.79045 158.980413 110.14285 158.980413 
+    <path d="M 109.719328 158.980413 
+L 177.593332 158.980413 
+Q 181.791724 158.980413 181.791724 154.580981 
+L 181.791724 132.950439 
+Q 181.791724 128.551006 177.593332 128.551006 
+L 109.719328 128.551006 
+Q 105.520936 128.551006 105.520936 132.950439 
+L 105.520936 154.580981 
+Q 105.520936 158.980413 109.719328 158.980413 
 z
-" clip-path="url(#p5a9dbd9101)" style="fill: #eef4fc; stroke: #bcd3f2; stroke-width: 0.9; stroke-linejoin: miter"/>
+" clip-path="url(#p60c58c9e70)" style="fill: #eef4fc; stroke: #bcd3f2; stroke-width: 0.9; stroke-linejoin: miter"/>
    </g>
    <g id="patch_7">
-    <path d="M 208.07185 158.980413 
-L 271.18165 158.980413 
-Q 275.53405 158.980413 275.53405 154.580981 
-L 275.53405 132.950439 
-Q 275.53405 128.551006 271.18165 128.551006 
-L 208.07185 128.551006 
-Q 203.71945 128.551006 203.71945 132.950439 
-L 203.71945 154.580981 
-Q 203.71945 158.980413 208.07185 158.980413 
+    <path d="M 204.183148 158.980413 
+L 265.059832 158.980413 
+Q 269.258224 158.980413 269.258224 154.580981 
+L 269.258224 132.950439 
+Q 269.258224 128.551006 265.059832 128.551006 
+L 204.183148 128.551006 
+Q 199.984756 128.551006 199.984756 132.950439 
+L 199.984756 154.580981 
+Q 199.984756 158.980413 204.183148 158.980413 
 z
-" clip-path="url(#p5a9dbd9101)" style="fill: #fde3d4; stroke: #f47230; stroke-width: 0.9; stroke-linejoin: miter"/>
+" clip-path="url(#p60c58c9e70)" style="fill: #fde3d4; stroke: #f47230; stroke-width: 0.9; stroke-linejoin: miter"/>
    </g>
    <g id="patch_8">
-    <path d="M 291.49285 158.980413 
-L 372.73765 158.980413 
-Q 377.09005 158.980413 377.09005 154.580981 
-L 377.09005 132.950439 
-Q 377.09005 128.551006 372.73765 128.551006 
-L 291.49285 128.551006 
-Q 287.14045 128.551006 287.14045 132.950439 
-L 287.14045 154.580981 
-Q 287.14045 158.980413 291.49285 158.980413 
+    <path d="M 284.652328 158.980413 
+L 363.022312 158.980413 
+Q 367.220704 158.980413 367.220704 154.580981 
+L 367.220704 132.950439 
+Q 367.220704 128.551006 363.022312 128.551006 
+L 284.652328 128.551006 
+Q 280.453936 128.551006 280.453936 132.950439 
+L 280.453936 154.580981 
+Q 280.453936 158.980413 284.652328 158.980413 
 z
-" clip-path="url(#p5a9dbd9101)" style="fill: #d9f3ec; stroke: #00b894; stroke-width: 0.9; stroke-linejoin: miter"/>
+" clip-path="url(#p60c58c9e70)" style="fill: #d9f3ec; stroke: #00b894; stroke-width: 0.9; stroke-linejoin: miter"/>
    </g>
    <g id="patch_9">
-    <path d="M 291.49285 224.971897 
-L 372.73765 224.971897 
-Q 377.09005 224.971897 377.09005 220.572465 
-L 377.09005 198.941923 
-Q 377.09005 194.54249 372.73765 194.54249 
-L 291.49285 194.54249 
-Q 287.14045 194.54249 287.14045 198.941923 
-L 287.14045 220.572465 
-Q 287.14045 224.971897 291.49285 224.971897 
+    <path d="M 284.652328 224.971897 
+L 363.022312 224.971897 
+Q 367.220704 224.971897 367.220704 220.572465 
+L 367.220704 198.941923 
+Q 367.220704 194.54249 363.022312 194.54249 
+L 284.652328 194.54249 
+Q 280.453936 194.54249 280.453936 198.941923 
+L 280.453936 220.572465 
+Q 280.453936 224.971897 284.652328 224.971897 
 z
-" clip-path="url(#p5a9dbd9101)" style="fill: #f6f6f6; stroke: #cfcfcf; stroke-width: 0.9; stroke-linejoin: miter"/>
+" clip-path="url(#p60c58c9e70)" style="fill: #f6f6f6; stroke: #cfcfcf; stroke-width: 0.9; stroke-linejoin: miter"/>
    </g>
    <g id="patch_10">
-    <path d="M 15.84085 224.971897 
-L 180.50665 224.971897 
-Q 184.85905 224.971897 184.85905 220.572465 
-L 184.85905 198.941923 
-Q 184.85905 194.54249 180.50665 194.54249 
-L 15.84085 194.54249 
-Q 11.48845 194.54249 11.48845 198.941923 
-L 11.48845 220.572465 
-Q 11.48845 224.971897 15.84085 224.971897 
+    <path d="M 18.754168 224.971897 
+L 177.593332 224.971897 
+Q 181.791724 224.971897 181.791724 220.572465 
+L 181.791724 198.941923 
+Q 181.791724 194.54249 177.593332 194.54249 
+L 18.754168 194.54249 
+Q 14.555776 194.54249 14.555776 198.941923 
+L 14.555776 220.572465 
+Q 14.555776 224.971897 18.754168 224.971897 
 z
-" clip-path="url(#p5a9dbd9101)" style="fill: #f6f6f6; stroke: #cfcfcf; stroke-width: 0.9; stroke-linejoin: miter"/>
+" clip-path="url(#p60c58c9e70)" style="fill: #f6f6f6; stroke: #cfcfcf; stroke-width: 0.9; stroke-linejoin: miter"/>
    </g>
    <g id="text_1">
     <!-- ROE -->
-    <g style="fill: #222222" transform="translate(186.561203 23.198226) scale(0.09 -0.09)">
+    <g style="fill: #222222" transform="translate(183.160193 23.198226) scale(0.09 -0.09)">
      <defs>
       <path id="Calibri-Bold-5a" d="M 3441 106 
 Q 3441 72 3428 48 
@@ -295,7 +295,7 @@ z
    </g>
    <g id="text_2">
     <!-- Utilidad neta / patrimonio -->
-    <g style="fill: #444444" transform="translate(151.933625 35.779903) scale(0.08 -0.08)">
+    <g style="fill: #444444" transform="translate(148.532615 35.779903) scale(0.08 -0.08)">
      <defs>
       <path id="Calibri-68" d="M 3578 1494 
 Q 3578 1125 3470 836 
@@ -967,7 +967,7 @@ z
    </g>
    <g id="text_3">
     <!-- ROA -->
-    <g style="fill: #222222" transform="translate(88.161812 81.857323) scale(0.09 -0.09)">
+    <g style="fill: #222222" transform="translate(88.225982 81.857323) scale(0.09 -0.09)">
      <defs>
       <path id="Calibri-Bold-4" d="M 3753 306 
 Q 3791 194 3800 128 
@@ -1015,7 +1015,7 @@ z
    </g>
    <g id="text_4">
     <!-- Utilidad neta / activos -->
-    <g style="fill: #444444" transform="translate(60.79275 94.439) scale(0.08 -0.08)">
+    <g style="fill: #444444" transform="translate(60.85692 94.439) scale(0.08 -0.08)">
      <defs>
       <path id="Calibri-110" d="M 2500 506 
 Q 2500 453 2497 414 
@@ -1195,7 +1195,7 @@ z
    </g>
    <g id="text_5">
     <!-- Multiplicador -->
-    <g style="fill: #222222" transform="translate(266.993641 81.857323) scale(0.09 -0.09)">
+    <g style="fill: #222222" transform="translate(260.127451 81.857323) scale(0.09 -0.09)">
      <defs>
       <path id="Calibri-Bold-44" d="M 5153 113 
 Q 5153 81 5136 56 
@@ -1727,7 +1727,7 @@ z
    </g>
    <g id="text_6">
     <!-- Activos / patrimonio -->
-    <g style="fill: #444444" transform="translate(259.11825 94.439) scale(0.08 -0.08)">
+    <g style="fill: #444444" transform="translate(252.25206 94.439) scale(0.08 -0.08)">
      <defs>
       <path id="Calibri-4" d="M 3566 191 
 Q 3591 122 3592 80 
@@ -1791,7 +1791,7 @@ z
    </g>
    <g id="text_7">
     <!-- Margen neto -->
-    <g style="fill: #222222" transform="translate(30.581078 140.516419) scale(0.09 -0.09)">
+    <g style="fill: #222222" transform="translate(32.121158 140.516419) scale(0.09 -0.09)">
      <defs>
       <path id="Calibri-Bold-150" d="M 2906 2700 
 Q 2906 2550 2872 2478 
@@ -2032,7 +2032,7 @@ z
    </g>
    <g id="text_8">
     <!-- Utilidad / ingresos -->
-    <g style="fill: #444444" transform="translate(25.071625 153.098097) scale(0.08 -0.08)">
+    <g style="fill: #444444" transform="translate(26.611705 153.098097) scale(0.08 -0.08)">
      <defs>
       <path id="Calibri-150" d="M 2828 2763 
 Q 2828 2653 2798 2604 
@@ -2136,7 +2136,7 @@ z
    </g>
    <g id="text_9">
     <!-- Rotación -->
-    <g style="fill: #222222" transform="translate(128.890609 140.516419) scale(0.09 -0.09)">
+    <g style="fill: #222222" transform="translate(127.222189 140.516419) scale(0.09 -0.09)">
      <defs>
       <path id="Calibri-Bold-17f" d="M 3213 1528 
 Q 3213 1172 3119 878 
@@ -2211,7 +2211,7 @@ z
    </g>
    <g id="text_10">
     <!-- Ingresos / activos -->
-    <g style="fill: #444444" transform="translate(117.127875 153.098097) scale(0.08 -0.08)">
+    <g style="fill: #444444" transform="translate(115.459455 153.098097) scale(0.08 -0.08)">
      <defs>
       <path id="Calibri-2f" d="M 1075 81 
 Q 1075 56 1062 37 
@@ -2255,48 +2255,48 @@ z
     </g>
    </g>
    <g id="patch_11">
-    <path d="M 116.278422 68.612054 
-Q 141.698066 55.593593 166.122591 43.084774 
+    <path d="M 115.682639 68.588245 
+Q 140.156393 55.594433 163.642663 43.124904 
 " style="fill: none; stroke: #8c8c8c; stroke-linecap: round"/>
-    <path d="M 162.321453 43.121518 
-L 166.122591 43.084774 
-L 163.871303 46.147731 
+    <path d="M 159.618943 43.223245 
+L 163.642663 43.124904 
+L 161.307104 46.402885 
 z
 " style="fill: #8c8c8c; stroke: #8c8c8c; stroke-linecap: round"/>
    </g>
    <g id="patch_12">
-    <path d="M 279.512017 68.700486 
-Q 250.506298 55.593099 222.519417 42.946114 
+    <path d="M 273.044609 68.676678 
+Q 245.118042 55.594023 218.203918 42.985664 
 " style="fill: none; stroke: #8c8c8c; stroke-linecap: round"/>
-    <path d="M 224.917702 45.89539 
-L 222.519417 42.946114 
-L 226.317809 42.797052 
+    <path d="M 220.700324 46.142871 
+L 218.203918 42.985664 
+L 222.227527 42.882863 
 z
 " style="fill: #8c8c8c; stroke: #8c8c8c; stroke-linecap: round"/>
    </g>
    <g id="patch_13">
-    <path d="M 73.368293 101.896097 
-Q 63.717581 114.252427 54.755062 125.727628 
+    <path d="M 74.23065 101.916504 
+Q 64.938314 114.250417 56.318739 125.69136 
 " style="fill: none; stroke: #8c8c8c; stroke-linecap: round"/>
-    <path d="M 58.187674 124.094479 
-L 54.755062 125.727628 
-L 55.50811 122.001649 
+    <path d="M 59.922638 123.899179 
+L 56.318739 125.69136 
+L 57.047334 121.732933 
 z
 " style="fill: #8c8c8c; stroke: #8c8c8c; stroke-linecap: round"/>
    </g>
    <g id="patch_14">
-    <path d="M 119.470421 101.800862 
-Q 130.817328 114.253486 141.411208 125.879703 
+    <path d="M 118.734784 101.821269 
+Q 129.660405 114.251389 139.847912 125.841754 
 " style="fill: none; stroke: #8c8c8c; stroke-linecap: round"/>
-    <path d="M 140.377786 122.221556 
-L 141.411208 125.879703 
-L 137.864637 124.511553 
+    <path d="M 138.82321 121.949456 
+L 139.847912 125.841754 
+L 136.119252 124.326136 
 z
 " style="fill: #8c8c8c; stroke: #8c8c8c; stroke-linecap: round"/>
    </g>
    <g id="text_11">
     <!-- ROE = margen -->
-    <g style="fill: #444444" transform="translate(167.53725 77.157678) scale(0.08 -0.08)">
+    <g style="fill: #444444" transform="translate(164.26458 77.157678) scale(0.08 -0.08)">
      <defs>
       <path id="Calibri-Italic-5a" d="M 3319 3197 
 Q 3319 2981 3258 2787 
@@ -2840,7 +2840,7 @@ z
      <use xlink:href="#Calibri-Italic-176" transform="translate(526.703125 0)"/>
     </g>
     <!-- × rotación -->
-    <g style="fill: #444444" transform="translate(174.30725 86.923303) scale(0.08 -0.08)">
+    <g style="fill: #444444" transform="translate(171.03458 86.923303) scale(0.08 -0.08)">
      <defs>
       <path id="Calibri-Italic-43f" d="M 1972 1781 
 L 2725 841 
@@ -3152,7 +3152,7 @@ z
      <use xlink:href="#Calibri-Italic-176" transform="translate(357.453125 0)"/>
     </g>
     <!-- × multiplicador -->
-    <g style="fill: #444444" transform="translate(166.327875 96.688928) scale(0.08 -0.08)">
+    <g style="fill: #444444" transform="translate(163.055205 96.688928) scale(0.08 -0.08)">
      <defs>
       <path id="Calibri-Italic-1b5" d="M 2538 78 
 Q 2534 53 2518 34 
@@ -3441,7 +3441,7 @@ z
    </g>
    <g id="text_12">
     <!-- Precio del cobre -->
-    <g style="fill: #222222" transform="translate(209.679953 140.516419) scale(0.09 -0.09)">
+    <g style="fill: #222222" transform="translate(204.674693 140.516419) scale(0.09 -0.09)">
      <defs>
       <path id="Calibri-Bold-57" d="M 3209 2816 
 Q 3209 2475 3103 2212 
@@ -3559,7 +3559,7 @@ z
    </g>
    <g id="text_13">
     <!-- Exógeno (H2) -->
-    <g style="fill: #444444" transform="translate(218.037375 153.098097) scale(0.08 -0.08)">
+    <g style="fill: #444444" transform="translate(213.032115 153.098097) scale(0.08 -0.08)">
      <defs>
       <path id="Calibri-1c" d="M 2788 222 
 Q 2788 166 2781 123 
@@ -3879,7 +3879,7 @@ z
    </g>
    <g id="text_14">
     <!-- Pasivo / patrimonio -->
-    <g style="fill: #222222" transform="translate(295.332672 140.516419) scale(0.09 -0.09)">
+    <g style="fill: #222222" transform="translate(287.054742 140.516419) scale(0.09 -0.09)">
      <defs>
       <path id="Calibri-Bold-190" d="M 2356 894 
 Q 2356 656 2267 475 
@@ -4099,7 +4099,7 @@ z
    </g>
    <g id="text_15">
     <!-- Financiamiento (H1) -->
-    <g style="fill: #444444" transform="translate(299.283375 153.098097) scale(0.08 -0.08)">
+    <g style="fill: #444444" transform="translate(291.005445 153.098097) scale(0.08 -0.08)">
      <defs>
       <path id="Calibri-26" d="M 2663 3813 
 Q 2663 3753 2656 3709 
@@ -4202,38 +4202,38 @@ z
     </g>
    </g>
    <g id="patch_15">
-    <path d="M 201.716453 143.5824 
-Q 194.285779 143.5824 187.973139 143.5824 
+    <path d="M 197.981568 143.5824 
+Q 190.884677 143.5824 184.90582 143.5824 
 " style="fill: none; stroke: #f47230; stroke-linecap: round"/>
-    <path d="M 191.373139 145.2824 
-L 187.973139 143.5824 
-L 191.373139 141.8824 
+    <path d="M 188.50582 145.3824 
+L 184.90582 143.5824 
+L 188.50582 141.7824 
 z
 " style="fill: #f47230; stroke: #f47230; stroke-linecap: round"/>
    </g>
    <g id="patch_16">
-    <path d="M 214.26267 127.289855 
-Q 152.755742 96.965092 91.911026 126.095704 
+    <path d="M 210.088019 127.288075 
+Q 150.829517 98.088987 92.234309 126.096269 
 " style="fill: none; stroke: #f47230; stroke-linecap: round"/>
-    <path d="M 95.711784 126.160809 
-L 91.911026 126.095704 
-L 94.243565 123.094161 
+    <path d="M 96.258595 126.167794 
+L 92.234309 126.096269 
+L 94.706101 122.919755 
 z
 " style="fill: #f47230; stroke: #f47230; stroke-linecap: round"/>
    </g>
    <g id="patch_17">
-    <path d="M 327.140079 126.704842 
-Q 315.793172 114.252217 305.199292 102.626 
+    <path d="M 319.020256 126.684434 
+Q 308.094635 114.254314 297.907128 102.663949 
 " style="fill: none; stroke: #00b894; stroke-linecap: round"/>
-    <path d="M 306.232714 106.284147 
-L 305.199292 102.626 
-L 308.745863 103.99415 
+    <path d="M 298.93183 106.556247 
+L 297.907128 102.663949 
+L 301.635788 104.179567 
 z
 " style="fill: #00b894; stroke: #00b894; stroke-linecap: round"/>
    </g>
    <g id="text_16">
     <!-- +1 -->
-    <g style="fill: #1b8f74" transform="translate(323.04775 115.719329) scale(0.085 -0.085)">
+    <g style="fill: #1b8f74" transform="translate(315.09067 115.719329) scale(0.085 -0.085)">
      <defs>
       <path id="Calibri-Bold-43d" d="M 3025 1797 
 Q 3025 1709 3015 1650 
@@ -4326,18 +4326,18 @@ z
     </g>
    </g>
    <g id="patch_18">
-    <path d="M 308.439089 159.562849 
-Q 190.878292 195.050394 73.965742 161.31554 
+    <path d="M 300.928718 159.563898 
+Q 187.604929 193.779396 74.930031 161.314951 
 " style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #00b894; stroke-linecap: round"/>
-    <path d="M 76.761164 163.891509 
-L 73.965742 161.31554 
-L 77.70377 160.624784 
+    <path d="M 77.890955 164.041292 
+L 74.930031 161.314951 
+L 78.887658 160.582017 
 z
 " style="fill: #00b894; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #00b894; stroke-linecap: round"/>
    </g>
    <g id="text_17">
     <!-- intereses: − margen -->
-    <g style="fill: #1b8f74" transform="translate(179.78125 184.643768) scale(0.08 -0.08)">
+    <g style="fill: #1b8f74" transform="translate(176.8936 184.643768) scale(0.08 -0.08)">
      <defs>
       <path id="Calibri-357" d="M 1241 2500 
 Q 1241 2400 1227 2331 
@@ -4413,7 +4413,7 @@ z
    </g>
    <g id="text_18">
     <!-- ROE pasado -->
-    <g style="fill: #222222" transform="translate(309.883844 206.507903) scale(0.09 -0.09)">
+    <g style="fill: #222222" transform="translate(301.605914 206.507903) scale(0.09 -0.09)">
      <use xlink:href="#Calibri-Bold-5a"/>
      <use xlink:href="#Calibri-Bold-4b" transform="translate(55.328125 0)"/>
      <use xlink:href="#Calibri-Bold-1c" transform="translate(122.953125 0)"/>
@@ -4428,7 +4428,7 @@ z
    </g>
    <g id="text_19">
     <!-- Jerarquía financiera (H4) -->
-    <g style="fill: #444444" transform="translate(292.422125 219.089581) scale(0.08 -0.08)">
+    <g style="fill: #444444" transform="translate(284.144195 219.089581) scale(0.08 -0.08)">
      <defs>
       <path id="Calibri-3a" d="M 1513 1019 
 Q 1513 778 1469 578 
@@ -4757,12 +4757,12 @@ z
     </g>
    </g>
    <g id="patch_19">
-    <path d="M 332.11525 192.540002 
-Q 332.11525 177.126604 332.11525 162.83124 
+    <path d="M 323.83732 192.540002 
+Q 323.83732 177.126604 323.83732 162.83124 
 " style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #8c8c8c; stroke-linecap: round"/>
-    <path d="M 330.41525 166.23124 
-L 332.11525 162.83124 
-L 333.81525 166.23124 
+    <path d="M 322.03732 166.43124 
+L 323.83732 162.83124 
+L 325.63732 166.43124 
 z
 " style="fill: #8c8c8c; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #8c8c8c; stroke-linecap: round"/>
    </g>
@@ -5091,20 +5091,20 @@ z
     </g>
    </g>
    <g id="patch_20">
-    <path d="M 53.620801 160.824206 
-Q 60.09136 176.030823 66.124167 190.208667 
+    <path d="M 55.200707 160.83253 
+Q 61.437466 176.02735 67.249694 190.187872 
 " style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #8c8c8c; stroke-linecap: round"/>
-    <path d="M 66.357215 186.414502 
-L 66.124167 190.208667 
-L 63.228664 187.74573 
+    <path d="M 67.547919 186.174013 
+L 67.249694 190.187872 
+L 64.217542 187.540976 
 z
 " style="fill: #8c8c8c; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #8c8c8c; stroke-linecap: round"/>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="p5a9dbd9101">
-   <rect x="12.93925" y="7.2" width="362.7" height="227.304"/>
+  <clipPath id="p60c58c9e70">
+   <rect x="15.95524" y="7.2" width="349.866" height="227.304"/>
   </clipPath>
  </defs>
 </svg>

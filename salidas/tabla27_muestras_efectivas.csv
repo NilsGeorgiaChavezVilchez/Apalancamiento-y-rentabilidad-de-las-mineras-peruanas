@@ -5,7 +5,7 @@ DuPont de cinco factores (descriptivo),1169,17,2000T1–2025T4,"EBT > 0, EBIT > 
 Contribuciones de Shapley (H3),1409,17,2000T2–2025T4,Dos trimestres consecutivos con patrimonio > 0 e ingresos > 0 (incluye pérdidas)
 Varianza de ln(ROE) en niveles (complementaria),1171,17,2000T1–2025T4,ROE > 0 y margen > 0 (excluye pérdidas)
 Correlaciones con el retorno bursátil,652,9,2000T2–2025T4,Empresas con acción en Yahoo Finance (9) y ROE definido
-"Complemento de H4 (pasivo, patrimonio y deuda financiera)",1359,17,2001T2–2025T4,Patrimonio > 0 y pasivo > 0 en trimestres consecutivos; cuatro rezagos
+"Complemento de H4 (pasivo, patrimonio y deuda financiera)",1294,17,2001T2–2025T4,Patrimonio > 0 y pasivo > 0 en trimestres consecutivos; cuatro rezagos
 Precedencia de Granger (H4),1377,17,2001T1–2025T4,Cuatro trimestres previos consecutivos con ROE y pasivo/patrimonio definidos
 Canales DuPont: margen neto,1431,17,,Variables del modelo no faltantes
 Canales DuPont: multiplicador,1457,17,,Variables del modelo no faltantes

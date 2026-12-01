@@ -1,4 +1,4 @@
-# Nombres y apellidos: Nils Georgia Chávez Vílchez
+# Nombres y apellidos: Nils Georgia Chavez Vilchez
 # Código de matrícula: 2024200493L
 # Tema N.º 87: Apalancamiento y rentabilidad de las mineras peruanas: descomposición DuPont
 # Fecha de extracción: 2026-11-25
@@ -215,18 +215,18 @@ plt.rcParams.update({
     "figure.dpi": 110, "savefig.dpi": 300, "savefig.bbox": "tight", "savefig.facecolor": "white",
     "svg.fonttype": "path",
     "font.family": "sans-serif", "font.sans-serif": ["Calibri", "Carlito", "Segoe UI", "DejaVu Sans"],
-    # Versión 3: las figuras se dibujan a su tamaño final en el artículo (ancho de texto de 6.5
-    # pulgadas en papel carta) para que todo texto interno mida entre 8 y 10 puntos (APA 7).
-    "font.size": 8.5, "axes.titlesize": 9, "axes.titleweight": "bold", "axes.titlelocation": "left",
-    "axes.titlepad": 5, "axes.labelcolor": TINTA, "axes.labelsize": 8.5, "axes.edgecolor": "#b5b5b5",
+    # Las figuras se dibujan a su tamaño final en el artículo (ancho de texto de 6.27 pulgadas:
+    # A4 a una columna con márgenes de 2.54 cm) para que todo texto interno mida entre 8 y 10 pt (APA 7).
+    "font.size": 9, "axes.titlesize": 9.5, "axes.titleweight": "bold", "axes.titlelocation": "left",
+    "axes.titlepad": 5, "axes.labelcolor": TINTA, "axes.labelsize": 9, "axes.edgecolor": "#b5b5b5",
     "axes.linewidth": 0.7, "axes.spines.top": False, "axes.spines.right": False,
     "axes.grid": True, "axes.grid.axis": "y", "grid.color": GRIS_CLARO, "grid.linewidth": 0.6,
-    "xtick.color": "#444444", "ytick.color": "#444444", "xtick.labelsize": 8, "ytick.labelsize": 8,
+    "xtick.color": "#444444", "ytick.color": "#444444", "xtick.labelsize": 8.5, "ytick.labelsize": 8.5,
     "xtick.major.size": 2.5, "ytick.major.size": 2.5, "xtick.major.width": 0.6, "ytick.major.width": 0.6,
-    "legend.frameon": False, "legend.fontsize": 8, "legend.handlelength": 1.4, "legend.columnspacing": 1.2,
+    "legend.frameon": False, "legend.fontsize": 8.5, "legend.handlelength": 1.4, "legend.columnspacing": 1.2,
     "lines.solid_capstyle": "round", "lines.linewidth": 1.4, "patch.linewidth": 0.6,
 })
-ANCHO = 6.5          # ancho de texto en pulgadas (carta con márgenes de 1 pulgada)
+ANCHO = 6.27         # ancho de texto en pulgadas (A4, una columna, márgenes de 2.54 cm)
 
 
 def guardar_tabla(tabla, nombre, indice=True):
@@ -748,7 +748,7 @@ for v, etq in [("roe_w", "ROE"), ("apalancamiento_w", "Pasivo / patrimonio"),
         P = -2 * np.sum(np.log(pvals))
         p = stats.chi2.sf(P, 2 * len(pvals))
         filas.append({"Variable": etq, "Transformación": nivel, "Prueba": f"Fisher-ADF de panel ({len(pvals)} empresas)",
-                      "Estadístico": round(P, 3), "p": p, "Conclusión": conclusion(p, "Estacionaria", "Raíz unitaria")})
+                      "Estadístico": round(P, 3), "p": p, "Conclusión": conclusion(p, "Se rechaza la raíz unitaria", "No se rechaza la raíz unitaria")})
 for v, etq in [("ln_cobre", "ln(cobre)"), ("ln_oro", "ln(oro)"), ("tipo_cambio", "Tipo de cambio"),
                ("cobre_ciclo", "Cobre cíclico")]:
     for nivel in ["Niveles", "Primeras diferencias"]:
@@ -757,7 +757,7 @@ for v, etq in [("ln_cobre", "ln(cobre)"), ("ln_oro", "ln(oro)"), ("tipo_cambio",
             s = s.diff().dropna()
         est, p = adfuller(s, regression="c", autolag="AIC")[:2]
         filas.append({"Variable": etq, "Transformación": nivel, "Prueba": f"ADF ({len(s)} trimestres)",
-                      "Estadístico": round(est, 3), "p": p, "Conclusión": conclusion(p, "Estacionaria", "Raíz unitaria")})
+                      "Estadístico": round(est, 3), "p": p, "Conclusión": conclusion(p, "Se rechaza la raíz unitaria", "No se rechaza la raíz unitaria")})
 # CIPS de Pesaran (2007): ADF de cada empresa aumentado con la media transversal (CADF), que
 # absorbe un factor común; es la prueba de segunda generación adecuada cuando la prueba CD detecta
 # dependencia transversal (la Fisher-ADF de arriba supone empresas independientes).
@@ -806,7 +806,7 @@ for v, etq in [("roe_w", "ROE"), ("apalancamiento_w", "Pasivo / patrimonio"),
         CIPS[f"{etq}|{nivel}"] = {"est": round(est, 3), "p": float(p), "cv5": round(cv5, 3), "n": n_emp}
         filas.append({"Variable": etq, "Transformación": nivel,
                       "Prueba": f"CIPS de Pesaran ({n_emp} empresas; valor crítico 5 % = {cv5:.2f})",
-                      "Estadístico": round(est, 3), "p": p, "Conclusión": conclusion(p, "Estacionaria", "Raíz unitaria")})
+                      "Estadístico": round(est, 3), "p": p, "Conclusión": conclusion(p, "Se rechaza la raíz unitaria", "No se rechaza la raíz unitaria")})
 CLAVE["cips"] = CIPS
 t12b = pd.DataFrame(filas)
 guardar_tabla(t12b, "tabla12b_estacionariedad", indice=False)
@@ -1036,12 +1036,18 @@ CLAVE["granger"] = granger
 # el del patrimonio y la variación de la deuda financiera sobre activos, cada uno frente a cuatro
 # rezagos del ROE y a cuatro rezagos propios (EF, Driscoll-Kraay). Crecimientos en % (100·Δln),
 # winsorizados al 1 % y 99 % igual que las demás variables de robustez.
+# El pasivo y el patrimonio están en la moneda de presentación: en los 14 trimestres en que una
+# empresa cambia de soles a dólares (o al revés), su variación mezcla el cambio de moneda con el
+# crecimiento real, así que esos trimestres se excluyen del crecimiento (cambio_moneda = 1).
+# La deuda financiera sobre activos es una razón y no depende de la moneda.
 ok_g = (df["patrimonio"] > 0) & (df["pasivos"] > 0)
 for v, serie in [("g_pasivo", 100 * np.log(df["pasivos"].where(ok_g))),
                  ("g_patrimonio", 100 * np.log(df["patrimonio"].where(ok_g))),
                  ("d_deuda_fin_act", 100 * df["deuda_fin_activos"].where(ok_g))]:
     df["_nivel"] = serie
     df[v] = df["_nivel"] - rezago("_nivel", 1)
+    if v in ("g_pasivo", "g_patrimonio"):
+        df[v] = df[v].where(df["cambio_moneda"] == 0)
     q1, q99 = df[v].quantile([0.01, 0.99])
     df[v] = df[v].clip(q1, q99)
     for k in range(1, 5):
@@ -1213,6 +1219,38 @@ CLAVE["metal"] = {g_: {"apal_b": round(float(res_het.params[f"apal_x_{g_}"]), 3)
 CLAVE["metal"]["wald_cobre"] = {"chi2": round(float(w_cobre.stat), 2), "p": float(w_cobre.pval)}
 CLAVE["metal"]["wald_apal"] = {"chi2": round(float(w_apal.stat), 2), "p": float(w_apal.pval)}
 CLAVE["metal"]["oro_aurif"] = {"b": round(float(res_oro.params["oro_x_Oro"]), 3), "p": float(res_oro.pvalues["oro_x_Oro"])}
+
+# Heterogeneidad por moneda de presentación: contraste formal de igualdad de pendientes. Las
+# submuestras de la tabla 19 se estiman por separado y no permiten contrastar la diferencia, por
+# lo que se estima un solo modelo con interacciones completas (pendiente para US$ y para soles,
+# efectos fijos de empresa y Driscoll-Kraay) y se aplica un Wald a la igualdad de cada pendiente.
+for m_ in ("USD", "PEN"):
+    df["g_mon_" + m_] = (df["moneda"] == m_).astype(float)
+    df["apal_x_" + m_] = df["apalancamiento_w"] * df["g_mon_" + m_]
+    df["cobre_x_" + m_] = df["ln_cobre"] * df["g_mon_" + m_]
+panel = df.set_index(["empresa", "fecha"])
+XM = ["apal_x_USD", "apal_x_PEN", "cobre_x_USD", "cobre_x_PEN", "g_mon_PEN", "ln_activos", "tipo_cambio"]
+res_mon = ef_dk(panel, "roe_w", XM)
+w_mon_apal = wald_igualdad(res_mon, ["apal_x_USD", "apal_x_PEN"])
+w_mon_cobre = wald_igualdad(res_mon, ["cobre_x_USD", "cobre_x_PEN"])
+filas_m = []
+for m_, etiqueta in (("USD", "Estados en US$"), ("PEN", "Estados en soles")):
+    filas_m.append([etiqueta, int(df.loc[df["moneda"] == m_, "empresa"].nunique()),
+                    int(panel.loc[panel["moneda"] == m_, ["roe_w"] + X1].dropna().shape[0]),
+                    round(float(res_mon.params[f"apal_x_{m_}"]), 4), round(float(res_mon.std_errors[f"apal_x_{m_}"]), 4),
+                    round(float(res_mon.pvalues[f"apal_x_{m_}"]), 4), round(float(res_mon.params[f"cobre_x_{m_}"]), 4),
+                    round(float(res_mon.std_errors[f"cobre_x_{m_}"]), 4), round(float(res_mon.pvalues[f"cobre_x_{m_}"]), 4)])
+filas_m.append(["Wald de igualdad entre monedas", "", "", f"χ² = {w_mon_apal.stat:.2f}", "", f"{w_mon_apal.pval:.4f}",
+                f"χ² = {w_mon_cobre.stat:.2f}", "", f"{w_mon_cobre.pval:.4f}"])
+for f_ in filas_m:
+    t21.loc[len(t21)] = f_
+guardar_tabla(t21, "tabla21_heterogeneidad_metal", indice=False)
+CLAVE["moneda"] = {m_: {"apal_b": round(float(res_mon.params[f"apal_x_{m_}"]), 3), "apal_p": float(res_mon.pvalues[f"apal_x_{m_}"]),
+                        "cobre_b": round(float(res_mon.params[f"cobre_x_{m_}"]), 3), "cobre_p": float(res_mon.pvalues[f"cobre_x_{m_}"])}
+                   for m_ in ("USD", "PEN")}
+CLAVE["moneda"]["wald_apal"] = {"chi2": round(float(w_mon_apal.stat), 2), "p": float(w_mon_apal.pval)}
+CLAVE["moneda"]["wald_cobre"] = {"chi2": round(float(w_mon_cobre.stat), 2), "p": float(w_mon_cobre.pval)}
+CLAVE["moneda"]["n"] = int(res_mon.nobs)
 
 # Tabla 22. Magnitud económica y coeficientes estandarizados
 filas = []
@@ -1587,7 +1625,7 @@ CLAVE["estructura"] = {"deuda_fin_ini": round(float(est["Deuda financiera"].iloc
                        "deuda_fin_media": round(float(est["Deuda financiera"].mean()), 1), "sin_costo_media": round(float(est["Pasivo sin costo financiero"].mean()), 1)}
 
 # Figura 5. Distribuciones por empresa (cajas, sin valores extremos dibujados)
-fig, ejes = plt.subplots(1, 4, figsize=(ANCHO, 4.6), sharey=True, gridspec_kw={"wspace": 0.1})
+fig, ejes = plt.subplots(1, 4, figsize=(ANCHO, 4.8), sharey=True, gridspec_kw={"wspace": 0.22})
 orden_box = list(EMP_ORDEN)[::-1]
 for eje, v, titulo in zip(ejes, ["roe_w", "margen_neto", "rotacion", "multiplicador"],
                           ["a) ROE (%)", "b) Margen (%)", "c) Rotación", "d) Multiplicador"]):
@@ -1753,8 +1791,9 @@ for eje, var_list, titulo in [(ejes[0], ["apalancamiento_w", "apalancamiento_w_l
         v = [x for x in var_list if x in r.params.index][0]
         b, se = r.params[v], r.std_errors[v]
         col = (AZUL if b > 0 else ROJO) if abs(b / se) > 1.96 else GRIS
+        marca = "D" if nombre == "ROA como dependiente" else "o"     # otra variable dependiente
         eje.plot([b - 1.96 * se, b + 1.96 * se], [k, k], color=col, lw=1.8, alpha=0.55)
-        eje.plot(b, k, "o", color=col, ms=4.5, mec="white", mew=0.8)
+        eje.plot(b, k, marca, color=col, ms=4.5, mec="white", mew=0.8)
     if eje is ejes[0]:
         for j, (nombre, v_) in enumerate(iv_res.items()):
             r = v_["res"]
@@ -1767,14 +1806,15 @@ for eje, var_list, titulo in [(ejes[0], ["apalancamiento_w", "apalancamiento_w_l
     eje.set_xlabel("Coeficiente e IC 95 %")
     eje.grid(axis="x", color=GRIS_CLARO)
     eje.grid(axis="y", visible=False)
-nombres_y = [m_[0] for m_ in modelos] + [f"{k.split(':')[0]} (Sargan rechaza)" if v_["sargan_p"] < ALFA else k for k, v_ in iv_res.items()]
+nombres_y = [("ROA como dependiente (VD = ROA)" if m_[0] == "ROA como dependiente" else m_[0]) for m_ in modelos] + [f"{k.split(':')[0]} (Sargan rechaza)" if v_["sargan_p"] < ALFA else k for k, v_ in iv_res.items()]
 ejes[0].set_yticks(range(len(nombres_y)), nombres_y)
 ejes[0].invert_yaxis()
 ejes[0].legend(handles=[Line2D([], [], marker="o", ls="", color=AZUL, label="Positivo, p < .05"),
                         Line2D([], [], marker="o", ls="", color=ROJO, label="Negativo, p < .05"),
                         Line2D([], [], marker="o", ls="", color=GRIS, label="No significativo"),
-                        Line2D([], [], marker="o", ls="", mfc="white", mec=GRIS, label="Variables instrumentales")],
-               loc="upper center", bbox_to_anchor=(0.55, -0.11), ncol=2)
+                        Line2D([], [], marker="o", ls="", mfc="white", mec=GRIS, label="Variables instrumentales"),
+                        Line2D([], [], marker="D", ls="", color=GRIS, label="Variable dependiente: ROA")],
+               loc="upper center", bbox_to_anchor=(0.55, -0.11), ncol=3)
 guardar_figura(fig, "figura10_bosque_coeficientes")
 
 # Figura 11. Diagnóstico de los residuos
@@ -1811,17 +1851,19 @@ CLAVE["acf1_media"] = round(float(acf_m[0]), 3)
 
 # Figura 12. Cobre y rentabilidad con desfases
 t11a = t11[t11["Dependiente"] == "ROA"]
-fig, ejes = plt.subplots(1, 3, figsize=(ANCHO, 2.7), gridspec_kw={"wspace": 0.42})
+fig, ejes = plt.subplots(1, 3, figsize=(ANCHO, 2.9), gridspec_kw={"wspace": 0.45, "width_ratios": [1, 1, 1.15]})
 ejes[0].bar(t11roe["Desfase (trimestres)"] - 0.2, t11roe["Correlación intra-empresa"], width=0.4, color=AZUL, label="ROE")
 ejes[0].bar(t11a["Desfase (trimestres)"] + 0.2, t11a["Correlación intra-empresa"], width=0.4, color=AQUA, label="ROA")
 ejes[0].axhline(0, color=TINTA, lw=0.7)
 ejes[0].set_xlabel("Desfase k (trimestres)")
 ejes[0].set_title("a) Correlación")
+ejes[0].set_ylabel("Correlación intra-empresa")
 ejes[0].legend(loc="lower left")
 ejes[1].errorbar(t11roe["Desfase (trimestres)"], t11roe["Coeficiente EF-DK"], yerr=1.96 * t11roe["EE"], fmt="o", color=AZUL, capsize=2, ms=3.5, lw=0.9)
 ejes[1].axhline(0, color=TINTA, lw=0.7)
 ejes[1].set_xlabel("Desfase k (trimestres)")
 ejes[1].set_title("b) Coeficiente, IC 95 %")
+ejes[1].set_ylabel("Efecto sobre el ROE (p.p.)")
 nombres_dl = ["ln_cobre"] + [f"ln_cobre_l{k}" for k in range(1, 5)]
 bdl, sdl = res_dl.params[nombres_dl], res_dl.std_errors[nombres_dl]
 ejes[2].bar(range(5), bdl, color=[(AZUL if b > 0 else ROJO) if abs(b / s) > 1.96 else GRIS for b, s in zip(bdl, sdl)], width=0.6)
@@ -1831,6 +1873,8 @@ ejes[2].errorbar(6, lp_b, yerr=1.96 * lp_se, fmt="none", color=TINTA, capsize=2,
 ejes[2].set_xticks(list(range(5)) + [6], ["t", "t−1", "t−2", "t−3", "t−4", "Suma"])
 ejes[2].axhline(0, color=TINTA, lw=0.7)
 ejes[2].set_title("c) Rezagos distribuidos")
+ejes[2].set_ylabel("Efecto sobre el ROE (p.p.)")
+ejes[2].tick_params(axis="x", labelsize=8)
 guardar_figura(fig, "figura12_cobre_rezagos")
 
 # Figura 13. Matriz rentabilidad–apalancamiento por empresa
@@ -1872,7 +1916,8 @@ t20o = t20.sort_values("Empresa excluida", ascending=False)
 for eje, col, pcol, v, titulo in [(ejes[0], "β pasivo/patrimonio", "p (1)", "apalancamiento_w", "a) Pasivo / patrimonio"),
                                   (ejes[1], "β ln(cobre)", "p (2)", "ln_cobre", "b) ln(cobre)")]:
     yy = np.arange(len(t20o))
-    eje.scatter(t20o[col], yy, color=[AZUL if p_ < ALFA else GRIS for p_ in t20o[pcol]], s=16, zorder=3)
+    eje.scatter(t20o[col], yy, color=[(AZUL if b_ > 0 else ROJO) if p_ < ALFA else GRIS
+                                      for b_, p_ in zip(t20o[col], t20o[pcol])], s=16, zorder=3)
     eje.axvline(res_ef_dk.params[v], color=NARANJA, lw=1.1, label="Muestra completa")
     eje.axvline(0, color=TINTA, lw=0.6, ls=(0, (3, 3)))
     eje.set_yticks(yy, t20o["Empresa excluida"] if eje is ejes[0] else [])
@@ -1880,21 +1925,27 @@ for eje, col, pcol, v, titulo in [(ejes[0], "β pasivo/patrimonio", "p (1)", "ap
     eje.set_xlabel("Coeficiente sin la empresa")
     eje.grid(axis="x", color=GRIS_CLARO)
     eje.grid(axis="y", visible=False)
-ejes[0].legend(loc="lower left")
+fig.legend(handles=[Line2D([], [], color=NARANJA, lw=1.1, label="Muestra completa"),
+                    Line2D([], [], marker="o", ls="", color=AZUL, label="Positivo, p < .05"),
+                    Line2D([], [], marker="o", ls="", color=ROJO, label="Negativo, p < .05"),
+                    Line2D([], [], marker="o", ls="", color=GRIS, label="No significativo")],
+           loc="lower center", bbox_to_anchor=(0.5, -0.04), ncol=4)
 mg = t22[t22["Variable"] != "Cobre +10 %"]
 ax_m = ejes[2]
 pos_m = ax_m.get_position()
 ax_m.set_position([pos_m.x0 + 0.1, pos_m.y0, pos_m.width - 0.1, pos_m.height])
 yy = np.arange(len(mg))
-ax_m.barh(yy, mg["Beta estandarizado intra"], color=[AZUL if p_ < ALFA else GRIS for p_ in mg["p"]], height=0.5)
+ax_m.barh(yy, mg["Beta estandarizado intra"], color=[(AZUL if b_ > 0 else ROJO) if p_ < ALFA else GRIS
+                                                   for b_, p_ in zip(mg["Beta estandarizado intra"], mg["p"])], height=0.5)
 for i, (_, r_) in enumerate(mg.iterrows()):
     ax_m.text(r_["Beta estandarizado intra"], i, f" {r_['Beta estandarizado intra']:+.2f} ",
               va="center", ha="left" if r_["Beta estandarizado intra"] >= 0 else "right", fontsize=8)
 ax_m.set_yticks(yy, ["P/Pat", "ln(cobre)", "ln(activos)", "TC"])
 ax_m.yaxis.tick_right()
+ax_m.tick_params(axis="y", length=0, pad=6)
 ax_m.invert_yaxis()
 ax_m.axvline(0, color=TINTA, lw=0.7)
-lim = mg["Beta estandarizado intra"].abs().max() * 1.9
+lim = mg["Beta estandarizado intra"].abs().max() * 2.2
 ax_m.set_xlim(-lim, lim)
 ax_m.grid(axis="x", color=GRIS_CLARO)
 ax_m.grid(axis="y", visible=False)

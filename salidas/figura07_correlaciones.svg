@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="402.435pt" height="167.735pt" viewBox="0 0 402.435 167.735" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="390.965687pt" height="165.361226pt" viewBox="0 0 390.965687 165.361226" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-30T11:08:15.906134</dc:date>
+    <dc:date>2026-12-01T09:43:25.614881</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -21,32 +21,32 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 167.735 
-L 402.435 167.735 
-L 402.435 0 
-L 0 0 
+   <path d="M 0 165.361226 
+L 390.965687 165.361226 
+L 390.965687 -0 
+L 0 -0 
 z
 " style="fill: #ffffff"/>
   </g>
   <g id="axes_1">
    <g id="patch_2">
-    <path d="M 32.535 135.2 
-L 148.785 135.2 
-L 148.785 18.95 
-L 32.535 18.95 
+    <path d="M 33.899688 131.461538 
+L 146.036226 131.461538 
+L 146.036226 19.325 
+L 33.899688 19.325 
 z
 " style="fill: #ffffff"/>
    </g>
-   <g clip-path="url(#p9b70fdd9b6)">
+   <g clip-path="url(#p3b00de4b18)">
     <image xlink:href="data:image/png;base64,
-iVBORw0KGgoAAAANSUhEUgAAAeQAAAHkCAYAAADvrlz5AAAIu0lEQVR4nO3XTYpcZRiG4a+StkNjBH/ASYLU0C1k7g7ckFCLEBxl5DjTzF1CAoGixSC0dqI9CW0LMSnBoQNBNNQN73Wt4DlVh3Pzbr57enlYg9z/8Naa5u7tN2uSm8PtNc3Z4fWa5Pdb761prq5HfarXlw9/W9PMqxMABAkyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAARsfjk/P6xBLtYHa5q3o/7hte6//2aN8/z5GuXevTXNg29mvdf73XazhnEhA0CAIANAgCADQIAgA0CAIANAgCADQIAgA0CAIANAgCADQIAgA0CAIANAgCADQIAgA0CAIANAgCADQIAgA0CAIANAgCADQIAgA0CAIANAgCADQIAgA0CAIANAgCADQIAgA0CAIANAgCADQIAgA0CAIANAgCADQIAgA0CAIANAgCADQIAgA0CAIANAgCADQIAgA0CAIANAgCADQIAgA0CAIANAgCADQIAgA0CAIANAgCADQIAgA0CAIANAgCADQIAgA0CAIANAgCADQIAgA0CAIANAgCADQIAgA0CAIANAgCADQIAgA0CAIANAgCADQMDm4ueXh2OP4N06/eF81E/88OqzNc2jJ6/XJJev5n229rvt5tgbeLdcyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAEHDy/a9v1ySffzzref9yc7MmuXtnjXP56rAm2e+2m2NvgP+bCxkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACNj/+9PKwBjl7cbHGOT1dkzz49mxNs99tN8feAPw3LmQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAg4Obt6sSb56skna5rHz/5Yk+x3282xNwD8Wy5kAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACDi5/ujTNcnjZ9drmv1uuzn2BgD+mQsZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACTr74+npNst9tN8feAAB/50IGgABBBoAAQQaAAEEGgABBBoAAQQaAAEEGgABBBoAAQQaAAEEGgABBBoAAQQaAAEEGgABBBoAAQQaAAEEGgABBBoAAQQaAAEEGgABBBoAAQQaAAEEGgABBBoAAQQaAAEEGgABBBoAAQQaAAEEGgABBBoAAQQaAAEEGgABBBoAAQQaAAEEGgABBBoAAQQaAAEEGgABBBoAAQQaAAEEGgABBBoAAQQaAAEEGgABBBoAAQQaAAEEGgABBBoAAQQaAAEEGgABBBoAAQQaAAEEGgABBBoAAQQaAAEEGgABBBoAAQQaAAEEGgABBBoAAQQaAdXx/AsXjT26eEjoTAAAAAElFTkSuQmCC" id="image91b5746dd3" transform="scale(1 -1) translate(0 -116.16)" x="32.64" y="-18.935" width="116.16" height="116.16"/>
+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" id="image24e20678cb" transform="scale(1 -1) translate(0 -112.08)" x="33.84" y="-19.441226" width="112.08" height="112.08"/>
    </g>
    <g id="matplotlib.axis_1">
     <g id="xtick_1">
      <g id="line2d_1"/>
      <g id="text_1">
       <!-- ROE -->
-      <g style="fill: #444444" transform="translate(41.800625 152.17) rotate(-90) scale(0.08 -0.08)">
+      <g style="fill: #444444" transform="translate(43.033221 149.273413) rotate(-90) scale(0.085 -0.085)">
        <defs>
         <path id="Calibri-5a" d="M 3234 81 
 Q 3234 56 3225 37 
@@ -196,7 +196,7 @@ z
      <g id="line2d_2"/>
      <g id="text_2">
       <!-- P/Pat -->
-      <g style="fill: #444444" transform="translate(56.331875 155.90125) rotate(-90) scale(0.08 -0.08)">
+      <g style="fill: #444444" transform="translate(57.050288 153.237867) rotate(-90) scale(0.085 -0.085)">
        <defs>
         <path id="Calibri-57" d="M 3022 2859 
 Q 3022 2556 2922 2312 
@@ -380,7 +380,7 @@ z
      <g id="line2d_3"/>
      <g id="text_3">
       <!-- DF/Pat -->
-      <g style="fill: #444444" transform="translate(70.863125 160.535) rotate(-90) scale(0.08 -0.08)">
+      <g style="fill: #444444" transform="translate(71.067356 158.161226) rotate(-90) scale(0.085 -0.085)">
        <defs>
         <path id="Calibri-18" d="M 3647 2081 
 Q 3647 1556 3512 1164 
@@ -463,7 +463,7 @@ z
      <g id="line2d_4"/>
      <g id="text_4">
       <!-- lnAct -->
-      <g style="fill: #444444" transform="translate(85.394375 155.43125) rotate(-90) scale(0.08 -0.08)">
+      <g style="fill: #444444" transform="translate(85.084423 152.738492) rotate(-90) scale(0.085 -0.085)">
        <defs>
         <path id="Calibri-16f" d="M 994 78 
 Q 994 53 981 36 
@@ -628,7 +628,7 @@ z
      <g id="line2d_5"/>
      <g id="text_5">
       <!-- lnCu -->
-      <g style="fill: #444444" transform="translate(99.925625 153.21) rotate(-90) scale(0.08 -0.08)">
+      <g style="fill: #444444" transform="translate(99.10149 150.378413) rotate(-90) scale(0.085 -0.085)">
        <defs>
         <path id="Calibri-12" d="M 3238 572 
 Q 3238 522 3234 484 
@@ -737,7 +737,7 @@ z
      <g id="line2d_6"/>
      <g id="text_6">
       <!-- lnAu -->
-      <g style="fill: #444444" transform="translate(114.456875 153.5725) rotate(-90) scale(0.08 -0.08)">
+      <g style="fill: #444444" transform="translate(113.118558 150.76357) rotate(-90) scale(0.085 -0.085)">
        <use xlink:href="#Calibri-16f"/>
        <use xlink:href="#Calibri-176" transform="translate(22.953125 0)"/>
        <use xlink:href="#Calibri-4" transform="translate(75.5 0)"/>
@@ -749,7 +749,7 @@ z
      <g id="line2d_7"/>
      <g id="text_7">
       <!-- TC -->
-      <g style="fill: #444444" transform="translate(128.988125 146.70125) rotate(-90) scale(0.08 -0.08)">
+      <g style="fill: #444444" transform="translate(127.135625 143.462867) rotate(-90) scale(0.085 -0.085)">
        <defs>
         <path id="Calibri-64" d="M 3072 3813 
 Q 3072 3753 3065 3709 
@@ -793,7 +793,7 @@ z
      <g id="line2d_8"/>
      <g id="text_8">
       <!-- Ret -->
-      <g style="fill: #444444" transform="translate(143.519375 149.52125) rotate(-90) scale(0.08 -0.08)">
+      <g style="fill: #444444" transform="translate(141.152692 146.459117) rotate(-90) scale(0.085 -0.085)">
        <defs>
         <path id="Calibri-11e" d="M 2878 1606 
 Q 2878 1484 2817 1432 
@@ -856,7 +856,7 @@ z
      <g id="line2d_9"/>
      <g id="text_9">
       <!-- ROE -->
-      <g style="fill: #444444" transform="translate(15.565 29.215625) scale(0.08 -0.08)">
+      <g style="fill: #444444" transform="translate(16.087813 29.521034) scale(0.085 -0.085)">
        <use xlink:href="#Calibri-5a"/>
        <use xlink:href="#Calibri-4b" transform="translate(53.328125 0)"/>
        <use xlink:href="#Calibri-1c" transform="translate(119.546875 0)"/>
@@ -867,7 +867,7 @@ z
      <g id="line2d_10"/>
      <g id="text_10">
       <!-- P/Pat -->
-      <g style="fill: #444444" transform="translate(11.83375 43.746875) scale(0.08 -0.08)">
+      <g style="fill: #444444" transform="translate(12.123359 43.538101) scale(0.085 -0.085)">
        <use xlink:href="#Calibri-57"/>
        <use xlink:href="#Calibri-36c" transform="translate(46.390625 0)"/>
        <use xlink:href="#Calibri-57" transform="translate(85.015625 0)"/>
@@ -880,7 +880,7 @@ z
      <g id="line2d_11"/>
      <g id="text_11">
       <!-- DF/Pat -->
-      <g style="fill: #444444" transform="translate(7.2 58.278125) scale(0.08 -0.08)">
+      <g style="fill: #444444" transform="translate(7.2 57.555168) scale(0.085 -0.085)">
        <use xlink:href="#Calibri-18"/>
        <use xlink:href="#Calibri-26" transform="translate(61.53125 0)"/>
        <use xlink:href="#Calibri-36c" transform="translate(104.3125 0)"/>
@@ -894,7 +894,7 @@ z
      <g id="line2d_12"/>
      <g id="text_12">
       <!-- lnAct -->
-      <g style="fill: #444444" transform="translate(12.30375 72.809375) scale(0.08 -0.08)">
+      <g style="fill: #444444" transform="translate(12.622734 71.572236) scale(0.085 -0.085)">
        <use xlink:href="#Calibri-16f"/>
        <use xlink:href="#Calibri-176" transform="translate(22.953125 0)"/>
        <use xlink:href="#Calibri-4" transform="translate(75.5 0)"/>
@@ -907,7 +907,7 @@ z
      <g id="line2d_13"/>
      <g id="text_13">
       <!-- lnCu -->
-      <g style="fill: #444444" transform="translate(14.525 87.340625) scale(0.08 -0.08)">
+      <g style="fill: #444444" transform="translate(14.982813 85.589303) scale(0.085 -0.085)">
        <use xlink:href="#Calibri-16f"/>
        <use xlink:href="#Calibri-176" transform="translate(22.953125 0)"/>
        <use xlink:href="#Calibri-12" transform="translate(75.5 0)"/>
@@ -919,7 +919,7 @@ z
      <g id="line2d_14"/>
      <g id="text_14">
       <!-- lnAu -->
-      <g style="fill: #444444" transform="translate(14.1625 101.871875) scale(0.08 -0.08)">
+      <g style="fill: #444444" transform="translate(14.597656 99.60637) scale(0.085 -0.085)">
        <use xlink:href="#Calibri-16f"/>
        <use xlink:href="#Calibri-176" transform="translate(22.953125 0)"/>
        <use xlink:href="#Calibri-4" transform="translate(75.5 0)"/>
@@ -931,7 +931,7 @@ z
      <g id="line2d_15"/>
      <g id="text_15">
       <!-- TC -->
-      <g style="fill: #444444" transform="translate(21.03375 116.403125) scale(0.08 -0.08)">
+      <g style="fill: #444444" transform="translate(21.898359 113.623438) scale(0.085 -0.085)">
        <use xlink:href="#Calibri-64"/>
        <use xlink:href="#Calibri-12" transform="translate(46.6875 0)"/>
       </g>
@@ -941,7 +941,7 @@ z
      <g id="line2d_16"/>
      <g id="text_16">
       <!-- Ret -->
-      <g style="fill: #444444" transform="translate(18.21375 130.934375) scale(0.08 -0.08)">
+      <g style="fill: #444444" transform="translate(18.902109 127.640505) scale(0.085 -0.085)">
        <use xlink:href="#Calibri-5a"/>
        <use xlink:href="#Calibri-11e" transform="translate(52.546875 0)"/>
        <use xlink:href="#Calibri-19a" transform="translate(101.765625 0)"/>
@@ -951,7 +951,7 @@ z
    </g>
    <g id="text_17">
     <!-- .0 -->
-    <g style="fill: #222222" transform="translate(36.763125 42.746875) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(37.870721 42.350601) scale(0.08 -0.08)">
      <defs>
       <path id="Calibri-358" d="M 1144 341 
 Q 1144 119 1070 45 
@@ -1012,7 +1012,7 @@ z
    </g>
    <g id="text_18">
     <!-- −.1 -->
-    <g style="fill: #222222" transform="translate(34.770625 57.278125) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(35.878221 56.367668) scale(0.08 -0.08)">
      <defs>
       <path id="Calibri-43e" d="M 2934 1797 
 Q 2934 1681 2904 1628 
@@ -1077,7 +1077,7 @@ z
    </g>
    <g id="text_19">
     <!-- .6 -->
-    <g style="fill: #ffffff" transform="translate(51.294375 57.278125) scale(0.08 -0.08)">
+    <g style="fill: #ffffff" transform="translate(51.887788 56.367668) scale(0.08 -0.08)">
      <defs>
       <path id="Calibri-3f2" d="M 2991 1309 
 Q 2991 1044 2909 795 
@@ -1151,14 +1151,14 @@ z
    </g>
    <g id="text_20">
     <!-- .0 -->
-    <g style="fill: #222222" transform="translate(36.763125 71.809375) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(37.870721 70.384736) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-358"/>
      <use xlink:href="#Calibri-3ec" transform="translate(25.25 0)"/>
     </g>
    </g>
    <g id="text_21">
     <!-- −.2 -->
-    <g style="fill: #222222" transform="translate(49.301875 71.809375) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(49.895288 70.384736) scale(0.08 -0.08)">
      <defs>
       <path id="Calibri-3ee" d="M 2888 231 
 Q 2888 175 2880 131 
@@ -1223,7 +1223,7 @@ z
    </g>
    <g id="text_22">
     <!-- −.1 -->
-    <g style="fill: #222222" transform="translate(63.833125 71.809375) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(63.912356 70.384736) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-43e"/>
      <use xlink:href="#Calibri-358" transform="translate(49.8125 0)"/>
      <use xlink:href="#Calibri-3ed" transform="translate(75.0625 0)"/>
@@ -1231,14 +1231,14 @@ z
    </g>
    <g id="text_23">
     <!-- .2 -->
-    <g style="fill: #222222" transform="translate(36.763125 86.340625) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(37.870721 84.401803) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-358"/>
      <use xlink:href="#Calibri-3ee" transform="translate(25.25 0)"/>
     </g>
    </g>
    <g id="text_24">
     <!-- −.0 -->
-    <g style="fill: #222222" transform="translate(49.301875 86.340625) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(49.895288 84.401803) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-43e"/>
      <use xlink:href="#Calibri-358" transform="translate(49.8125 0)"/>
      <use xlink:href="#Calibri-3ec" transform="translate(75.0625 0)"/>
@@ -1246,7 +1246,7 @@ z
    </g>
    <g id="text_25">
     <!-- −.3 -->
-    <g style="fill: #222222" transform="translate(63.833125 86.340625) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(63.912356 84.401803) scale(0.08 -0.08)">
      <defs>
       <path id="Calibri-3ef" d="M 2856 1156 
 Q 2856 878 2759 654 
@@ -1332,7 +1332,7 @@ z
    </g>
    <g id="text_26">
     <!-- .4 -->
-    <g style="fill: #222222" transform="translate(80.356875 86.340625) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(79.921923 84.401803) scale(0.08 -0.08)">
      <defs>
       <path id="Calibri-3f0" d="M 3059 1150 
 Q 3059 1047 3028 987 
@@ -1385,21 +1385,21 @@ z
    </g>
    <g id="text_27">
     <!-- .0 -->
-    <g style="fill: #222222" transform="translate(36.763125 100.871875) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(37.870721 98.41887) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-358"/>
      <use xlink:href="#Calibri-3ec" transform="translate(25.25 0)"/>
     </g>
    </g>
    <g id="text_28">
     <!-- .0 -->
-    <g style="fill: #222222" transform="translate(51.294375 100.871875) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(51.887788 98.41887) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-358"/>
      <use xlink:href="#Calibri-3ec" transform="translate(25.25 0)"/>
     </g>
    </g>
    <g id="text_29">
     <!-- −.2 -->
-    <g style="fill: #222222" transform="translate(63.833125 100.871875) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(63.912356 98.41887) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-43e"/>
      <use xlink:href="#Calibri-358" transform="translate(49.8125 0)"/>
      <use xlink:href="#Calibri-3ee" transform="translate(75.0625 0)"/>
@@ -1407,7 +1407,7 @@ z
    </g>
    <g id="text_30">
     <!-- .5 -->
-    <g style="fill: #222222" transform="translate(80.356875 100.871875) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(79.921923 98.41887) scale(0.08 -0.08)">
      <defs>
       <path id="Calibri-3f1" d="M 2869 1300 
 Q 2869 975 2759 722 
@@ -1469,7 +1469,7 @@ z
    </g>
    <g id="text_31">
     <!-- .9 -->
-    <g style="fill: #ffffff" transform="translate(94.888125 100.871875) scale(0.08 -0.08)">
+    <g style="fill: #ffffff" transform="translate(93.93899 98.41887) scale(0.08 -0.08)">
      <defs>
       <path id="Calibri-3f5" d="M 2919 2181 
 Q 2919 1919 2887 1650 
@@ -1537,7 +1537,7 @@ z
    </g>
    <g id="text_32">
     <!-- −.1 -->
-    <g style="fill: #222222" transform="translate(34.770625 115.403125) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(35.878221 112.435938) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-43e"/>
      <use xlink:href="#Calibri-358" transform="translate(49.8125 0)"/>
      <use xlink:href="#Calibri-3ed" transform="translate(75.0625 0)"/>
@@ -1545,21 +1545,21 @@ z
    </g>
    <g id="text_33">
     <!-- .1 -->
-    <g style="fill: #222222" transform="translate(51.294375 115.403125) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(51.887788 112.435938) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-358"/>
      <use xlink:href="#Calibri-3ed" transform="translate(25.25 0)"/>
     </g>
    </g>
    <g id="text_34">
     <!-- .1 -->
-    <g style="fill: #222222" transform="translate(65.825625 115.403125) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(65.904856 112.435938) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-358"/>
      <use xlink:href="#Calibri-3ed" transform="translate(25.25 0)"/>
     </g>
    </g>
    <g id="text_35">
     <!-- −.0 -->
-    <g style="fill: #222222" transform="translate(78.364375 115.403125) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(77.929423 112.435938) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-43e"/>
      <use xlink:href="#Calibri-358" transform="translate(49.8125 0)"/>
      <use xlink:href="#Calibri-3ec" transform="translate(75.0625 0)"/>
@@ -1567,7 +1567,7 @@ z
    </g>
    <g id="text_36">
     <!-- −.2 -->
-    <g style="fill: #222222" transform="translate(92.895625 115.403125) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(91.94649 112.435938) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-43e"/>
      <use xlink:href="#Calibri-358" transform="translate(49.8125 0)"/>
      <use xlink:href="#Calibri-3ee" transform="translate(75.0625 0)"/>
@@ -1575,7 +1575,7 @@ z
    </g>
    <g id="text_37">
     <!-- −.1 -->
-    <g style="fill: #222222" transform="translate(107.426875 115.403125) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(105.963558 112.435938) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-43e"/>
      <use xlink:href="#Calibri-358" transform="translate(49.8125 0)"/>
      <use xlink:href="#Calibri-3ed" transform="translate(75.0625 0)"/>
@@ -1583,21 +1583,21 @@ z
    </g>
    <g id="text_38">
     <!-- .2 -->
-    <g style="fill: #222222" transform="translate(36.763125 129.934375) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(37.870721 126.453005) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-358"/>
      <use xlink:href="#Calibri-3ee" transform="translate(25.25 0)"/>
     </g>
    </g>
    <g id="text_39">
     <!-- .1 -->
-    <g style="fill: #222222" transform="translate(51.294375 129.934375) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(51.887788 126.453005) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-358"/>
      <use xlink:href="#Calibri-3ed" transform="translate(25.25 0)"/>
     </g>
    </g>
    <g id="text_40">
     <!-- −.0 -->
-    <g style="fill: #222222" transform="translate(63.833125 129.934375) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(63.912356 126.453005) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-43e"/>
      <use xlink:href="#Calibri-358" transform="translate(49.8125 0)"/>
      <use xlink:href="#Calibri-3ec" transform="translate(75.0625 0)"/>
@@ -1605,14 +1605,14 @@ z
    </g>
    <g id="text_41">
     <!-- .0 -->
-    <g style="fill: #222222" transform="translate(80.356875 129.934375) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(79.921923 126.453005) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-358"/>
      <use xlink:href="#Calibri-3ec" transform="translate(25.25 0)"/>
     </g>
    </g>
    <g id="text_42">
     <!-- −.0 -->
-    <g style="fill: #222222" transform="translate(92.895625 129.934375) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(91.94649 126.453005) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-43e"/>
      <use xlink:href="#Calibri-358" transform="translate(49.8125 0)"/>
      <use xlink:href="#Calibri-3ec" transform="translate(75.0625 0)"/>
@@ -1620,21 +1620,21 @@ z
    </g>
    <g id="text_43">
     <!-- .0 -->
-    <g style="fill: #222222" transform="translate(109.419375 129.934375) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(107.956058 126.453005) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-358"/>
      <use xlink:href="#Calibri-3ec" transform="translate(25.25 0)"/>
     </g>
    </g>
    <g id="text_44">
     <!-- .1 -->
-    <g style="fill: #222222" transform="translate(123.950625 129.934375) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(121.973125 126.453005) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-358"/>
      <use xlink:href="#Calibri-3ed" transform="translate(25.25 0)"/>
     </g>
    </g>
    <g id="text_45">
     <!-- a) Pearson -->
-    <g transform="translate(32.535 13.95) scale(0.09 -0.09)">
+    <g transform="translate(33.899688 14.325) scale(0.095 -0.095)">
      <defs>
       <path id="Calibri-Bold-102" d="M 2769 97 
 Q 2769 53 2737 28 
@@ -2019,23 +2019,23 @@ z
   </g>
   <g id="axes_2">
    <g id="patch_3">
-    <path d="M 155.76 135.2 
-L 272.01 135.2 
-L 272.01 18.95 
-L 155.76 18.95 
+    <path d="M 152.764418 131.461538 
+L 264.900957 131.461538 
+L 264.900957 19.325 
+L 152.764418 19.325 
 z
 " style="fill: #ffffff"/>
    </g>
-   <g clip-path="url(#p5b86523af4)">
+   <g clip-path="url(#pb8edbeb7ea)">
     <image xlink:href="data:image/png;base64,
-iVBORw0KGgoAAAANSUhEUgAAAeQAAAHkCAYAAADvrlz5AAAIuElEQVR4nO3XsaocZRyH4W9kkeBREPWkXqwUtEqVG8ndWO11pEnhDdhESJsyCGIhTKMgnsgeTUA8Cm7O2loJomFe+J7nCn4MM/PyX7786vl5TObe5WlM5fZ2zOb6fGfM5P23ljGbP1+Nqfz063S/6vHg0c2YyRtbDwAABBkAElzIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAELC79+bPYza/vLocM3n5x3nM5sN3TmMqL38bs/n9zrtjJg8e3YzZrIf9MibiQgaAAEEGgABBBoAAQQaAAEEGgABBBoAAQQaAAEEGgABBBoAAQQaAAEEGgABBBoAAQQaAAEEGgABBBoAAQQaAAEEGgABBBoAAQQaAAEEGgABBBoAAQQaAAEEGgABBBoAAQQaAAEEGgABBBoAAQQaAAEEGgABBBoAAQQaAAEEGgABBBoAAQQaAAEEGgABBBoAAQQaAAEEGgABBBoAAQQaAAEEGgABBBoAAQQaAAEEGgABBBoAAQQaAAEEGgABBBoAAQQaAAEEGgABBBoAAQQaAAEEGgABBBoAAQQaAAEEGgABBBoAAQQaAAEEGgABBBoCA5Xg8nrceweu1XF1N94g/v/pgzOTxt6cxm/X6dsxkPeyXrTfwermQASBAkAEgQJABIECQASBAkAEgQJABIECQASBAkAEgQJABIECQASBAkAEgQJABIECQASBAkAEgQJABIECQASBAkAEgQJABIECQASBAkAEgQJABIECQASBAkAEgQJABIECQASBAkAEgQJABIECQASBAkAEgQJABIECQASBAkAEgQJABIECQASBAkAEgQJABIECQASBAkAEgQJABIECQASBAkAEgQJABIECQASBAkAEgQJABIECQASBAkAEgQJABIECQASBAkAEgQJABIECQASBAkAEgQJABIECQASBAkAEgQJABIECQASBAkAEgYPfN89sxm0/fvhlTefFizOa9i8sxk/V6vu94PeyXrTfA/8mFDAABggwAAYIMAAGCDAABggwAAYIMAAGCDAABggwAAYIMAAGCDAABggwAAYIMAAGCDAABggwAAYIMAAGCDAABggwAAYIMAAGCDAABggwAAYIMAAGCDAABggwAAYIMAAGCDAABggwAAYIMAAGCDAABggwAAYIMAAGCDAABggwAAYIMAAGCDAABggwAAYIMAAGCDAABggwAAYIMAAGCDAABggwAAYIMAAGCDAABggwAAYIMAAGCDAABggwAAYIMAAGCDAABggwAAYIMAAGCDAABggwAAYIMAAGCDAABggwAAYIMAAGCDAABggwAAYIMAAHL9z8ez2MyF18/G1P56OMxm/sP53qt18N+2XoD8N+4kAEgQJABIECQASBAkAEgQJABIECQASBAkAEgQJABIECQASBAkAEgQJABIECQASBAkAEgQJABIECQASBAkAEgQJABIECQASBAkAEgQJABIECQASBAkAEgQJABIECQASBAkAEgQJABIECQASBAkAEgQJABIECQASBAkAEgQJABIECQASBAkAEgQJABIECQASBAkAEgQJABIECQASBAkAEgQJABIECQASBAkAEgQJABIECQASBAkAEgQJABIECQASBAkAEgQJABIECQASBAkAEgQJABIECQASBAkAEgQJABIECQASBAkAEgQJABIGB38cN3YzafHT8ZM3ny9DRmsx72y9YbAP4NFzIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAECDIABAgyAAQIMgAE7Mbdu2M2T744jZmsh/2y9QYA/pkLGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAnb3H57HbNbDftl6AwD8nQsZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAAgQZAAIEGQACBBkAxvb+Avd7UPBf6D9xAAAAAElFTkSuQmCC" id="imageb38bfe94ec" transform="scale(1 -1) translate(0 -116.16)" x="155.76" y="-18.935" width="116.16" height="116.16"/>
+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" id="image9112dbfc2f" transform="scale(1 -1) translate(0 -112.08)" x="152.88" y="-19.441226" width="112.08" height="112.08"/>
    </g>
    <g id="matplotlib.axis_3">
     <g id="xtick_9">
      <g id="line2d_17"/>
      <g id="text_46">
       <!-- ROE -->
-      <g style="fill: #444444" transform="translate(165.025625 152.17) rotate(-90) scale(0.08 -0.08)">
+      <g style="fill: #444444" transform="translate(161.897952 149.273413) rotate(-90) scale(0.085 -0.085)">
        <use xlink:href="#Calibri-5a"/>
        <use xlink:href="#Calibri-4b" transform="translate(53.328125 0)"/>
        <use xlink:href="#Calibri-1c" transform="translate(119.546875 0)"/>
@@ -2046,7 +2046,7 @@ iVBORw0KGgoAAAANSUhEUgAAAeQAAAHkCAYAAADvrlz5AAAIuElEQVR4nO3XsaocZRyH4W9kkeBREPWk
      <g id="line2d_18"/>
      <g id="text_47">
       <!-- P/Pat -->
-      <g style="fill: #444444" transform="translate(179.556875 155.90125) rotate(-90) scale(0.08 -0.08)">
+      <g style="fill: #444444" transform="translate(175.915019 153.237867) rotate(-90) scale(0.085 -0.085)">
        <use xlink:href="#Calibri-57"/>
        <use xlink:href="#Calibri-36c" transform="translate(46.390625 0)"/>
        <use xlink:href="#Calibri-57" transform="translate(85.015625 0)"/>
@@ -2059,7 +2059,7 @@ iVBORw0KGgoAAAANSUhEUgAAAeQAAAHkCAYAAADvrlz5AAAIuElEQVR4nO3XsaocZRyH4W9kkeBREPWk
      <g id="line2d_19"/>
      <g id="text_48">
       <!-- DF/Pat -->
-      <g style="fill: #444444" transform="translate(194.088125 160.535) rotate(-90) scale(0.08 -0.08)">
+      <g style="fill: #444444" transform="translate(189.932087 158.161226) rotate(-90) scale(0.085 -0.085)">
        <use xlink:href="#Calibri-18"/>
        <use xlink:href="#Calibri-26" transform="translate(61.53125 0)"/>
        <use xlink:href="#Calibri-36c" transform="translate(104.3125 0)"/>
@@ -2073,7 +2073,7 @@ iVBORw0KGgoAAAANSUhEUgAAAeQAAAHkCAYAAADvrlz5AAAIuElEQVR4nO3XsaocZRyH4W9kkeBREPWk
      <g id="line2d_20"/>
      <g id="text_49">
       <!-- lnAct -->
-      <g style="fill: #444444" transform="translate(208.619375 155.43125) rotate(-90) scale(0.08 -0.08)">
+      <g style="fill: #444444" transform="translate(203.949154 152.738492) rotate(-90) scale(0.085 -0.085)">
        <use xlink:href="#Calibri-16f"/>
        <use xlink:href="#Calibri-176" transform="translate(22.953125 0)"/>
        <use xlink:href="#Calibri-4" transform="translate(75.5 0)"/>
@@ -2086,7 +2086,7 @@ iVBORw0KGgoAAAANSUhEUgAAAeQAAAHkCAYAAADvrlz5AAAIuElEQVR4nO3XsaocZRyH4W9kkeBREPWk
      <g id="line2d_21"/>
      <g id="text_50">
       <!-- lnCu -->
-      <g style="fill: #444444" transform="translate(223.150625 153.21) rotate(-90) scale(0.08 -0.08)">
+      <g style="fill: #444444" transform="translate(217.966221 150.378413) rotate(-90) scale(0.085 -0.085)">
        <use xlink:href="#Calibri-16f"/>
        <use xlink:href="#Calibri-176" transform="translate(22.953125 0)"/>
        <use xlink:href="#Calibri-12" transform="translate(75.5 0)"/>
@@ -2098,7 +2098,7 @@ iVBORw0KGgoAAAANSUhEUgAAAeQAAAHkCAYAAADvrlz5AAAIuElEQVR4nO3XsaocZRyH4W9kkeBREPWk
      <g id="line2d_22"/>
      <g id="text_51">
       <!-- lnAu -->
-      <g style="fill: #444444" transform="translate(237.681875 153.5725) rotate(-90) scale(0.08 -0.08)">
+      <g style="fill: #444444" transform="translate(231.983288 150.76357) rotate(-90) scale(0.085 -0.085)">
        <use xlink:href="#Calibri-16f"/>
        <use xlink:href="#Calibri-176" transform="translate(22.953125 0)"/>
        <use xlink:href="#Calibri-4" transform="translate(75.5 0)"/>
@@ -2110,7 +2110,7 @@ iVBORw0KGgoAAAANSUhEUgAAAeQAAAHkCAYAAADvrlz5AAAIuElEQVR4nO3XsaocZRyH4W9kkeBREPWk
      <g id="line2d_23"/>
      <g id="text_52">
       <!-- TC -->
-      <g style="fill: #444444" transform="translate(252.213125 146.70125) rotate(-90) scale(0.08 -0.08)">
+      <g style="fill: #444444" transform="translate(246.000356 143.462867) rotate(-90) scale(0.085 -0.085)">
        <use xlink:href="#Calibri-64"/>
        <use xlink:href="#Calibri-12" transform="translate(46.6875 0)"/>
       </g>
@@ -2120,7 +2120,7 @@ iVBORw0KGgoAAAANSUhEUgAAAeQAAAHkCAYAAADvrlz5AAAIuElEQVR4nO3XsaocZRyH4W9kkeBREPWk
      <g id="line2d_24"/>
      <g id="text_53">
       <!-- Ret -->
-      <g style="fill: #444444" transform="translate(266.744375 149.52125) rotate(-90) scale(0.08 -0.08)">
+      <g style="fill: #444444" transform="translate(260.017423 146.459117) rotate(-90) scale(0.085 -0.085)">
        <use xlink:href="#Calibri-5a"/>
        <use xlink:href="#Calibri-11e" transform="translate(52.546875 0)"/>
        <use xlink:href="#Calibri-19a" transform="translate(101.765625 0)"/>
@@ -2156,7 +2156,7 @@ iVBORw0KGgoAAAANSUhEUgAAAeQAAAHkCAYAAADvrlz5AAAIuElEQVR4nO3XsaocZRyH4W9kkeBREPWk
    </g>
    <g id="text_54">
     <!-- −.1 -->
-    <g style="fill: #222222" transform="translate(157.995625 42.746875) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(154.742952 42.350601) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-43e"/>
      <use xlink:href="#Calibri-358" transform="translate(49.8125 0)"/>
      <use xlink:href="#Calibri-3ed" transform="translate(75.0625 0)"/>
@@ -2164,7 +2164,7 @@ iVBORw0KGgoAAAANSUhEUgAAAeQAAAHkCAYAAADvrlz5AAAIuElEQVR4nO3XsaocZRyH4W9kkeBREPWk
    </g>
    <g id="text_55">
     <!-- −.2 -->
-    <g style="fill: #222222" transform="translate(157.995625 57.278125) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(154.742952 56.367668) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-43e"/>
      <use xlink:href="#Calibri-358" transform="translate(49.8125 0)"/>
      <use xlink:href="#Calibri-3ee" transform="translate(75.0625 0)"/>
@@ -2172,7 +2172,7 @@ iVBORw0KGgoAAAANSUhEUgAAAeQAAAHkCAYAAADvrlz5AAAIuElEQVR4nO3XsaocZRyH4W9kkeBREPWk
    </g>
    <g id="text_56">
     <!-- .7 -->
-    <g style="fill: #ffffff" transform="translate(174.519375 57.278125) scale(0.08 -0.08)">
+    <g style="fill: #ffffff" transform="translate(170.752519 56.367668) scale(0.08 -0.08)">
      <defs>
       <path id="Calibri-3f3" d="M 2947 3813 
 Q 2947 3756 2942 3711 
@@ -2210,14 +2210,14 @@ z
    </g>
    <g id="text_57">
     <!-- .0 -->
-    <g style="fill: #222222" transform="translate(159.988125 71.809375) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(156.735452 70.384736) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-358"/>
      <use xlink:href="#Calibri-3ec" transform="translate(25.25 0)"/>
     </g>
    </g>
    <g id="text_58">
     <!-- −.3 -->
-    <g style="fill: #222222" transform="translate(172.526875 71.809375) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(168.760019 70.384736) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-43e"/>
      <use xlink:href="#Calibri-358" transform="translate(49.8125 0)"/>
      <use xlink:href="#Calibri-3ef" transform="translate(75.0625 0)"/>
@@ -2225,7 +2225,7 @@ z
    </g>
    <g id="text_59">
     <!-- −.1 -->
-    <g style="fill: #222222" transform="translate(187.058125 71.809375) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(182.777087 70.384736) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-43e"/>
      <use xlink:href="#Calibri-358" transform="translate(49.8125 0)"/>
      <use xlink:href="#Calibri-3ed" transform="translate(75.0625 0)"/>
@@ -2233,14 +2233,14 @@ z
    </g>
    <g id="text_60">
     <!-- .2 -->
-    <g style="fill: #222222" transform="translate(159.988125 86.340625) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(156.735452 84.401803) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-358"/>
      <use xlink:href="#Calibri-3ee" transform="translate(25.25 0)"/>
     </g>
    </g>
    <g id="text_61">
     <!-- −.1 -->
-    <g style="fill: #222222" transform="translate(172.526875 86.340625) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(168.760019 84.401803) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-43e"/>
      <use xlink:href="#Calibri-358" transform="translate(49.8125 0)"/>
      <use xlink:href="#Calibri-3ed" transform="translate(75.0625 0)"/>
@@ -2248,7 +2248,7 @@ z
    </g>
    <g id="text_62">
     <!-- −.3 -->
-    <g style="fill: #222222" transform="translate(187.058125 86.340625) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(182.777087 84.401803) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-43e"/>
      <use xlink:href="#Calibri-358" transform="translate(49.8125 0)"/>
      <use xlink:href="#Calibri-3ef" transform="translate(75.0625 0)"/>
@@ -2256,28 +2256,28 @@ z
    </g>
    <g id="text_63">
     <!-- .4 -->
-    <g style="fill: #222222" transform="translate(203.581875 86.340625) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(198.786654 84.401803) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-358"/>
      <use xlink:href="#Calibri-3f0" transform="translate(25.25 0)"/>
     </g>
    </g>
    <g id="text_64">
     <!-- .0 -->
-    <g style="fill: #222222" transform="translate(159.988125 100.871875) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(156.735452 98.41887) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-358"/>
      <use xlink:href="#Calibri-3ec" transform="translate(25.25 0)"/>
     </g>
    </g>
    <g id="text_65">
     <!-- .0 -->
-    <g style="fill: #222222" transform="translate(174.519375 100.871875) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(170.752519 98.41887) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-358"/>
      <use xlink:href="#Calibri-3ec" transform="translate(25.25 0)"/>
     </g>
    </g>
    <g id="text_66">
     <!-- −.2 -->
-    <g style="fill: #222222" transform="translate(187.058125 100.871875) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(182.777087 98.41887) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-43e"/>
      <use xlink:href="#Calibri-358" transform="translate(49.8125 0)"/>
      <use xlink:href="#Calibri-3ee" transform="translate(75.0625 0)"/>
@@ -2285,14 +2285,14 @@ z
    </g>
    <g id="text_67">
     <!-- .4 -->
-    <g style="fill: #222222" transform="translate(203.581875 100.871875) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(198.786654 98.41887) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-358"/>
      <use xlink:href="#Calibri-3f0" transform="translate(25.25 0)"/>
     </g>
    </g>
    <g id="text_68">
     <!-- .8 -->
-    <g style="fill: #ffffff" transform="translate(218.113125 100.871875) scale(0.08 -0.08)">
+    <g style="fill: #ffffff" transform="translate(212.803721 98.41887) scale(0.08 -0.08)">
      <defs>
       <path id="Calibri-3f4" d="M 2981 1038 
 Q 2981 775 2887 570 
@@ -2364,7 +2364,7 @@ z
    </g>
    <g id="text_69">
     <!-- −.1 -->
-    <g style="fill: #222222" transform="translate(157.995625 115.403125) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(154.742952 112.435937) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-43e"/>
      <use xlink:href="#Calibri-358" transform="translate(49.8125 0)"/>
      <use xlink:href="#Calibri-3ed" transform="translate(75.0625 0)"/>
@@ -2372,21 +2372,21 @@ z
    </g>
    <g id="text_70">
     <!-- .1 -->
-    <g style="fill: #222222" transform="translate(174.519375 115.403125) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(170.752519 112.435937) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-358"/>
      <use xlink:href="#Calibri-3ed" transform="translate(25.25 0)"/>
     </g>
    </g>
    <g id="text_71">
     <!-- .2 -->
-    <g style="fill: #222222" transform="translate(189.050625 115.403125) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(184.769587 112.435937) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-358"/>
      <use xlink:href="#Calibri-3ee" transform="translate(25.25 0)"/>
     </g>
    </g>
    <g id="text_72">
     <!-- −.0 -->
-    <g style="fill: #222222" transform="translate(201.589375 115.403125) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(196.794154 112.435937) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-43e"/>
      <use xlink:href="#Calibri-358" transform="translate(49.8125 0)"/>
      <use xlink:href="#Calibri-3ec" transform="translate(75.0625 0)"/>
@@ -2394,7 +2394,7 @@ z
    </g>
    <g id="text_73">
     <!-- −.1 -->
-    <g style="fill: #222222" transform="translate(216.120625 115.403125) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(210.811221 112.435937) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-43e"/>
      <use xlink:href="#Calibri-358" transform="translate(49.8125 0)"/>
      <use xlink:href="#Calibri-3ed" transform="translate(75.0625 0)"/>
@@ -2402,21 +2402,21 @@ z
    </g>
    <g id="text_74">
     <!-- .1 -->
-    <g style="fill: #222222" transform="translate(232.644375 115.403125) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(226.820788 112.435937) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-358"/>
      <use xlink:href="#Calibri-3ed" transform="translate(25.25 0)"/>
     </g>
    </g>
    <g id="text_75">
     <!-- .3 -->
-    <g style="fill: #222222" transform="translate(159.988125 129.934375) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(156.735452 126.453005) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-358"/>
      <use xlink:href="#Calibri-3ef" transform="translate(25.25 0)"/>
     </g>
    </g>
    <g id="text_76">
     <!-- −.0 -->
-    <g style="fill: #222222" transform="translate(172.526875 129.934375) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(168.760019 126.453005) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-43e"/>
      <use xlink:href="#Calibri-358" transform="translate(49.8125 0)"/>
      <use xlink:href="#Calibri-3ec" transform="translate(75.0625 0)"/>
@@ -2424,7 +2424,7 @@ z
    </g>
    <g id="text_77">
     <!-- −.1 -->
-    <g style="fill: #222222" transform="translate(187.058125 129.934375) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(182.777087 126.453005) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-43e"/>
      <use xlink:href="#Calibri-358" transform="translate(49.8125 0)"/>
      <use xlink:href="#Calibri-3ed" transform="translate(75.0625 0)"/>
@@ -2432,35 +2432,35 @@ z
    </g>
    <g id="text_78">
     <!-- .1 -->
-    <g style="fill: #222222" transform="translate(203.581875 129.934375) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(198.786654 126.453005) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-358"/>
      <use xlink:href="#Calibri-3ed" transform="translate(25.25 0)"/>
     </g>
    </g>
    <g id="text_79">
     <!-- .0 -->
-    <g style="fill: #222222" transform="translate(218.113125 129.934375) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(212.803721 126.453005) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-358"/>
      <use xlink:href="#Calibri-3ec" transform="translate(25.25 0)"/>
     </g>
    </g>
    <g id="text_80">
     <!-- .0 -->
-    <g style="fill: #222222" transform="translate(232.644375 129.934375) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(226.820788 126.453005) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-358"/>
      <use xlink:href="#Calibri-3ec" transform="translate(25.25 0)"/>
     </g>
    </g>
    <g id="text_81">
     <!-- .1 -->
-    <g style="fill: #222222" transform="translate(247.175625 129.934375) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(240.837856 126.453005) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-358"/>
      <use xlink:href="#Calibri-3ed" transform="translate(25.25 0)"/>
     </g>
    </g>
    <g id="text_82">
     <!-- b) Spearman -->
-    <g transform="translate(155.76 13.95) scale(0.09 -0.09)">
+    <g transform="translate(152.764418 14.325) scale(0.095 -0.095)">
      <defs>
       <path id="Calibri-Bold-10f" d="M 3200 1538 
 Q 3200 1166 3119 869 
@@ -2722,23 +2722,23 @@ z
   </g>
   <g id="axes_3">
    <g id="patch_4">
-    <path d="M 278.985 135.2 
-L 395.235 135.2 
-L 395.235 18.95 
-L 278.985 18.95 
+    <path d="M 271.629149 131.461538 
+L 383.765687 131.461538 
+L 383.765687 19.325 
+L 271.629149 19.325 
 z
 " style="fill: #ffffff"/>
    </g>
-   <g clip-path="url(#pa9bdf70cff)">
+   <g clip-path="url(#p058fce4d16)">
     <image xlink:href="data:image/png;base64,
-iVBORw0KGgoAAAANSUhEUgAAAeUAAAHkCAYAAAAAbDfHAAAItUlEQVR4nO3YQaocVRSA4dumHRgQySNgbBV7AbqArMOpu+ldKEhWkLFjcSLORAhS6FBJzCTxIYmYfg6cC4LSP57vW8EpuLf+OrX78rvHN2uYe2/u1jRXt4c98824Y73W+bwmuX51a03z/MWsc/3xg9/WNK9degAA4C+iDAARogwAEaIMABGiDAARogwAEaIMABGiDAARogwAEaIMABGiDAARogwAEaIMABGiDAARogwAEaIMABGiDAARogwAEaIMABGiDAARogwAEaIMABGiDAARogwAEaIMABGiDAARogwAEaIMABGiDAARogwAEaIMABGiDAARogwAEaIMABGiDAARogwAEaIMABGiDAARogwAEaIMABGiDAARogwAEaIMABGiDAARogwAEaIMABGiDAARogwAEaIMABGiDAARogwAEaIMABGiDAARogwAEaIMABGiDAARogwAEaIMABGiDAARu6ePHt2sYbZ1taZ5/dZuTXLcX69xnjxZoxwOa5r7n53XJNvpOOvFZVMGgA6/rwEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIGL/+527a5o7L2/WNHd//nFN8snXhzXN9ct31iSPfz2vabbTcXfpGfhv2ZQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBi//0v5zXNh/cGfos8e74muXrj3TXND09n3eXtdNxdegb4tw2sEwA0iTIARIgyAESIMgBEiDIARIgyAESIMgBEiDIARIgyAESIMgBEiDIARIgyAESIMgBEiDIARIgyAESIMgBEiDIARIgyAESIMgBEiDIARIgyAESIMgBEiDIARIgyAESIMgBEiDIARIgyAESIMgBEiDIARIgyAESIMgBEiDIARIgyAESIMgBEiDIARIgyAESIMgBEiDIARIgyAESIMgBEiDIARIgyAESIMgBEiDIARIgyAESIMgBEiDIARIgyAESIMgBEiDIARIgyAESIMgBEiDIARIgyAESIMgBEiDIARIgyAESIMgBEiDIARIgyAETsP3p7t6Z59mKN89b7761Jvvnq1ZpmOx3nXWb4n7EpA0CEKANAhCgDQIQoA0CEKANAhCgDQIQoA0CEKANAhCgDQIQoA0CEKANAhCgDQIQoA0CEKANAhCgDQIQoA0CEKANAhCgDQIQoA0CEKANAhCgDQIQoA0CEKANAhCgDQIQoA0CEKANAhCgDQIQoA0CEKANAhCgDQIQoA0CEKANAhCgDQIQoA0CEKANAhCgDQIQoA0CEKANAhCgDQIQoA0CEKANAhCgDQIQoA0CEKANAhCgDQIQoA0CEKANAhCgDQIQoA0CEKANAhCgDQIQoA0CEKANAhCgDQIQoA0CEKANAhCgDQIQoA0CEKANAxH5t25rm058+WNM8/Pb2mmQ7HXeXngHgn7IpA0CEKANAhCgDQIQoA0CEKANAhCgDQIQoA0CEKANAhCgDQIQoA0CEKANAhCgDQIQoA0CEKANAhCgDQIQoA0CEKANAhCgDQIQoA0CEKANAhCgDQIQoA0CEKANAhCgDQIQoA0CEKANAhCgDQIQoA0CEKANAhCgDQIQoA0CEKANAhCgDQIQoA0CEKANAhCgDQIQoA0CEKANAhCgDQIQoA0CEKANAhCgDQIQoA0CEKANAhCgDQIQoA0CEKANAhCgDQIQoA0CEKANAhCgDQIQoA0CEKANAhCgDQIQoA0CEKANAhCgDQIQoA0CEKANAhCgDQMR+HQ5rmodf/LGm2U7H3aVnAODv2ZQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBClAEgQpQBIEKUASBif//z3ZpmOx3nPTQAeTZlAIgQZQCIEGUAiBBlAIgQZQCIEGUAiBBlAIgQZQCIEGUAiBBlAIgQZQCIEGUAiBBlAIgQZQCIEGUAiBBlAIgQZQCIEGUAiBBlAIgQZQCIEGUAiBBlAIgQZQCIEGUAiBBlAIgQZQCIEGUAiBBlAIgQZQCIEGUAiBBlAIgQZQCIEGUAiBBlAIgQZQCIEGUAiBBlAIgQZQCIEGUAiBBlAIgQZQCIEGUAiBBlAIgQZQCIEGUAiBBlAIgQZQCIEGUAiBBlAIgQZQCIEGUAiBBlAIgQZQCIEGUAiBBlAIgQZQCIEGUAiBBlAIgQZQCIEGUAWA1/AqffRqXFCQ1/AAAAAElFTkSuQmCC" id="image848c05f245" transform="scale(1 -1) translate(0 -116.16)" x="278.88" y="-18.935" width="116.4" height="116.16"/>
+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" id="imaged894e04611" transform="scale(1 -1) translate(0 -112.08)" x="271.68" y="-19.441226" width="112.08" height="112.08"/>
    </g>
    <g id="matplotlib.axis_5">
     <g id="xtick_17">
      <g id="line2d_33"/>
      <g id="text_83">
       <!-- ROE -->
-      <g style="fill: #444444" transform="translate(288.250625 152.17) rotate(-90) scale(0.08 -0.08)">
+      <g style="fill: #444444" transform="translate(280.762683 149.273413) rotate(-90) scale(0.085 -0.085)">
        <use xlink:href="#Calibri-5a"/>
        <use xlink:href="#Calibri-4b" transform="translate(53.328125 0)"/>
        <use xlink:href="#Calibri-1c" transform="translate(119.546875 0)"/>
@@ -2749,7 +2749,7 @@ iVBORw0KGgoAAAANSUhEUgAAAeUAAAHkCAYAAAAAbDfHAAAItUlEQVR4nO3YQaocVRSA4dumHRgQySNg
      <g id="line2d_34"/>
      <g id="text_84">
       <!-- P/Pat -->
-      <g style="fill: #444444" transform="translate(302.781875 155.90125) rotate(-90) scale(0.08 -0.08)">
+      <g style="fill: #444444" transform="translate(294.77975 153.237867) rotate(-90) scale(0.085 -0.085)">
        <use xlink:href="#Calibri-57"/>
        <use xlink:href="#Calibri-36c" transform="translate(46.390625 0)"/>
        <use xlink:href="#Calibri-57" transform="translate(85.015625 0)"/>
@@ -2762,7 +2762,7 @@ iVBORw0KGgoAAAANSUhEUgAAAeUAAAHkCAYAAAAAbDfHAAAItUlEQVR4nO3YQaocVRSA4dumHRgQySNg
      <g id="line2d_35"/>
      <g id="text_85">
       <!-- DF/Pat -->
-      <g style="fill: #444444" transform="translate(317.313125 160.535) rotate(-90) scale(0.08 -0.08)">
+      <g style="fill: #444444" transform="translate(308.796817 158.161226) rotate(-90) scale(0.085 -0.085)">
        <use xlink:href="#Calibri-18"/>
        <use xlink:href="#Calibri-26" transform="translate(61.53125 0)"/>
        <use xlink:href="#Calibri-36c" transform="translate(104.3125 0)"/>
@@ -2776,7 +2776,7 @@ iVBORw0KGgoAAAANSUhEUgAAAeUAAAHkCAYAAAAAbDfHAAAItUlEQVR4nO3YQaocVRSA4dumHRgQySNg
      <g id="line2d_36"/>
      <g id="text_86">
       <!-- lnAct -->
-      <g style="fill: #444444" transform="translate(331.844375 155.43125) rotate(-90) scale(0.08 -0.08)">
+      <g style="fill: #444444" transform="translate(322.813885 152.738492) rotate(-90) scale(0.085 -0.085)">
        <use xlink:href="#Calibri-16f"/>
        <use xlink:href="#Calibri-176" transform="translate(22.953125 0)"/>
        <use xlink:href="#Calibri-4" transform="translate(75.5 0)"/>
@@ -2789,7 +2789,7 @@ iVBORw0KGgoAAAANSUhEUgAAAeUAAAHkCAYAAAAAbDfHAAAItUlEQVR4nO3YQaocVRSA4dumHRgQySNg
      <g id="line2d_37"/>
      <g id="text_87">
       <!-- lnCu -->
-      <g style="fill: #444444" transform="translate(346.375625 153.21) rotate(-90) scale(0.08 -0.08)">
+      <g style="fill: #444444" transform="translate(336.830952 150.378413) rotate(-90) scale(0.085 -0.085)">
        <use xlink:href="#Calibri-16f"/>
        <use xlink:href="#Calibri-176" transform="translate(22.953125 0)"/>
        <use xlink:href="#Calibri-12" transform="translate(75.5 0)"/>
@@ -2801,7 +2801,7 @@ iVBORw0KGgoAAAANSUhEUgAAAeUAAAHkCAYAAAAAbDfHAAAItUlEQVR4nO3YQaocVRSA4dumHRgQySNg
      <g id="line2d_38"/>
      <g id="text_88">
       <!-- lnAu -->
-      <g style="fill: #444444" transform="translate(360.906875 153.5725) rotate(-90) scale(0.08 -0.08)">
+      <g style="fill: #444444" transform="translate(350.848019 150.76357) rotate(-90) scale(0.085 -0.085)">
        <use xlink:href="#Calibri-16f"/>
        <use xlink:href="#Calibri-176" transform="translate(22.953125 0)"/>
        <use xlink:href="#Calibri-4" transform="translate(75.5 0)"/>
@@ -2813,7 +2813,7 @@ iVBORw0KGgoAAAANSUhEUgAAAeUAAAHkCAYAAAAAbDfHAAAItUlEQVR4nO3YQaocVRSA4dumHRgQySNg
      <g id="line2d_39"/>
      <g id="text_89">
       <!-- TC -->
-      <g style="fill: #444444" transform="translate(375.438125 146.70125) rotate(-90) scale(0.08 -0.08)">
+      <g style="fill: #444444" transform="translate(364.865087 143.462867) rotate(-90) scale(0.085 -0.085)">
        <use xlink:href="#Calibri-64"/>
        <use xlink:href="#Calibri-12" transform="translate(46.6875 0)"/>
       </g>
@@ -2823,7 +2823,7 @@ iVBORw0KGgoAAAANSUhEUgAAAeUAAAHkCAYAAAAAbDfHAAAItUlEQVR4nO3YQaocVRSA4dumHRgQySNg
      <g id="line2d_40"/>
      <g id="text_90">
       <!-- Ret -->
-      <g style="fill: #444444" transform="translate(389.969375 149.52125) rotate(-90) scale(0.08 -0.08)">
+      <g style="fill: #444444" transform="translate(378.882154 146.459117) rotate(-90) scale(0.085 -0.085)">
        <use xlink:href="#Calibri-5a"/>
        <use xlink:href="#Calibri-11e" transform="translate(52.546875 0)"/>
        <use xlink:href="#Calibri-19a" transform="translate(101.765625 0)"/>
@@ -2859,7 +2859,7 @@ iVBORw0KGgoAAAANSUhEUgAAAeUAAAHkCAYAAAAAbDfHAAAItUlEQVR4nO3YQaocVRSA4dumHRgQySNg
    </g>
    <g id="text_91">
     <!-- −.1 -->
-    <g style="fill: #222222" transform="translate(281.220625 42.746875) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(273.607683 42.350601) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-43e"/>
      <use xlink:href="#Calibri-358" transform="translate(49.8125 0)"/>
      <use xlink:href="#Calibri-3ed" transform="translate(75.0625 0)"/>
@@ -2867,7 +2867,7 @@ iVBORw0KGgoAAAANSUhEUgAAAeUAAAHkCAYAAAAAbDfHAAAItUlEQVR4nO3YQaocVRSA4dumHRgQySNg
    </g>
    <g id="text_92">
     <!-- −.2 -->
-    <g style="fill: #222222" transform="translate(281.220625 57.278125) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(273.607683 56.367668) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-43e"/>
      <use xlink:href="#Calibri-358" transform="translate(49.8125 0)"/>
      <use xlink:href="#Calibri-3ee" transform="translate(75.0625 0)"/>
@@ -2875,14 +2875,14 @@ iVBORw0KGgoAAAANSUhEUgAAAeUAAAHkCAYAAAAAbDfHAAAItUlEQVR4nO3YQaocVRSA4dumHRgQySNg
    </g>
    <g id="text_93">
     <!-- .6 -->
-    <g style="fill: #222222" transform="translate(297.744375 57.278125) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(289.61725 56.367668) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-358"/>
      <use xlink:href="#Calibri-3f2" transform="translate(25.25 0)"/>
     </g>
    </g>
    <g id="text_94">
     <!-- −.0 -->
-    <g style="fill: #222222" transform="translate(281.220625 71.809375) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(273.607683 70.384736) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-43e"/>
      <use xlink:href="#Calibri-358" transform="translate(49.8125 0)"/>
      <use xlink:href="#Calibri-3ec" transform="translate(75.0625 0)"/>
@@ -2890,14 +2890,14 @@ iVBORw0KGgoAAAANSUhEUgAAAeUAAAHkCAYAAAAAbDfHAAAItUlEQVR4nO3YQaocVRSA4dumHRgQySNg
    </g>
    <g id="text_95">
     <!-- .1 -->
-    <g style="fill: #222222" transform="translate(297.744375 71.809375) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(289.61725 70.384736) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-358"/>
      <use xlink:href="#Calibri-3ed" transform="translate(25.25 0)"/>
     </g>
    </g>
    <g id="text_96">
     <!-- −.1 -->
-    <g style="fill: #222222" transform="translate(310.283125 71.809375) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(301.641817 70.384736) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-43e"/>
      <use xlink:href="#Calibri-358" transform="translate(49.8125 0)"/>
      <use xlink:href="#Calibri-3ed" transform="translate(75.0625 0)"/>
@@ -2905,21 +2905,21 @@ iVBORw0KGgoAAAANSUhEUgAAAeUAAAHkCAYAAAAAbDfHAAAItUlEQVR4nO3YQaocVRSA4dumHRgQySNg
    </g>
    <g id="text_97">
     <!-- .2 -->
-    <g style="fill: #222222" transform="translate(283.213125 86.340625) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(275.600183 84.401803) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-358"/>
      <use xlink:href="#Calibri-3ee" transform="translate(25.25 0)"/>
     </g>
    </g>
    <g id="text_98">
     <!-- .0 -->
-    <g style="fill: #222222" transform="translate(297.744375 86.340625) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(289.61725 84.401803) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-358"/>
      <use xlink:href="#Calibri-3ec" transform="translate(25.25 0)"/>
     </g>
    </g>
    <g id="text_99">
     <!-- −.3 -->
-    <g style="fill: #222222" transform="translate(310.283125 86.340625) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(301.641817 84.401803) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-43e"/>
      <use xlink:href="#Calibri-358" transform="translate(49.8125 0)"/>
      <use xlink:href="#Calibri-3ef" transform="translate(75.0625 0)"/>
@@ -2927,28 +2927,28 @@ iVBORw0KGgoAAAANSUhEUgAAAeUAAAHkCAYAAAAAbDfHAAAItUlEQVR4nO3YQaocVRSA4dumHRgQySNg
    </g>
    <g id="text_100">
     <!-- .7 -->
-    <g style="fill: #ffffff" transform="translate(326.806875 86.340625) scale(0.08 -0.08)">
+    <g style="fill: #ffffff" transform="translate(317.651385 84.401803) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-358"/>
      <use xlink:href="#Calibri-3f3" transform="translate(25.25 0)"/>
     </g>
    </g>
    <g id="text_101">
     <!-- .0 -->
-    <g style="fill: #222222" transform="translate(283.213125 100.871875) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(275.600183 98.41887) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-358"/>
      <use xlink:href="#Calibri-3ec" transform="translate(25.25 0)"/>
     </g>
    </g>
    <g id="text_102">
     <!-- .1 -->
-    <g style="fill: #222222" transform="translate(297.744375 100.871875) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(289.61725 98.41887) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-358"/>
      <use xlink:href="#Calibri-3ed" transform="translate(25.25 0)"/>
     </g>
    </g>
    <g id="text_103">
     <!-- −.2 -->
-    <g style="fill: #222222" transform="translate(310.283125 100.871875) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(301.641817 98.41887) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-43e"/>
      <use xlink:href="#Calibri-358" transform="translate(49.8125 0)"/>
      <use xlink:href="#Calibri-3ee" transform="translate(75.0625 0)"/>
@@ -2956,21 +2956,21 @@ iVBORw0KGgoAAAANSUhEUgAAAeUAAAHkCAYAAAAAbDfHAAAItUlEQVR4nO3YQaocVRSA4dumHRgQySNg
    </g>
    <g id="text_104">
     <!-- .8 -->
-    <g style="fill: #ffffff" transform="translate(326.806875 100.871875) scale(0.08 -0.08)">
+    <g style="fill: #ffffff" transform="translate(317.651385 98.41887) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-358"/>
      <use xlink:href="#Calibri-3f4" transform="translate(25.25 0)"/>
     </g>
    </g>
    <g id="text_105">
     <!-- .9 -->
-    <g style="fill: #ffffff" transform="translate(341.338125 100.871875) scale(0.08 -0.08)">
+    <g style="fill: #ffffff" transform="translate(331.668452 98.41887) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-358"/>
      <use xlink:href="#Calibri-3f5" transform="translate(25.25 0)"/>
     </g>
    </g>
    <g id="text_106">
     <!-- −.1 -->
-    <g style="fill: #222222" transform="translate(281.220625 115.403125) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(273.607683 112.435938) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-43e"/>
      <use xlink:href="#Calibri-358" transform="translate(49.8125 0)"/>
      <use xlink:href="#Calibri-3ed" transform="translate(75.0625 0)"/>
@@ -2978,21 +2978,21 @@ iVBORw0KGgoAAAANSUhEUgAAAeUAAAHkCAYAAAAAbDfHAAAItUlEQVR4nO3YQaocVRSA4dumHRgQySNg
    </g>
    <g id="text_107">
     <!-- .2 -->
-    <g style="fill: #222222" transform="translate(297.744375 115.403125) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(289.61725 112.435938) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-358"/>
      <use xlink:href="#Calibri-3ee" transform="translate(25.25 0)"/>
     </g>
    </g>
    <g id="text_108">
     <!-- .2 -->
-    <g style="fill: #222222" transform="translate(312.275625 115.403125) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(303.634317 112.435938) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-358"/>
      <use xlink:href="#Calibri-3ee" transform="translate(25.25 0)"/>
     </g>
    </g>
    <g id="text_109">
     <!-- −.1 -->
-    <g style="fill: #222222" transform="translate(324.814375 115.403125) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(315.658885 112.435938) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-43e"/>
      <use xlink:href="#Calibri-358" transform="translate(49.8125 0)"/>
      <use xlink:href="#Calibri-3ed" transform="translate(75.0625 0)"/>
@@ -3000,7 +3000,7 @@ iVBORw0KGgoAAAANSUhEUgAAAeUAAAHkCAYAAAAAbDfHAAAItUlEQVR4nO3YQaocVRSA4dumHRgQySNg
    </g>
    <g id="text_110">
     <!-- −.2 -->
-    <g style="fill: #222222" transform="translate(339.345625 115.403125) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(329.675952 112.435938) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-43e"/>
      <use xlink:href="#Calibri-358" transform="translate(49.8125 0)"/>
      <use xlink:href="#Calibri-3ee" transform="translate(75.0625 0)"/>
@@ -3008,7 +3008,7 @@ iVBORw0KGgoAAAANSUhEUgAAAeUAAAHkCAYAAAAAbDfHAAAItUlEQVR4nO3YQaocVRSA4dumHRgQySNg
    </g>
    <g id="text_111">
     <!-- −.1 -->
-    <g style="fill: #222222" transform="translate(353.876875 115.403125) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(343.693019 112.435938) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-43e"/>
      <use xlink:href="#Calibri-358" transform="translate(49.8125 0)"/>
      <use xlink:href="#Calibri-3ed" transform="translate(75.0625 0)"/>
@@ -3016,21 +3016,21 @@ iVBORw0KGgoAAAANSUhEUgAAAeUAAAHkCAYAAAAAbDfHAAAItUlEQVR4nO3YQaocVRSA4dumHRgQySNg
    </g>
    <g id="text_112">
     <!-- .2 -->
-    <g style="fill: #222222" transform="translate(283.213125 129.934375) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(275.600183 126.453005) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-358"/>
      <use xlink:href="#Calibri-3ee" transform="translate(25.25 0)"/>
     </g>
    </g>
    <g id="text_113">
     <!-- .1 -->
-    <g style="fill: #222222" transform="translate(297.744375 129.934375) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(289.61725 126.453005) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-358"/>
      <use xlink:href="#Calibri-3ed" transform="translate(25.25 0)"/>
     </g>
    </g>
    <g id="text_114">
     <!-- −.0 -->
-    <g style="fill: #222222" transform="translate(310.283125 129.934375) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(301.641817 126.453005) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-43e"/>
      <use xlink:href="#Calibri-358" transform="translate(49.8125 0)"/>
      <use xlink:href="#Calibri-3ec" transform="translate(75.0625 0)"/>
@@ -3038,7 +3038,7 @@ iVBORw0KGgoAAAANSUhEUgAAAeUAAAHkCAYAAAAAbDfHAAAItUlEQVR4nO3YQaocVRSA4dumHRgQySNg
    </g>
    <g id="text_115">
     <!-- −.0 -->
-    <g style="fill: #222222" transform="translate(324.814375 129.934375) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(315.658885 126.453005) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-43e"/>
      <use xlink:href="#Calibri-358" transform="translate(49.8125 0)"/>
      <use xlink:href="#Calibri-3ec" transform="translate(75.0625 0)"/>
@@ -3046,7 +3046,7 @@ iVBORw0KGgoAAAANSUhEUgAAAeUAAAHkCAYAAAAAbDfHAAAItUlEQVR4nO3YQaocVRSA4dumHRgQySNg
    </g>
    <g id="text_116">
     <!-- −.0 -->
-    <g style="fill: #222222" transform="translate(339.345625 129.934375) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(329.675952 126.453005) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-43e"/>
      <use xlink:href="#Calibri-358" transform="translate(49.8125 0)"/>
      <use xlink:href="#Calibri-3ec" transform="translate(75.0625 0)"/>
@@ -3054,21 +3054,21 @@ iVBORw0KGgoAAAANSUhEUgAAAeUAAAHkCAYAAAAAbDfHAAAItUlEQVR4nO3YQaocVRSA4dumHRgQySNg
    </g>
    <g id="text_117">
     <!-- .1 -->
-    <g style="fill: #222222" transform="translate(355.869375 129.934375) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(345.685519 126.453005) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-358"/>
      <use xlink:href="#Calibri-3ed" transform="translate(25.25 0)"/>
     </g>
    </g>
    <g id="text_118">
     <!-- .1 -->
-    <g style="fill: #222222" transform="translate(370.400625 129.934375) scale(0.08 -0.08)">
+    <g style="fill: #222222" transform="translate(359.702587 126.453005) scale(0.08 -0.08)">
      <use xlink:href="#Calibri-358"/>
      <use xlink:href="#Calibri-3ed" transform="translate(25.25 0)"/>
     </g>
    </g>
    <g id="text_119">
     <!-- c) Intra-empresa -->
-    <g transform="translate(278.985 13.95) scale(0.09 -0.09)">
+    <g transform="translate(271.629149 14.325) scale(0.095 -0.095)">
      <defs>
       <path id="Calibri-Bold-110" d="M 2503 550 
 Q 2503 469 2498 414 
@@ -3226,14 +3226,14 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="p9b70fdd9b6">
-   <rect x="32.535" y="18.95" width="116.25" height="116.25"/>
+  <clipPath id="p3b00de4b18">
+   <rect x="33.899688" y="19.325" width="112.136538" height="112.136538"/>
   </clipPath>
-  <clipPath id="p5b86523af4">
-   <rect x="155.76" y="18.95" width="116.25" height="116.25"/>
+  <clipPath id="pb8edbeb7ea">
+   <rect x="152.764418" y="19.325" width="112.136538" height="112.136538"/>
   </clipPath>
-  <clipPath id="pa9bdf70cff">
-   <rect x="278.985" y="18.95" width="116.25" height="116.25"/>
+  <clipPath id="p058fce4d16">
+   <rect x="271.629149" y="19.325" width="112.136538" height="112.136538"/>
   </clipPath>
  </defs>
 </svg>

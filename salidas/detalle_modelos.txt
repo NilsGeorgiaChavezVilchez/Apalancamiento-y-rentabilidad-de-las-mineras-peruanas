@@ -6,8 +6,8 @@ Variable dependiente: ROE trimestral winsorizado (%) salvo indicación. *** p<0.
 Dep. Variable:                  roe_w   R-squared:                        0.0479
 Estimator:                  PooledOLS   R-squared (Between):              0.0227
 No. Observations:                1457   R-squared (Within):               0.0546
-Date:                Mon, Nov 30 2026   R-squared (Overall):              0.0479
-Time:                        11:07:07   Log-likelihood                   -5250.8
+Date:                Tue, Dec 01 2026   R-squared (Overall):              0.0479
+Time:                        09:42:35   Log-likelihood                   -5250.8
 Cov. Estimator:             Clustered                                           
                                         F-statistic:                      18.272
 Entities:                          17   P-value                           0.0000
@@ -37,8 +37,8 @@ tipo_cambio         -1.3563     1.4180    -0.9565     0.3390     -4.1379      1.
 Dep. Variable:                  roe_w   R-squared:                        0.1145
 Estimator:              RandomEffects   R-squared (Between):             -1.0134
 No. Observations:                1457   R-squared (Within):               0.1246
-Date:                Mon, Nov 30 2026   R-squared (Overall):             -0.1708
-Time:                        11:07:07   Log-likelihood                   -5046.0
+Date:                Tue, Dec 01 2026   R-squared (Overall):             -0.1708
+Time:                        09:42:35   Log-likelihood                   -5046.0
 Cov. Estimator:             Clustered                                           
                                         F-statistic:                      46.114
 Entities:                          17   P-value                           0.0000
@@ -68,8 +68,8 @@ tipo_cambio         -0.4989     1.5455    -0.3228     0.7469     -3.5306      2.
 Dep. Variable:                  roe_w   R-squared:                        0.1268
 Estimator:                   PanelOLS   R-squared (Between):             -10.438
 No. Observations:                1457   R-squared (Within):               0.1268
-Date:                Mon, Nov 30 2026   R-squared (Overall):             -4.7648
-Time:                        11:07:07   Log-likelihood                   -5027.0
+Date:                Tue, Dec 01 2026   R-squared (Overall):             -4.7648
+Time:                        09:42:35   Log-likelihood                   -5027.0
 Cov. Estimator:             Clustered                                           
                                         F-statistic:                      52.114
 Entities:                          17   P-value                           0.0000
@@ -104,8 +104,8 @@ Included effects: Entity
 Dep. Variable:                  roe_w   R-squared:                        0.1268
 Estimator:                   PanelOLS   R-squared (Between):             -10.438
 No. Observations:                1457   R-squared (Within):               0.1268
-Date:                Mon, Nov 30 2026   R-squared (Overall):             -4.7648
-Time:                        11:07:07   Log-likelihood                   -5027.0
+Date:                Tue, Dec 01 2026   R-squared (Overall):             -4.7648
+Time:                        09:42:35   Log-likelihood                   -5027.0
 Cov. Estimator:        Driscoll-Kraay                                           
                                         F-statistic:                      52.114
 Entities:                          17   P-value                           0.0000
@@ -140,8 +140,8 @@ Included effects: Entity
 Dep. Variable:                  roe_w   R-squared:                        0.1840
 Estimator:                   PanelOLS   R-squared (Between):             -61.228
 No. Observations:                1457   R-squared (Within):               0.1840
-Date:                Mon, Nov 30 2026   R-squared (Overall):             -28.008
-Time:                        11:07:07   Log-likelihood                   -4977.6
+Date:                Tue, Dec 01 2026   R-squared (Overall):             -28.008
+Time:                        09:42:36   Log-likelihood                   -4977.6
 Cov. Estimator:        Driscoll-Kraay                                           
                                         F-statistic:                      80.967
 Entities:                          17   P-value                           0.0000
@@ -176,8 +176,8 @@ Included effects: Entity
 Dep. Variable:                  roe_w   R-squared:                        0.0004
 Estimator:                   PanelOLS   R-squared (Between):              0.3394
 No. Observations:                1457   R-squared (Within):              -0.0025
-Date:                Mon, Nov 30 2026   R-squared (Overall):              0.1461
-Time:                        11:07:07   Log-likelihood                   -4856.3
+Date:                Tue, Dec 01 2026   R-squared (Overall):              0.1461
+Time:                        09:42:36   Log-likelihood                   -4856.3
 Cov. Estimator:             Clustered                                           
                                         F-statistic:                      0.2352
 Entities:                          17   P-value                           0.7904
@@ -210,8 +210,8 @@ Included effects: Entity, Time
 Dep. Variable:                  roe_w   R-squared:                        0.1831
 Estimator:                   PanelOLS   R-squared (Between):             -6.6050
 No. Observations:                1408   R-squared (Within):               0.1831
-Date:                Mon, Nov 30 2026   R-squared (Overall):             -2.9581
-Time:                        11:06:52   Log-likelihood                   -4824.7
+Date:                Tue, Dec 01 2026   R-squared (Overall):             -2.9581
+Time:                        09:42:26   Log-likelihood                   -4824.7
 Cov. Estimator:        Driscoll-Kraay                                           
                                         F-statistic:                      38.746
 Entities:                          17   P-value                           0.0000
@@ -250,8 +250,8 @@ Included effects: Entity
 Dep. Variable:                  roe_w   R-squared:                        0.1563
 Estimator:                   PanelOLS   R-squared (Between):             -13.640
 No. Observations:                1457   R-squared (Within):               0.1563
-Date:                Mon, Nov 30 2026   R-squared (Overall):             -6.1132
-Time:                        11:07:11   Log-likelihood                   -5001.9
+Date:                Tue, Dec 01 2026   R-squared (Overall):             -6.1132
+Time:                        09:42:39   Log-likelihood                   -5001.9
 Cov. Estimator:        Driscoll-Kraay                                           
                                         F-statistic:                      26.493
 Entities:                          17   P-value                           0.0000
@@ -292,8 +292,8 @@ Included effects: Entity
 Dep. Variable:                  roe_w   R-squared:                        0.1268
 Estimator:                   PanelOLS   R-squared (Between):             -10.438
 No. Observations:                1457   R-squared (Within):               0.1268
-Date:                Mon, Nov 30 2026   R-squared (Overall):             -4.7648
-Time:                        11:07:10   Log-likelihood                   -5027.0
+Date:                Tue, Dec 01 2026   R-squared (Overall):             -4.7648
+Time:                        09:42:37   Log-likelihood                   -5027.0
 Cov. Estimator:        Driscoll-Kraay                                           
                                         F-statistic:                      52.114
 Entities:                          17   P-value                           0.0000
@@ -328,8 +328,8 @@ Included effects: Entity
 Dep. Variable:                    roe   R-squared:                        0.1105
 Estimator:                   PanelOLS   R-squared (Between):             -9.7181
 No. Observations:                1457   R-squared (Within):               0.1105
-Date:                Mon, Nov 30 2026   R-squared (Overall):             -3.6170
-Time:                        11:07:10   Log-likelihood                   -5277.7
+Date:                Tue, Dec 01 2026   R-squared (Overall):             -3.6170
+Time:                        09:42:37   Log-likelihood                   -5277.7
 Cov. Estimator:        Driscoll-Kraay                                           
                                         F-statistic:                      44.598
 Entities:                          17   P-value                           0.0000
@@ -364,8 +364,8 @@ Included effects: Entity
 Dep. Variable:             roe_prom_w   R-squared:                        0.1187
 Estimator:                   PanelOLS   R-squared (Between):             -9.4578
 No. Observations:                1424   R-squared (Within):               0.1187
-Date:                Mon, Nov 30 2026   R-squared (Overall):             -4.8015
-Time:                        11:07:10   Log-likelihood                   -4934.2
+Date:                Tue, Dec 01 2026   R-squared (Overall):             -4.8015
+Time:                        09:42:37   Log-likelihood                   -4934.2
 Cov. Estimator:        Driscoll-Kraay                                           
                                         F-statistic:                      47.254
 Entities:                          17   P-value                           0.0000
@@ -400,8 +400,8 @@ Included effects: Entity
 Dep. Variable:                  roa_w   R-squared:                        0.2090
 Estimator:                   PanelOLS   R-squared (Between):             -19.609
 No. Observations:                1457   R-squared (Within):               0.2090
-Date:                Mon, Nov 30 2026   R-squared (Overall):             -9.0927
-Time:                        11:07:10   Log-likelihood                   -3987.5
+Date:                Tue, Dec 01 2026   R-squared (Overall):             -9.0927
+Time:                        09:42:37   Log-likelihood                   -3987.5
 Cov. Estimator:        Driscoll-Kraay                                           
                                         F-statistic:                      94.837
 Entities:                          17   P-value                           0.0000
@@ -436,8 +436,8 @@ Included effects: Entity
 Dep. Variable:                  roe_w   R-squared:                        0.1840
 Estimator:                   PanelOLS   R-squared (Between):             -61.228
 No. Observations:                1457   R-squared (Within):               0.1840
-Date:                Mon, Nov 30 2026   R-squared (Overall):             -28.008
-Time:                        11:07:10   Log-likelihood                   -4977.6
+Date:                Tue, Dec 01 2026   R-squared (Overall):             -28.008
+Time:                        09:42:37   Log-likelihood                   -4977.6
 Cov. Estimator:        Driscoll-Kraay                                           
                                         F-statistic:                      80.967
 Entities:                          17   P-value                           0.0000
@@ -472,8 +472,8 @@ Included effects: Entity
 Dep. Variable:                  roe_w   R-squared:                        0.1466
 Estimator:                   PanelOLS   R-squared (Between):             -12.466
 No. Observations:                1437   R-squared (Within):               0.1466
-Date:                Mon, Nov 30 2026   R-squared (Overall):             -6.1254
-Time:                        11:07:10   Log-likelihood                   -4926.6
+Date:                Tue, Dec 01 2026   R-squared (Overall):             -6.1254
+Time:                        09:42:37   Log-likelihood                   -4926.6
 Cov. Estimator:        Driscoll-Kraay                                           
                                         F-statistic:                      60.817
 Entities:                          17   P-value                           0.0000
@@ -508,8 +508,8 @@ Included effects: Entity
 Dep. Variable:                  roe_w   R-squared:                        0.3862
 Estimator:                   PanelOLS   R-squared (Between):             -1.2215
 No. Observations:                1437   R-squared (Within):               0.3862
-Date:                Mon, Nov 30 2026   R-squared (Overall):             -0.4513
-Time:                        11:07:10   Log-likelihood                   -4689.8
+Date:                Tue, Dec 01 2026   R-squared (Overall):             -0.4513
+Time:                        09:42:37   Log-likelihood                   -4689.8
 Cov. Estimator:        Driscoll-Kraay                                           
                                         F-statistic:                      178.06
 Entities:                          17   P-value                           0.0000
@@ -545,8 +545,8 @@ Included effects: Entity
 Dep. Variable:                  roe_w   R-squared:                        0.0717
 Estimator:                   PanelOLS   R-squared (Between):              0.1074
 No. Observations:                 794   R-squared (Within):               0.0717
-Date:                Mon, Nov 30 2026   R-squared (Overall):              0.0766
-Time:                        11:07:10   Log-likelihood                   -2656.8
+Date:                Tue, Dec 01 2026   R-squared (Overall):              0.0766
+Time:                        09:42:37   Log-likelihood                   -2656.8
 Cov. Estimator:        Driscoll-Kraay                                           
                                         F-statistic:                      14.960
 Entities:                          15   P-value                           0.0000
@@ -581,8 +581,8 @@ Included effects: Entity
 Dep. Variable:                  roe_w   R-squared:                        0.3435
 Estimator:                   PanelOLS   R-squared (Between):             -18.432
 No. Observations:                 663   R-squared (Within):               0.3435
-Date:                Mon, Nov 30 2026   R-squared (Overall):             -8.4062
-Time:                        11:07:10   Log-likelihood                   -2237.3
+Date:                Tue, Dec 01 2026   R-squared (Overall):             -8.4062
+Time:                        09:42:37   Log-likelihood                   -2237.3
 Cov. Estimator:        Driscoll-Kraay                                           
                                         F-statistic:                      83.964
 Entities:                          17   P-value                           0.0000
@@ -617,8 +617,8 @@ Included effects: Entity
 Dep. Variable:                  roe_w   R-squared:                        0.1525
 Estimator:                   PanelOLS   R-squared (Between):             -18.315
 No. Observations:                1307   R-squared (Within):               0.1525
-Date:                Mon, Nov 30 2026   R-squared (Overall):             -7.3640
-Time:                        11:07:10   Log-likelihood                   -4451.2
+Date:                Tue, Dec 01 2026   R-squared (Overall):             -7.3640
+Time:                        09:42:38   Log-likelihood                   -4451.2
 Cov. Estimator:        Driscoll-Kraay                                           
                                         F-statistic:                      58.027
 Entities:                          13   P-value                           0.0000
@@ -653,8 +653,8 @@ Included effects: Entity
 Dep. Variable:                  roe_w   R-squared:                        0.1206
 Estimator:                   PanelOLS   R-squared (Between):             -9.4537
 No. Observations:                1415   R-squared (Within):               0.1206
-Date:                Mon, Nov 30 2026   R-squared (Overall):             -5.3490
-Time:                        11:07:10   Log-likelihood                   -4623.1
+Date:                Tue, Dec 01 2026   R-squared (Overall):             -5.3490
+Time:                        09:42:38   Log-likelihood                   -4623.1
 Cov. Estimator:        Driscoll-Kraay                                           
                                         F-statistic:                      47.802
 Entities:                          17   P-value                           0.0000
@@ -689,8 +689,8 @@ Included effects: Entity
 Dep. Variable:                  roe_w   R-squared:                        0.2865
 Estimator:                   PanelOLS   R-squared (Between):             -21.913
 No. Observations:                 729   R-squared (Within):               0.2865
-Date:                Mon, Nov 30 2026   R-squared (Overall):             -21.427
-Time:                        11:07:10   Log-likelihood                   -2382.3
+Date:                Tue, Dec 01 2026   R-squared (Overall):             -21.427
+Time:                        09:42:38   Log-likelihood                   -2382.3
 Cov. Estimator:        Driscoll-Kraay                                           
                                         F-statistic:                      71.489
 Entities:                          13   P-value                           0.0000
@@ -725,8 +725,8 @@ Included effects: Entity
 Dep. Variable:                  roe_w   R-squared:                        0.1850
 Estimator:                   PanelOLS   R-squared (Between):              0.1293
 No. Observations:                 728   R-squared (Within):               0.1850
-Date:                Mon, Nov 30 2026   R-squared (Overall):              0.0384
-Time:                        11:07:10   Log-likelihood                   -2518.2
+Date:                Tue, Dec 01 2026   R-squared (Overall):              0.0384
+Time:                        09:42:38   Log-likelihood                   -2518.2
 Cov. Estimator:        Driscoll-Kraay                                           
                                         F-statistic:                      40.241
 Entities:                          15   P-value                           0.0000

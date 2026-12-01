@@ -63,6 +63,6 @@ Notas:
 - Los valores de activos, pasivos, patrimonio, ingresos y utilidad_neta están en las unidades del portal, para que se puedan cotejar directamente con la SMV.
 - Las razones (roe, multiplicador, apalancamiento, etc.) quedan vacías cuando el patrimonio es negativo o el total de activos es cero; margen_neto queda vacío cuando los ingresos son cero o negativos.
 - `retorno_accion` solo existe para las 9 mineras con ticker en Yahoo Finance y desde que Yahoo tiene precios (las acciones de la BVL, desde 2008 aprox.). Para Southern Peru se usa la acción de su matriz, Southern Copper (SCCO).
-- Versión 2: la winsorización se aplica solo a las columnas `*_w` de la regresión. Margen, rotación y multiplicador nunca se winsorizan, así que la identidad DuPont se cumple con las razones originales (error máximo en el log: 1.42e-14 p.p.).
+- Versión 2: la winsorización se aplica solo a las columnas `*_w` de la regresión. Margen, rotación y multiplicador nunca se winsorizan, así que la identidad DuPont se cumple con las razones originales (error máximo en el log: 1.42e-14 p.p., calculado antes de redondear; con los valores del CSV, redondeados a 6 decimales, el error máximo es 0.0014 p.p.).
 - Versión 2: los logaritmos se calculan con `log_seguro()`, que deja vacío (no −inf) cualquier valor cero o negativo.
 - Versión 2: `datos_procesados/control_trimestral_vs_acumulado.csv` compara la suma de los trimestres "específicos" con la columna "acumulado" de la SMV, para confirmar que los flujos son trimestrales y no acumulados.
