@@ -1,3 +1,7 @@
+# Nombres y apellidos: Nils Georgia Chavez Vilchez
+# Código de matrícula: 2024200493L
+# Tema N.º 87: Apalancamiento y rentabilidad de las mineras peruanas: descomposición DuPont
+# Fecha de extracción: 2026-11-25
 """
 07_presentacion.py
 Presentación interactiva de la investigación (un solo HTML, funciona sin servidor).
