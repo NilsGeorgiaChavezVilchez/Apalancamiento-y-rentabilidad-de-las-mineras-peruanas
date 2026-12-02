@@ -1,0 +1,286 @@
+<div class="prog" id="prog" style="width:0"></div>
+<header class="top gut">
+  <a class="brand" href="#s-portada">Nils Georgia Chavez Vilchez</a>
+  <div class="tools">
+    <button class="tb" id="bPres" aria-pressed="false">▶ Presentar</button>
+    <button class="tb ic hm" id="bPrev" aria-label="Escena anterior">↑</button>
+    <button class="tb ic hm" id="bNext" aria-label="Escena siguiente">↓</button>
+    <button class="tb ic hm" id="bFull" aria-label="Pantalla completa">⛶</button>
+  </div>
+</header>
+<nav class="dots" id="dots" aria-label="Escenas"></nav>
+
+<!-- 1 PORTADA -->
+<section class="scene" id="s-portada" data-t="Portada">
+  <canvas id="cover3d" aria-hidden="true"></canvas>
+  <div class="cover-in gut">
+    <div class="meta"><span>Finanzas I (055D)</span><span>UNCP · 2026-II · Unidad II</span><span>Tema N.º 87</span></div>
+    <h1 class="cover-t">Apalancamiento y rentabilidad de las mineras peruanas</h1>
+    <p class="cover-s">Una descomposición DuPont con datos de panel, 2000–2025: 17 mineras, 1489 trimestres y la pregunta de si la deuda o el cobre mueven el ROE.</p>
+    <div class="author"><div class="av">NC</div><div><div class="nm">Nils Georgia Chavez Vilchez</div><small>Código 2024200493L · Docente: Dr. Ciro Iván Machacuay Meza · Facultad de Economía</small></div></div>
+    <div class="cta"><button class="btn pri" id="bStart">▶ Iniciar presentación</button><a class="btn" href="#s-pregunta">Explorar a mi ritmo ↓</a></div>
+  </div>
+  <div class="scroll-hint">desliza o usa ↓</div>
+  <div class="tape" id="tape" aria-label="ROE de las 17 mineras en su último año"><div class="tr"></div></div>
+</section>
+
+<!-- 2 PREGUNTA -->
+<section class="scene alt gut" id="s-pregunta" data-t="La pregunta">
+  <div class="wrap split">
+    <div class="reveal">
+      <div class="kick"><b>01</b> La pregunta de investigación</div>
+      <p class="quote" id="quote"></p>
+      <p class="obj" id="objetivo"></p>
+    </div>
+    <div class="reveal d1">
+      <div class="hyps" id="hyps"></div>
+      <p class="note" style="margin-top:10px">Toca cada hipótesis para ver qué encontró el estudio.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 CIFRAS -->
+<section class="scene gut" id="s-cifras" data-t="En cifras">
+  <div class="wrap">
+    <div class="kick reveal"><b>02</b> El hallazgo central</div>
+    <h2 class="st reveal">El ROE sigue al margen y al cobre; la deuda no lo eleva</h2>
+    <div class="split" style="margin-top:28px">
+      <div class="stats reveal d1" id="stats"></div>
+      <div class="panel reveal d2">
+        <div class="ring-box">
+          <div class="fig" id="ring" style="min-height:300px"></div>
+          <div>
+            <h3>Quién explica la variación del ROE</h3>
+            <p class="note">Contribución de Shapley a Var(ΔROE), 1409 variaciones trimestrales, con IC 95 % bootstrap.</p>
+            <div id="shapRows" style="margin-top:14px"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 ATLAS SATELITAL -->
+<section class="scene alt gut" id="s-atlas" data-t="Atlas satelital">
+  <div class="wrap">
+    <div class="kick reveal"><b>03</b> Atlas satelital</div>
+    <h2 class="st reveal">Dónde están las 17 mineras y cómo rindió cada una</h2>
+    <div class="split r">
+      <div class="mapbox reveal d1" id="mapbox">
+        <div id="mapa"></div>
+        <div class="fig" id="mapaVec"></div>
+        <div class="maptools"><button class="chip on" data-mm="roe">ROE</button><button class="chip" data-mm="grupo">Metal</button><button class="chip" data-mm="apa">Deuda</button></div>
+        <div class="mapnote" id="mapNote">Imágenes satelitales: Esri World Imagery. Ubicaciones aproximadas de la unidad principal.</div>
+      </div>
+      <div class="panel firm reveal d2" id="firm"></div>
+    </div>
+    <div class="yearbar reveal d3"><button class="play" id="atPlay" aria-label="Reproducir años">▶</button><span class="y" id="atY"></span><input type="range" id="atYear" min="2000" max="2025" value="2025" aria-label="Año"></div>
+  </div>
+</section>
+
+<!-- 5 MONTAÑAS 3D -->
+<section class="scene gut" id="s-montanas" data-t="Montañas 3D">
+  <div class="wrap">
+    <div class="kick reveal"><b>04</b> Relieve financiero 3D</div>
+    <h2 class="st reveal">Cada minera es una montaña: su altura es el indicador del año</h2>
+    <div class="stage reveal d1" id="mont" style="margin-top:22px">
+      <div class="hud"><button class="chip on" data-mi="roe">ROE</button><button class="chip" data-mi="act">Activos</button><button class="chip" data-mi="dfa">Deuda financiera</button><button class="chip" data-mi="mar">Margen</button></div>
+      <div class="yearwm" id="montY"></div>
+      <div class="tip">Arrastra para girar · rueda para acercar · los arcos de luz unen cada mina con el Callao solo como guía visual</div>
+    </div>
+    <div class="yearbar"><button class="play" id="moPlay" aria-label="Reproducir años">▶</button><span class="y" id="moYv"></span><input type="range" id="moYear" min="2000" max="2025" value="2025" aria-label="Año"></div>
+  </div>
+</section>
+
+<!-- 6 CARRERA -->
+<section class="scene alt gut" id="s-carrera" data-t="La carrera 2000–2025">
+  <div class="wrap">
+    <div class="kick reveal"><b>05</b> 26 años en movimiento</div>
+    <h2 class="st reveal">Más deuda no llevó a más rentabilidad, año tras año</h2>
+    <div class="panel reveal d1" style="margin-top:22px">
+      <div class="row" style="justify-content:space-between"><div class="legend" id="raceLeg"></div><div class="row"><button class="play" id="raPlay" aria-label="Reproducir">▶</button><input type="range" id="raYear" min="2000" max="2025" value="2000" step="0.01" style="width:220px" aria-label="Año"></div></div>
+      <div class="fig" id="race" style="min-height:430px"></div>
+      <div class="fig" id="raceCu" style="min-height:90px"></div>
+      <p class="note">Cada burbuja es una minera: eje X pasivo/patrimonio, eje Y ROE trimestral (mediana del año), tamaño según activos. Abajo, el precio del cobre (BCRP).</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 DUPONT -->
+<section class="scene gut" id="s-dupont" data-t="La identidad DuPont">
+  <div class="wrap">
+    <div class="kick reveal"><b>06</b> Descomposición DuPont</div>
+    <h2 class="st reveal">ROE = margen × rotación × multiplicador</h2>
+    <div class="row reveal d1" style="margin-top:18px"><select id="duEmp" style="max-width:340px" aria-label="Empresa"></select></div>
+    <div class="kpis reveal d1" id="duEq" style="margin-top:14px"></div>
+    <div class="split" style="margin-top:16px">
+      <div class="panel reveal d2"><h3>Los dos episodios del ciclo</h3><p class="note">Variación del ROE anual (p.p.) repartida entre los tres factores.</p><div id="episodes" style="margin-top:10px"></div></div>
+      <div class="panel reveal d2"><h3 id="duTit">Factores DuPont, mediana anual</h3><div class="legend" id="duLeg" style="margin-top:6px"></div><div class="fig" id="duFig" style="min-height:330px"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 LABORATORIO DUPONT 3D -->
+<section class="scene alt gut" id="s-lab" data-t="Laboratorio DuPont 3D">
+  <div class="wrap">
+    <div class="kick reveal"><b>07</b> ¿Qué pasa si…? Laboratorio DuPont</div>
+    <h2 class="st reveal">Mueve un factor y mira cómo responde el ROE</h2>
+    <div class="sim">
+      <div class="panel ctrl reveal d1">
+        <div class="presets" id="labPre"></div>
+        <div class="sl"><label for="lMar">Margen neto <b id="lMarV"></b></label><input type="range" id="lMar" min="-20" max="60" step="0.5" value="18"></div>
+        <div class="sl"><label for="lRot">Rotación trimestral <b id="lRotV"></b></label><input type="range" id="lRot" min="0.02" max="0.40" step="0.005" value="0.14"></div>
+        <div class="sl"><label for="lApa">Pasivo / patrimonio <b id="lApaV"></b></label><input type="range" id="lApa" min="0" max="3" step="0.05" value="0.56"></div>
+        <div class="sl"><label for="lTar">Meta de ROE <b id="lTarV"></b></label><input type="range" id="lTar" min="0" max="20" step="0.5" value="8"></div>
+        <div style="text-align:center;padding:8px 0"><div class="note">ROE trimestral del escenario</div><div class="big" id="lRoe"></div><div class="note" id="lMsg"></div></div>
+        <div class="fig" id="lGauge" style="min-height:120px"></div>
+      </div>
+      <div class="stage reveal d2" id="lab3d"><div class="tip">Superficie ROE(margen, rotación) para el pasivo/patrimonio elegido · el punto rosa es tu escenario · el plano celeste es tu meta</div></div>
+    </div>
+    <p class="warn">Es la identidad contable, no una relación causal: subir el multiplicador eleva el ROE solo si el margen no cae, y el estudio encontró que el pasivo se asocia con un margen y una rotación menores.</p>
+  </div>
+</section>
+
+<!-- 9 ESCENARIOS -->
+<section class="scene gut" id="s-escenarios" data-t="Simulador de escenarios">
+  <div class="wrap">
+    <div class="kick reveal"><b>08</b> ¿Qué pasa si cambia un indicador?</div>
+    <h2 class="st reveal">Simulador con los coeficientes del modelo de efectos fijos</h2>
+    <div class="sim">
+      <div class="panel ctrl reveal d1">
+        <select id="esEmp" aria-label="Empresa"></select>
+        <div class="presets" id="esPre"></div>
+        <div class="sl"><label for="eCu">Precio del cobre <b id="eCuV"></b></label><input type="range" id="eCu" min="-50" max="100" step="1" value="10"></div>
+        <div class="sl"><label for="eApa">Cambio en pasivo/patrimonio <b id="eApaV"></b></label><input type="range" id="eApa" min="-1.5" max="2" step="0.05" value="0"></div>
+        <div class="sl"><label for="eAct">Cambio en activos <b id="eActV"></b></label><input type="range" id="eAct" min="-50" max="100" step="1" value="0"></div>
+        <div class="sl"><label for="eFx">Cambio en tipo de cambio (S/ por US$) <b id="eFxV"></b></label><input type="range" id="eFx" min="-1" max="1" step="0.05" value="0"></div>
+      </div>
+      <div class="reveal d2">
+        <div class="kpis" id="esK"></div>
+        <div class="panel" style="margin-top:12px"><h3>Aporte de cada variable al cambio del ROE</h3><div class="contrib" id="esC" style="margin-top:8px"></div></div>
+        <div class="panel" style="margin-top:12px"><h3 id="esPT">ROE histórico y proyección 2026–2030</h3><div class="fig" id="esFig" style="min-height:280px"></div></div>
+      </div>
+    </div>
+    <p class="warn">Sensibilidad con coeficientes publicados (efectos fijos, errores de Driscoll-Kraay): ln(cobre) β = 7,556 (p &lt; 0,001), pasivo/patrimonio β = −0,446 (p = 0,384), ln(activos) β = −3,800, tipo de cambio β = −0,338 (p = 0,806). Para cada empresa se usa el β del cobre de su grupo de metal. Son asociaciones, no efectos causales, y la proyección no tiene intervalo porque no se publicó la matriz de covarianzas.</p>
+  </div>
+</section>
+
+<!-- 10 MONTE CARLO -->
+<section class="scene alt gut" id="s-proyeccion" data-t="Proyección Monte Carlo">
+  <div class="wrap">
+    <div class="kick reveal"><b>09</b> Proyección 2026–2030</div>
+    <h2 class="st reveal">Mil futuros posibles del cobre y lo que implicarían para el ROE</h2>
+    <div class="sim">
+      <div class="panel ctrl reveal d1">
+        <select id="mcEmp" aria-label="Empresa"></select>
+        <div class="sl"><label for="mVol">Volatilidad anual del cobre <b id="mVolV"></b></label><input type="range" id="mVol" min="5" max="60" step="1" value="25"></div>
+        <div class="sl"><label for="mDr">Deriva anual <b id="mDrV"></b></label><input type="range" id="mDr" min="-15" max="15" step="0.5" value="3"></div>
+        <div class="sl"><label for="mN">Trayectorias <b id="mNV"></b></label><input type="range" id="mN" min="100" max="2000" step="100" value="1000"></div>
+        <div class="sl"><label for="mSeed">Semilla <b id="mSeedV"></b></label><input type="range" id="mSeed" min="1" max="99" step="1" value="42"></div>
+        <button class="btn pri" id="mGo" style="justify-content:center">Simular de nuevo</button>
+        <div class="kpis" id="mcK"></div>
+      </div>
+      <div class="reveal d2">
+        <div class="panel"><h3>Precio del cobre: trayectorias y bandas 5–95 %</h3><div class="fig" id="mcFan" style="min-height:280px"></div></div>
+        <div class="split" style="margin-top:12px;gap:12px">
+          <div class="panel"><h3>ROE implicado en 2030</h3><div class="fig" id="mcHist" style="min-height:200px"></div></div>
+          <div class="panel"><h3>Bandas del ROE implicado</h3><div class="fig" id="mcRoe" style="min-height:200px"></div></div>
+        </div>
+      </div>
+    </div>
+    <p class="warn" id="mcWarn"></p>
+  </div>
+</section>
+
+<!-- 11 PERFIL Y ESTRUCTURA -->
+<section class="scene gut" id="s-perfil" data-t="Perfil y estructura">
+  <div class="wrap">
+    <div class="kick reveal"><b>10</b> Perfil de cada minera</div>
+    <h2 class="st reveal">Huella DuPont y estructura financiera</h2>
+    <div class="row reveal d1" style="margin-top:16px" id="pfChips"></div>
+    <div class="split" style="margin-top:14px">
+      <div class="panel reveal d1"><h3 id="pfT">Radar DuPont</h3><p class="note">Posición de la empresa entre las 17 (0 = la menor, 1 = la mayor) frente a la mediana del panel.</p><div class="fig" id="radar" style="min-height:360px"></div></div>
+      <div class="panel reveal d2"><h3>Deuda con costo, pasivo sin costo y patrimonio</h3><p class="note">Promedio 2000–2025, % de los activos. Toca una barra para elegir la empresa.</p><div id="estr" style="margin-top:10px"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 ANTECEDENTES -->
+<section class="scene alt gut" id="s-antecedentes" data-t="Antecedentes">
+  <div class="wrap">
+    <div class="kick reveal"><b>11</b> Estado del arte</div>
+    <h2 class="st reveal">Veinte estudios que sostienen la investigación</h2>
+    <div class="row reveal d1" style="margin-top:18px"><input type="search" id="antQ" placeholder="Buscar autor, título, revista o método" style="max-width:420px"><span class="note" id="antN"></span></div>
+    <div class="tabs reveal d1" id="antL"></div>
+    <div class="cards reveal d2" id="antG"></div>
+  </div>
+</section>
+
+<!-- 13 ARTÍCULO -->
+<section class="scene gut" id="s-articulo" data-t="El artículo">
+  <div class="wrap">
+    <div class="kick reveal"><b>12</b> El artículo científico</div>
+    <h2 class="st reveal">Léelo por secciones</h2>
+    <div class="reader reveal d1"><div class="toc" id="toc"></div><div class="panel"><div class="text" id="artText"></div></div></div>
+    <div class="row" style="justify-content:space-between;margin-top:16px"><h3 style="font-size:15px">Las páginas del artículo</h3><a class="lbtn pri" data-pdf="articulo" target="_blank">Artículo PDF ↓</a></div>
+    <div class="strip" id="pages"></div>
+  </div>
+</section>
+
+<!-- 14 PRODUCTOS -->
+<section class="scene alt gut" id="s-productos" data-t="Beamer y póster">
+  <div class="wrap">
+    <div class="kick reveal"><b>13</b> Productos</div>
+    <h2 class="st reveal">Beamer, póster y los 20 pósteres de antecedentes</h2>
+    <div class="row" style="justify-content:space-between;margin-top:18px"><h3 style="font-size:15px">Beamer · 10 diapositivas</h3><div class="sbtns"><button class="lbtn" id="bmPrev" aria-label="Anterior">‹</button><button class="lbtn" id="bmNext" aria-label="Siguiente">›</button><a class="lbtn pri" data-pdf="beamer" target="_blank">Beamer PDF ↓</a></div></div>
+    <div class="strip wide" id="slides"></div>
+    <div class="split" style="margin-top:18px">
+      <div class="panel"><h3>Póster de la investigación</h3><p class="note">La investigación en una lámina A0 para la sustentación.</p><button data-lbk="poster" data-i="0" style="border:0;padding:0;background:none;cursor:zoom-in;margin-top:10px;width:100%"><img id="posterImg" alt="Póster de la investigación" style="width:100%;border-radius:8px;background:#fff;max-height:420px;object-fit:contain"></button><div class="row" style="margin-top:10px"><a class="lbtn pri" data-pdf="poster" target="_blank">Póster PDF ↓</a></div></div>
+      <div class="panel"><h3>Pósteres de los antecedentes</h3><div class="strip" id="posters"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 FIGURAS Y TABLAS -->
+<section class="scene gut" id="s-figuras" data-t="Figuras y tablas">
+  <div class="wrap">
+    <div class="kick reveal"><b>14</b> Salidas del análisis</div>
+    <h2 class="st reveal">15 figuras y 28 tablas</h2>
+    <div class="tabs"><button class="chip on" data-ft="f">Figuras</button><button class="chip" data-ft="t">Tablas</button></div>
+    <div id="vF"><div class="figs" id="figs"></div></div>
+    <div id="vT" hidden><div class="tlay"><div class="tlist" id="tlist"></div><div class="panel"><div class="row" style="justify-content:space-between"><div><div class="kick" id="tK" style="margin:0"></div><h3 id="tT" style="font-size:17px"></h3></div><div class="row" id="tLinks"></div></div><div class="scroll" id="tBody" style="max-height:56vh;margin-top:10px"></div></div></div></div>
+  </div>
+</section>
+
+<!-- 16 DESARROLLO Y CÓDIGO -->
+<section class="scene alt gut" id="s-codigo" data-t="Desarrollo y código">
+  <div class="wrap">
+    <div class="kick reveal"><b>15</b> Reproducibilidad</div>
+    <h2 class="st reveal">Del dato de la SMV al artículo: el flujo completo</h2>
+    <div class="steps reveal d1" id="steps" style="margin-top:20px"></div>
+    <div class="split" style="margin-top:16px;align-items:start">
+      <div class="panel"><h3>Fuentes de datos</h3><div id="fuentes"></div></div>
+      <div class="panel"><h3>Fuentes Typst (carpeta N.º 2)</h3><div id="zips"></div></div>
+    </div>
+    <details class="dd"><summary>README de la carpeta N.º 3</summary><div class="doc" id="docReadme"></div></details>
+    <details class="dd"><summary>Diccionario de variables</summary><div class="doc" id="docDicc"></div></details>
+    <details class="dd"><summary>Auditoría de calidad de la base</summary><div class="doc" id="audit"></div></details>
+    <h3 style="font-size:15px;margin:20px 0 10px">Inventario de la entrega</h3>
+    <div class="inv" id="inv"></div>
+  </div>
+</section>
+
+<!-- 17 CIERRE -->
+<section class="scene gut end" id="s-cierre" data-t="Conclusiones">
+  <div class="wrap">
+    <div class="kick reveal" style="justify-content:center"><b>16</b> Conclusiones</div>
+    <h2 class="cover-t reveal" style="font-size:clamp(30px,4.6vw,64px)">La rentabilidad minera se gana en el margen</h2>
+    <div class="stats reveal d1" id="concl" style="margin-top:28px;text-align:left"></div>
+    <div class="author reveal d2" style="justify-content:center"><div class="av">NC</div><div style="text-align:left"><div class="nm">Nils Georgia Chavez Vilchez</div><small>Finanzas I · UNCP · 2026-II</small></div></div>
+    <div class="cta reveal d3" style="justify-content:center"><a class="btn pri" href="__REPO__" target="_blank" rel="noopener">Repositorio en GitHub ↗</a><a class="btn" href="#s-portada">Volver al inicio ↑</a></div>
+  </div>
+</section>
+<footer class="gut">Generado por codigo/07_presentacion.py con los datos de la SMV, BCRPData y Yahoo Finance (corte al 31-12-2025) y el contenido de las carpetas N.º 1, 2 y 3. Imágenes satelitales: Esri World Imagery (requiere internet). three.js y Leaflet, licencia MIT.</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="box"><button class="x" id="mX" aria-label="Cerrar">×</button><div id="mBody"></div></div></div>
+<div id="lb" role="dialog" aria-modal="true"><button class="x" aria-label="Cerrar">×</button><button class="pv" aria-label="Anterior">‹</button><img alt=""><div class="cap"></div><button class="nx" aria-label="Siguiente">›</button></div>
