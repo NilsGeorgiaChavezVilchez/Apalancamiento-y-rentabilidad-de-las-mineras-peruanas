@@ -1,0 +1,18 @@
+# Claves y configuración privada (la plantilla .env.example sí se sube)
+.env
+
+# Archivos temporales de Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Carpeta temporal para armar el sitio web (se regenera con 07_presentacion.py --sitio)
+sitio_github/
+
+# Archivos del sistema y del editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
