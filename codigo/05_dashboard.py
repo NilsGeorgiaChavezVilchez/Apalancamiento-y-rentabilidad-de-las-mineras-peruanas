@@ -6,18 +6,28 @@
 05_dashboard.py - Dashboard interactivo: apalancamiento y rentabilidad (DuPont)
 de las mineras peruanas, 2000T1-2025T4.
 
-Lee la base final y los resultados del análisis y escribe un único archivo HTML
-autocontenido (datos y gráficos dentro; se abre con doble clic, sin internet):
+Reúne las tres carpetas de la entrega en un sitio de una sola página (HTML con
+datos y gráficos dentro; se abre con doble clic):
 
-    entrada: datos_procesados/datos_procesados_2024200493L.csv
-             salidas/tabla04_caracterizacion_empresas.csv
-             salidas/resultados_clave.json
-    salida:  salidas/dashboard_apalancamiento.html
+    carpeta N.º 3: datos_procesados/datos_procesados_2024200493L.csv, salidas/tabla*.csv,
+                   salidas/figura*.png, salidas/resultados_clave.json, README.md,
+                   diccionario_variables.md y codigo/*.py
+    carpetas N.º 1 y N.º 2: salidas/dashboard_recursos/contenido.json y sus imágenes,
+                   que escribe codigo/06_recursos_dashboard.py (correrlo antes)
+    salida:        salidas/dashboard_apalancamiento.html
 
-Uso (desde la carpeta del proyecto):  python codigo/05_dashboard.py
-Solo necesita pandas (ya está en requirements.txt).
+El HTML enlaza los PDF de la carpeta N.º 1 y los zips de la N.º 2 con rutas relativas,
+así que debe quedarse dentro de salidas/ para que esos enlaces funcionen.
+
+Uso (desde la carpeta del proyecto):
+    python codigo/06_recursos_dashboard.py   # una vez, o cuando cambien los PDF (necesita pymupdf)
+    python codigo/05_dashboard.py            # solo pandas
 """
+import html
 import json
+import os
+import re
+import urllib.parse
 from pathlib import Path
 
 import numpy as np
@@ -105,6 +115,145 @@ def preparar_resultados():
         "base": r["base"], "deuda_fin": r["deuda_fin"], "estructura": r["estructura"], "corr": r["corr"],
         "h4_canales": r["h4_canales"],
     }
+
+
+# ------------------------------------------------- carpetas N.º 1 y N.º 2
+AUTORA = "Nils Georgia Chavez Vilchez"
+RAIZ = BASE.parent                                   # CHAVEZ_VILCHEZ_NILS_GEORGIA_UNIDAD-II
+C1 = RAIZ / f"Nº 1 Productos - {AUTORA}"
+C2 = RAIZ / f"Nº 2 Desarrollo - {AUTORA}"
+RUTA_RECURSOS = BASE / "salidas" / "dashboard_recursos" / "contenido.json"
+
+PALABRAS = {"anio": "año", "dupont": "DuPont", "h3": "H3", "h4": "H4", "vif": "VIF", "montecarlo": "Monte Carlo",
+            "eleccion": "elección", "operacionalizacion": "operacionalización", "fundamentacion": "fundamentación",
+            "hipotesis": "hipótesis", "caracterizacion": "caracterización", "auditoria": "auditoría",
+            "diagnostico": "diagnóstico", "validacion": "validación", "driscoll": "Driscoll-", "kraay": "Kraay",
+            "evolucion": "evolución", "pearson": "Pearson", "spearman": "Spearman", "granger": "Granger",
+            "shapley": "Shapley", "leave": "leave-one-out", "one": "", "out": "", "metodos": "métodos"}
+
+
+def enlace(p):
+    """Ruta relativa (codificada para URL) desde salidas/ hasta el archivo p."""
+    rel = os.path.relpath(p, RUTA_SALIDA.parent).replace(os.sep, "/")
+    return urllib.parse.quote(rel)
+
+
+def enlace_si(p):
+    return enlace(p) if Path(p).exists() else ""
+
+
+def titulo_archivo(stem):
+    """tabla14_resultados_principales -> ("Tabla 14", "Resultados principales")."""
+    m = re.match(r"(tabla|figura)(\d+)([a-z]?)_(.*)", stem)
+    if not m:
+        return stem, ""
+    palabras = [PALABRAS.get(w, w) for w in m.group(4).split("_")]
+    txt = re.sub(r"\s+", " ", " ".join(w for w in palabras if w)).replace("Driscoll- Kraay", "Driscoll-Kraay").strip()
+    return f"{m.group(1).capitalize()} {int(m.group(2))}{m.group(3)}", txt[:1].upper() + txt[1:]
+
+
+def md_a_html(md):
+    """Conversor mínimo de Markdown (títulos, listas, tablas, código, negrita, enlaces) para el README."""
+    def inline(t):
+        t = html.escape(t, quote=False)
+        t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
+        t = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", t)
+        t = re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", r'<a href="\2" target="_blank" rel="noopener">\1</a>', t)
+        t = re.sub(r"(?<![\"=>])(https?://[^\s<]+)", r'<a href="\1" target="_blank" rel="noopener">\1</a>', t)
+        return t
+    out, lineas, i = [], md.split("\n"), 0
+    while i < len(lineas):
+        L = lineas[i]
+        if L.startswith("```"):
+            j = i + 1
+            while j < len(lineas) and not lineas[j].startswith("```"):
+                j += 1
+            out.append("<pre>" + html.escape("\n".join(lineas[i + 1:j])) + "</pre>")
+            i = j + 1
+            continue
+        m = re.match(r"^(#{1,4})\s+(.*)", L)
+        if m:
+            n = min(len(m.group(1)) + 2, 5)
+            out.append(f"<h{n}>{inline(m.group(2))}</h{n}>")
+        elif L.startswith("|"):
+            filas = []
+            while i < len(lineas) and lineas[i].startswith("|"):
+                if not re.match(r"^\|[\s:|-]+\|$", lineas[i]):
+                    filas.append([c.strip() for c in lineas[i].strip().strip("|").split("|")])
+                i += 1
+            cab = "".join(f"<th>{inline(c)}</th>" for c in filas[0])
+            cuerpo = "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in f) + "</tr>" for f in filas[1:])
+            out.append(f'<div class="scroll"><table class="md"><thead><tr>{cab}</tr></thead><tbody>{cuerpo}</tbody></table></div>')
+            continue
+        elif re.match(r"^\s*[-*]\s+", L):
+            items = []
+            while i < len(lineas) and re.match(r"^\s*[-*]\s+", lineas[i]):
+                items.append(re.sub(r"^\s*[-*]\s+", "", lineas[i]))
+                i += 1
+            out.append("<ul>" + "".join(f"<li>{inline(x)}</li>" for x in items) + "</ul>")
+            continue
+        elif L.strip():
+            par = [L]
+            while i + 1 < len(lineas) and lineas[i + 1].strip() and not re.match(r"^(#|\||```|\s*[-*]\s)", lineas[i + 1]):
+                i += 1
+                par.append(lineas[i])
+            out.append(f"<p>{inline(' '.join(par))}</p>")
+        i += 1
+    return "\n".join(out)
+
+
+def leer_tabla(f):
+    t = pd.read_csv(f, dtype=str, keep_default_na=False)
+    def fmt(v):
+        try:
+            x = float(v)
+            if v.strip().lstrip("-").isdigit():
+                return v
+            if x != 0 and abs(x) < 1e-4:
+                return f"{x:.2e}"
+            return f"{x:.4f}".rstrip("0").rstrip(".") if abs(x) < 1e6 else v
+        except ValueError:
+            return v
+    return {"cols": list(t.columns), "rows": [[fmt(v) for v in r] for r in t.values.tolist()]}
+
+
+def preparar_archivos():
+    """Contenido de las carpetas N.º 1 y N.º 2 (de 06_recursos_dashboard.py) y de las salidas de la N.º 3."""
+    sal = BASE / "salidas"
+    con = json.loads(RUTA_RECURSOS.read_text(encoding="utf-8")) if RUTA_RECURSOS.exists() else {}
+    figuras = []
+    for f in sorted(sal.glob("figura*.png")):
+        k, t = titulo_archivo(f.stem)
+        figuras.append({"f": f.name, "svg": f.with_suffix(".svg").name if f.with_suffix(".svg").exists() else "", "k": k, "t": t})
+    tablas = []
+    for f in sorted(sal.glob("tabla*.csv"), key=lambda p: (int(re.search(r"\d+", p.stem).group()), p.stem)):
+        k, t = titulo_archivo(f.stem)
+        tablas.append({"id": f.stem, "k": k, "t": t, "csv": f.name, "tex": f.with_suffix(".tex").name if f.with_suffix(".tex").exists() else "", **leer_tabla(f)})
+    pdf = {
+        "articulo": enlace_si(C1 / f"Articulo - {AUTORA}" / f"Articulo - {AUTORA}.pdf"),
+        "beamer": enlace_si(C1 / f"Beamer - {AUTORA}" / f"Beamer - {AUTORA}.pdf"),
+        "poster": enlace_si(C1 / f"Póster - {AUTORA}" / f"Póster - {AUTORA}.pdf"),
+        "posteres": [enlace_si(C1 / f"Pósteres en español - {AUTORA}" / f"Poster {n} - {AUTORA}.pdf") for n in range(1, 21)],
+        "en": [enlace_si(C1 / f"Artículos en inglés - {AUTORA}" / f"Paper {n} ingles - {AUTORA}.pdf") for n in range(1, 21)],
+        "es": [enlace_si(C1 / f"Artículos español - {AUTORA}" / f"Paper {n} español - {AUTORA}.pdf") for n in range(1, 21)],
+    }
+    for z in con.get("fuentes_typst", []):
+        z["url"] = enlace_si(RAIZ / z["zip"])
+        z["leeme_html"] = md_a_html(z.pop("leeme", "")) if z.get("leeme") else ""
+    for c in con.get("inventario", []):
+        for a in c["archivos"]:
+            a["u"] = enlace(RAIZ / c["carpeta"] / a["r"])
+    scripts = [{"f": f.name, "u": enlace(f), "kb": round(f.stat().st_size / 1024, 1),
+                "lineas": len(f.read_text(encoding="utf-8", errors="replace").splitlines())}
+               for f in sorted((BASE / "codigo").glob("*.py"))]
+    docs = {}
+    for nombre in ("README.md", "diccionario_variables.md"):
+        f = BASE / nombre
+        docs[nombre] = md_a_html(f.read_text(encoding="utf-8")) if f.exists() else ""
+    return {"con": con, "figuras": figuras, "tablas": tablas, "pdf": pdf, "scripts": scripts, "docs": docs,
+            "rutas": {"codigo": enlace(BASE / "codigo"), "datos": enlace(BASE / "datos_procesados" / "datos_procesados_2024200493L.csv"),
+                      "readme": enlace(BASE / "README.md"), "dicc": enlace(BASE / "diccionario_variables.md"),
+                      "log": enlace(BASE / "log_ejecucion.txt"), "req": enlace(BASE / "requirements.txt")}}
 
 
 PLANTILLA = r"""<!doctype html>
@@ -246,13 +395,164 @@ footer{max-width:1180px;margin:0 auto;padding-block:0 32px;font-size:12px;color:
 @media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.g2,.about{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}.ntitle{display:none}nav .in{grid-template-columns:auto 1fr}.nlinks a{padding:6px 10px}.head{grid-template-columns:64px minmax(0,1fr)}.badge{width:64px;height:54px}.head h2{font-size:23px}.pad{padding:16px}.row{grid-template-columns:96px minmax(0,1fr) 46px}th,td{padding:7px 4px}.hide-m{display:none}.mapwrap{height:540px}.maplegend{top:60px;bottom:auto;left:14px;right:auto}}
 @media(prefers-reduced-motion:reduce){.tile{transition:none}}
+/* ---- v3: portada por grupos, estudio en rueda, antecedentes, productos, archivos ---- */
+.meta-line{text-align:center;color:var(--mut);font-size:13px;margin:-18px auto 30px}
+.grp{margin:0 0 40px}
+.grp-h{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:end;border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:18px}
+.grp-h .n{font-family:Georgia,serif;font-size:44px;line-height:.9;color:var(--cu)}
+.grp-h h2{font-size:24px;margin:0}
+.grp-h p{margin:2px 0 0;color:var(--mut);font-size:13px}
+.tile .ph{display:block;width:100%;aspect-ratio:1.18;object-fit:cover;object-position:top;border-radius:2px;background:var(--land)}
+.tile .mos{display:grid;grid-template-columns:1fr 1fr;gap:4px;aspect-ratio:1.18;overflow:hidden;border-radius:2px}
+.tile .mos img{width:100%;height:100%;object-fit:cover;object-position:top}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:12px;font-weight:500;border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:20px;padding:5px 12px;cursor:pointer;min-height:32px}
+.chip.on{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+span.chip{cursor:default;min-height:0;padding:3px 10px}
+.study{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr);gap:28px;align-items:start}
+.wheelcol{position:sticky;top:76px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.wheel{width:100%;max-width:470px;aspect-ratio:1;position:relative}
+.wheel svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.wheel .node{cursor:pointer}
+.wheel .node circle{transition:fill .25s,stroke .25s}
+.wheel .node text{stroke:none}
+.wheel .node:hover circle.c{stroke:var(--cu)}
+.wctrl{display:flex;gap:8px}
+.wctrl button{font:inherit;font-size:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.wctrl button:hover{border-color:var(--cu);color:var(--cu)}
+.spanel{padding:26px 28px;max-height:calc(100vh - 110px);overflow:auto}
+.spanel .kick{text-transform:uppercase;letter-spacing:.08em}
+.spanel h2{font-size:30px;margin:4px 0 14px}
+.spanel h3{font-size:19px;margin:22px 0 8px;color:var(--cu)}
+.spanel p{margin:0 0 12px;text-align:justify;hyphens:auto}
+.callout{border-left:3px solid var(--cu);background:color-mix(in srgb,var(--cu) 7%,transparent);padding:14px 16px;border-radius:0 6px 6px 0;margin:4px 0 18px}
+.callout .l{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cu);margin-bottom:4px}
+.callout p{margin:0;font-family:Georgia,serif;font-size:17px;line-height:1.45;text-align:left}
+.callout ol{margin:6px 0 0;padding-left:20px;font-size:14px}
+.abs{font-style:italic;color:var(--mut)}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.lbtn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:12px;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:7px 12px;text-decoration:none;cursor:pointer;min-height:34px;white-space:nowrap}
+.lbtn:hover{border-color:var(--cu);color:var(--cu)}
+.lbtn.dark{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.lbtn.dark:hover{color:var(--btnink);opacity:.88}
+.pages{display:grid;grid-auto-flow:column;grid-auto-columns:120px;gap:10px;overflow-x:auto;padding:10px 2px 8px;scroll-snap-type:x mandatory}
+.pages button{border:1px solid var(--rule);background:#fff;padding:0;cursor:zoom-in;border-radius:3px;scroll-snap-align:start}
+.pages img{display:block;width:100%;aspect-ratio:.707;object-fit:cover;border-radius:3px}
+.pages span{display:block;font-size:11px;color:var(--mut);padding:3px 0;text-align:center;background:var(--card)}
+.tbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 14px}
+.search{flex:1 1 260px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:9px 12px;min-height:44px}
+.count{font-size:13px;color:var(--mut)}
+.ant{display:grid;grid-template-columns:84px minmax(0,1fr) 40px;gap:16px;align-items:start;padding:16px 18px;border-bottom:1px solid var(--rule)}
+.ant:last-child{border-bottom:0}
+.ant>img{width:84px;aspect-ratio:.75;object-fit:cover;object-position:top;border:1px solid var(--rule);border-radius:2px;cursor:zoom-in;background:#fff}
+.ant h3{font-size:18px;margin:2px 0 2px;line-height:1.3}
+.ant .en{margin:0;color:var(--mut);font-size:13px;font-style:italic}
+.ant .meta{margin:6px 0 0;font-size:13px}
+.ant .kick{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ltag{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:10px;background:color-mix(in srgb,var(--pat) 14%,transparent);color:var(--pat)}
+.plus{font:inherit;font-size:22px;line-height:1;width:40px;height:40px;border-radius:50%;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.plus:hover{border-color:var(--cu);color:var(--cu)}
+.ax{grid-column:2/4;padding-top:6px}
+.tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid var(--rule);margin-bottom:12px}
+.tabs button{font:inherit;font-size:13px;font-weight:500;border:0;border-bottom:2px solid transparent;background:none;color:var(--mut);padding:8px 12px;cursor:pointer;min-height:38px}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--cu)}
+.ficha{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 16px;font-size:14px;margin:0}
+.ficha dt{margin:0;color:var(--mut);font-size:12px;padding-top:2px}
+.ficha dd{margin:0}
+.psec{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:18px}
+.psec h4{font-family:Georgia,serif;font-weight:400;font-size:15px;margin:12px 0 2px}
+.psec h4 small{color:var(--cu);font-family:"DM Sans",sans-serif;font-weight:700;margin-right:6px}
+.psec p{margin:0;font-size:13.5px}
+.psec img{width:100%;border:1px solid var(--rule);border-radius:3px;cursor:zoom-in;position:sticky;top:76px}
+.apa{font-size:14px;padding-left:28px;text-indent:-28px}
+.slides{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.slide{border:1px solid var(--rule);border-radius:4px;background:var(--card);padding:0;cursor:zoom-in;text-align:left;font:inherit;color:var(--ink);overflow:hidden}
+.slide img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#fff}
+.slide span{display:block;padding:8px 10px;font-size:13px}
+.slide span b{color:var(--cu);margin-right:6px}
+.prod{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+.prod>img,.prod>button img{width:100%;border:1px solid var(--rule);border-radius:3px;background:#fff}
+.prod>button{padding:0;border:0;background:none;cursor:zoom-in}
+.posters{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.posters button{padding:0;border:1px solid var(--rule);border-radius:3px;background:#fff;cursor:zoom-in;overflow:hidden}
+.posters img{display:block;width:100%;aspect-ratio:.707;object-fit:cover;object-position:top}
+.posters span{display:block;font-size:11px;padding:4px;background:var(--card);color:var(--mut)}
+.sec-h{display:flex;justify-content:space-between;gap:12px;align-items:end;flex-wrap:wrap;margin:34px 0 12px}
+.sec-h h2{font-size:24px;margin:0}
+.sec-h p{margin:2px 0 0;color:var(--mut);font-size:13px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.figc{border:1px solid var(--rule);border-radius:4px;background:var(--card);overflow:hidden;display:flex;flex-direction:column}
+.figc button{padding:0;border:0;background:#fff;cursor:zoom-in}
+.figc img{display:block;width:100%;aspect-ratio:1.45;object-fit:contain;background:#fff}
+.figc .tx{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.figc .tx b{font-size:11px;color:var(--cu);letter-spacing:.06em;text-transform:uppercase}
+.figc .tx span{font-family:Georgia,serif;font-size:15px;line-height:1.3;flex:1}
+.figc .lk{display:flex;gap:6px}
+.tlay{display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px;align-items:start}
+.tlist{max-height:70vh;overflow:auto;border:1px solid var(--rule);border-radius:6px;background:var(--card)}
+.tlist button{display:block;width:100%;text-align:left;font:inherit;font-size:13px;border:0;border-bottom:1px solid var(--rule);background:none;color:var(--ink);padding:9px 12px;cursor:pointer}
+.tlist button b{display:block;font-size:11px;color:var(--mut)}
+.tlist button.on{background:color-mix(in srgb,var(--cu) 10%,transparent)}
+.tlist button.on b{color:var(--cu)}
+.tview table td,.tview table th{text-align:left;white-space:normal;vertical-align:top;cursor:default;min-width:70px}
+.tview table td.n{text-align:right;white-space:nowrap}
+.tview tbody tr{cursor:default}
+.tview .scroll{max-height:68vh;overflow:auto}
+.tview thead th{position:sticky;top:0;background:var(--card)}
+.steps{display:grid;gap:0}
+.step{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;padding:18px 0;border-bottom:1px solid var(--rule);align-items:start}
+.step .sn{font-family:Georgia,serif;font-size:34px;color:var(--cu);line-height:1}
+.step h3{font-size:18px;margin:0 0 4px}
+.step p{margin:0;color:var(--mut);font-size:14px}
+.step .io{font-size:12px;margin-top:6px;color:var(--ink)}
+.step code,.doc p code,.doc li code,.doc p a,.doc li a{overflow-wrap:anywhere}
+.step code,.doc code,.zipc code{font-size:12px;background:color-mix(in srgb,var(--stone) 18%,transparent);padding:1px 5px;border-radius:3px}
+details.box{margin-top:14px}
+details.box>summary{cursor:pointer;padding:16px 20px;font-family:Georgia,serif;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+details.box>summary::after{content:"+";font-family:"DM Sans";font-size:20px;color:var(--mut)}
+details.box[open]>summary::after{content:"–"}
+details.box>summary small{display:block;font-family:"DM Sans";font-size:12px;color:var(--mut)}
+.doc{padding:0 22px 20px;font-size:14px}
+.doc h3,.doc h4,.doc h5{font-family:Georgia,serif;font-weight:400;margin:20px 0 6px}
+.doc h3{font-size:22px}.doc h4{font-size:18px;color:var(--cu)}.doc h5{font-size:15px}
+.doc pre{background:color-mix(in srgb,var(--stone) 14%,transparent);padding:12px;border-radius:6px;overflow:auto;font-size:12px;white-space:pre}
+.doc table.md td,.doc table.md th{text-align:left;font-variant-numeric:normal;vertical-align:top;cursor:default;white-space:normal;min-width:90px}
+.doc ul{padding-left:20px}
+.zips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.zipc{padding:18px}
+.zipc h3{font-size:20px;margin:0 0 2px}
+.zipc .s{font-size:12px;color:var(--mut)}
+.flist{font-size:12px;max-height:240px;overflow:auto;margin:8px 0 0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.flist li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--rule)}
+.flist li a{color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+.flist li a:hover{color:var(--cu)}
+.flist li span{color:var(--mut);white-space:nowrap}
+.inv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.inv .box{padding:16px}
+.inv h3{font-size:17px;margin:0}
+.inv .big{font-family:Georgia,serif;font-size:30px}
+.inv details{margin-top:6px;font-size:13px}
+.inv summary{cursor:pointer;padding:4px 0;color:var(--ink)}
+.inv summary span{color:var(--mut)}
+#lb{position:fixed;inset:0;z-index:50;background:rgba(18,16,14,.92);display:none;flex-direction:column;align-items:center;justify-content:center;padding:52px 16px 16px}
+#lb.on{display:flex}
+#lb img{max-width:min(1200px,100%);max-height:calc(100vh - 140px);object-fit:contain;background:#fff;border-radius:2px}
+#lb .cap{color:#eee;font-size:14px;margin-top:10px;text-align:center;max-width:900px}
+#lb .cap a{color:#f0c08e}
+#lb button{position:absolute;font:inherit;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:50%;width:46px;height:46px;font-size:22px;cursor:pointer}
+#lb .x{top:10px;right:12px}
+#lb .pv{left:12px;top:50%}
+#lb .nx{right:12px;top:50%}
+.nlinks a.hm{display:inline}
+@media(max-width:900px){.study,.tlay{grid-template-columns:minmax(0,1fr)}.wheelcol{position:static}.spanel{max-height:none}.figs,.zips,.inv{grid-template-columns:repeat(2,minmax(0,1fr))}.tlist{max-height:240px}.psec{grid-template-columns:minmax(0,1fr)}.psec img{display:none}}
+@media(max-width:600px){.figs,.zips,.inv{grid-template-columns:minmax(0,1fr)}.ant{grid-template-columns:60px minmax(0,1fr) 40px;gap:12px;padding:14px 12px}.ant>img{width:60px}.ax{grid-column:1/4}.ficha{grid-template-columns:minmax(0,1fr)}.ficha dd{margin-bottom:6px}.prod{grid-template-columns:minmax(0,1fr)}.prod>img,.prod>button{max-width:260px}.spanel{padding:18px}.spanel h2{font-size:25px}.step{grid-template-columns:44px minmax(0,1fr)}.step .sn{font-size:26px}.step>a{grid-column:2}.nlinks a.hm{display:none}.grp-h .n{font-size:34px}.wctrl button{width:40px;height:40px}}
 </style>
 </head>
 <body>
 <nav class="gut"><div class="in">
   <a class="logo" href="#inicio">Nils G. Chavez</a>
   <div class="ntitle">Apalancamiento minero</div>
-  <div class="nlinks"><a href="#inicio" data-nav="inicio">Inicio</a><a href="#acerca" data-nav="acerca">Acerca de</a></div>
+  <div class="nlinks"><a href="#inicio" data-nav="inicio">Inicio</a><a class="hm" href="#investigacion" data-nav="investigacion">Investigación</a><a class="hm" href="#mapa" data-nav="mapa">Panel</a><a class="hm" href="#figuras" data-nav="figuras">Archivos</a><a href="#acerca" data-nav="acerca">Acerca de</a></div>
 </div></nav>
 
 <main class="gut">
@@ -260,8 +560,64 @@ footer{max-width:1180px;margin:0 auto;padding-block:0 32px;font-size:12px;color:
 <!-- ================= PORTADA ================= -->
 <section class="page" id="p-inicio">
   <h1 class="hero-title">Apalancamiento y rentabilidad</h1>
-  <p class="lead">Las mineras peruanas a través de la identidad DuPont, 2000–2025. Panel de 17 empresas y 1489 trimestres con estados financieros de la SMV y precios del BCRP.</p>
-  <div class="cards" id="cards"></div>
+  <p class="lead">Las mineras peruanas a través de la identidad DuPont, 2000–2025. Todo el trabajo de la Unidad II en un solo lugar: el artículo y sus antecedentes, el panel de 17 empresas y 1489 trimestres, y los archivos que lo producen.</p>
+  <p class="meta-line">Nils Georgia Chavez Vilchez · Finanzas I (055D) · UNCP 2026-II · Tema N.º 87</p>
+  <div class="grp"><div class="grp-h"><span class="n">01</span><div><h2>La investigación</h2><p>Carpeta N.º 1 Productos: artículo, 20 antecedentes con sus pósteres, beamer y póster</p></div></div><div class="cards" id="cardsInv"></div></div>
+  <div class="grp"><div class="grp-h"><span class="n">02</span><div><h2>Panel interactivo</h2><p>Carpeta N.º 3: la base de datos explorada por empresa y por año</p></div></div><div class="cards" id="cardsPan"></div></div>
+  <div class="grp"><div class="grp-h"><span class="n">03</span><div><h2>Archivos del trabajo</h2><p>Carpetas N.º 2 y N.º 3: figuras, tablas, fuentes Typst, código y datos</p></div></div><div class="cards" id="cardsArc"></div></div>
+</section>
+
+<!-- ================= INVESTIGACIÓN (rueda) ================= -->
+<section class="page" id="p-investigacion">
+  <a class="crumb" href="#inicio">‹ &nbsp;Inicio</a>
+  <h1 style="max-width:30ch">Apalancamiento y rentabilidad de las mineras peruanas: una descomposición DuPont con datos de panel, 2000–2025</h1>
+  <div class="study">
+    <div class="wheelcol">
+      <div class="wheel" id="wheel"></div>
+      <div class="wctrl"><button id="wPrev" aria-label="Sección anterior">‹</button><button id="wReset" aria-label="Volver al inicio">⟲</button><button id="wNext" aria-label="Sección siguiente">›</button></div>
+      <div class="btnrow" style="justify-content:center;margin:0"><a class="lbtn dark" data-pdf="articulo" target="_blank">Artículo PDF ↓</a><a class="lbtn" href="#productos">Beamer y póster</a></div>
+    </div>
+    <article class="box spanel" id="spanel"></article>
+  </div>
+  <div class="chart" style="margin-top:22px">
+    <div class="ch"><div><h3>Las páginas del artículo</h3><small id="pagN">Toca una página para verla en grande</small></div></div>
+    <div class="pages" id="pages"></div>
+  </div>
+  <div class="foot"><a class="btn" href="#antecedentes">Ver los 20 antecedentes &nbsp;→</a><a class="ext" href="__REPO__" target="_blank" rel="noopener">Repositorio ↗</a></div>
+</section>
+
+<!-- ================= ANTECEDENTES ================= -->
+<section class="page" id="p-antecedentes">
+  <a class="crumb" href="#inicio">‹ &nbsp;Inicio</a>
+  <h1>Veinte estudios que sostienen la investigación</h1>
+  <p class="expl" style="margin-top:-8px">Cada ficha une la matriz de antecedentes (tabla01) con el póster en español que se hizo de cada artículo. Abre una ficha con + para ver el resumen, el póster por secciones y la referencia, y los enlaces al artículo original en inglés y a su versión en español.</p>
+  <div class="tbar"><input class="search" id="antQ" type="search" placeholder="Buscar autor, título, revista o método"><span class="count" id="antN"></span></div>
+  <div class="chips" id="antL" style="margin-bottom:16px"></div>
+  <div class="box" id="antList"></div>
+  <div class="foot"><a class="btn" href="#productos">Ver los productos &nbsp;→</a><a class="ext" href="__REPO__" target="_blank" rel="noopener">Repositorio ↗</a></div>
+</section>
+
+<!-- ================= PRODUCTOS ================= -->
+<section class="page" id="p-productos">
+  <a class="crumb" href="#inicio">‹ &nbsp;Inicio</a>
+  <h1>Artículo, beamer y póster</h1>
+  <div class="box pad prod">
+    <button data-lbk="articulo" data-i="0"><img id="prodCover" alt="Portada del artículo"></button>
+    <div>
+      <div class="kick">ARTÍCULO CIENTÍFICO</div>
+      <h2 style="font-size:24px;margin:4px 0 8px">Apalancamiento y rentabilidad de las mineras peruanas</h2>
+      <p class="expl" style="margin:0 0 10px" id="prodArt"></p>
+      <div class="chips" id="prodKw"></div>
+      <div class="btnrow"><a class="lbtn dark" data-pdf="articulo" target="_blank">Artículo PDF ↓</a><a class="lbtn" href="#investigacion">Leer por secciones →</a></div>
+    </div>
+  </div>
+  <div class="sec-h"><div><h2>Presentación (beamer)</h2><p>Diez diapositivas para la exposición. Toca una para verla en grande.</p></div><a class="lbtn" data-pdf="beamer" target="_blank">Beamer PDF ↓</a></div>
+  <div class="slides" id="slides"></div>
+  <div class="sec-h"><div><h2>Póster de la investigación</h2><p>Formato A0, resume pregunta, datos, método y resultados.</p></div><a class="lbtn" data-pdf="poster" target="_blank">Póster PDF ↓</a></div>
+  <div class="box pad prod"><button data-lbk="poster" data-i="0"><img id="prodPoster" alt="Póster de la investigación"></button><div id="prodPosterTx"></div></div>
+  <div class="sec-h"><div><h2>Pósteres de los antecedentes</h2><p>Uno por cada artículo revisado, en español.</p></div><a class="lbtn" href="#antecedentes">Ver fichas →</a></div>
+  <div class="posters" id="posters"></div>
+  <div class="foot"><a class="btn" href="#mapa">Ir al panel interactivo &nbsp;→</a><a class="ext" href="__REPO__" target="_blank" rel="noopener">Repositorio ↗</a></div>
 </section>
 
 <!-- ================= MAPA ================= -->
@@ -389,7 +745,53 @@ footer{max-width:1180px;margin:0 auto;padding-block:0 32px;font-size:12px;color:
       <th data-k="nombre">Empresa</th><th data-k="grupo" class="hide-m">Metal</th><th data-k="roe">ROE %</th><th data-k="mar">Margen %</th><th data-k="rot">Rotación</th><th data-k="mul">Multipl.</th><th data-k="apa">Pas./Pat.</th><th data-k="n" class="hide-m">Trim.</th>
     </tr></thead><tbody id="tabBody"></tbody></table></div>
   </div>
-  <div class="foot"><a class="btn" href="#mapa">Volver al mapa &nbsp;→</a><a class="ext" href="__REPO__" target="_blank" rel="noopener">Repositorio ↗</a></div>
+  <div class="foot"><a class="btn" href="#figuras">Ver figuras y tablas &nbsp;→</a><a class="ext" href="__REPO__" target="_blank" rel="noopener">Repositorio ↗</a></div>
+</section>
+
+<!-- ================= FIGURAS Y TABLAS ================= -->
+<section class="page" id="p-figuras">
+  <a class="crumb" href="#inicio">‹ &nbsp;Inicio</a>
+  <h1>Figuras y tablas del análisis</h1>
+  <p class="expl" style="margin-top:-8px">Las 15 figuras y 28 tablas que escribe <code>codigo/04_analisis.py</code> en la carpeta <code>salidas/</code>. Cada una se abre aquí y enlaza a su archivo (PNG y SVG; CSV y TEX).</p>
+  <div class="seg" id="segFT" style="margin-bottom:16px"><button data-v="f" class="on">Figuras</button><button data-v="t">Tablas</button></div>
+  <div id="vF"><div class="figs" id="figs"></div></div>
+  <div id="vT" hidden>
+    <div class="tlay">
+      <div class="tlist" id="tlist"></div>
+      <div class="box pad tview"><div class="ch"><div><div class="kick" id="tK"></div><h3 id="tT" style="font-size:20px"></h3></div><div class="btnrow" style="margin:0" id="tLinks"></div></div><div id="tBody" style="margin-top:12px"></div></div>
+    </div>
+  </div>
+  <div class="foot"><a class="btn" href="#desarrollo">Ver el desarrollo (Typst) &nbsp;→</a><a class="ext" href="__REPO__" target="_blank" rel="noopener">Repositorio ↗</a></div>
+</section>
+
+<!-- ================= DESARROLLO (carpeta 2) ================= -->
+<section class="page" id="p-desarrollo">
+  <a class="crumb" href="#inicio">‹ &nbsp;Inicio</a>
+  <h1>Desarrollo: las fuentes de cada producto</h1>
+  <p class="expl" style="margin-top:-8px">La carpeta N.º 2 guarda, en zips, el código Typst con el que se compilaron el artículo, el beamer, el póster y los 20 pósteres de antecedentes. Cada zip trae su LEEME con las instrucciones de compilación.</p>
+  <div class="zips" id="zips"></div>
+  <div class="sec-h"><div><h2>Fuentes de los pósteres de antecedentes</h2><p id="zpN"></p></div></div>
+  <div class="box pad"><ul class="flist" id="zpList" style="max-height:none;border-top:0"></ul></div>
+  <div class="foot"><a class="btn" href="#codigo">Ver base de datos y código &nbsp;→</a><a class="ext" href="__REPO__" target="_blank" rel="noopener">Repositorio ↗</a></div>
+</section>
+
+<!-- ================= CÓDIGO Y DATOS (carpeta 3) ================= -->
+<section class="page" id="p-codigo">
+  <a class="crumb" href="#inicio">‹ &nbsp;Inicio</a>
+  <h1>Base de datos y código</h1>
+  <div class="box pad">
+    <div class="kpis" id="cKpi"></div>
+    <div class="steps" id="steps"></div>
+  </div>
+  <div class="g2" style="margin-top:16px">
+    <div class="chart"><div class="ch"><div><h3>Fuentes de datos</h3><small>tabla26</small></div></div><div id="fuentes"></div></div>
+    <div class="chart"><div class="ch"><div><h3>Auditoría de calidad</h3><small>tabla05</small></div></div><div class="mrows" id="audit"></div></div>
+  </div>
+  <details class="box"><summary><span>README de la carpeta N.º 3<small>Base obtenida, tratamiento, fuentes, orden de ejecución, modelo y citas</small></span></summary><div class="doc" id="docReadme"></div></details>
+  <details class="box"><summary><span>Diccionario de variables<small>Las 47 columnas de la base, con unidad, fuente y endpoint</small></span></summary><div class="doc" id="docDicc"></div></details>
+  <div class="sec-h"><div><h2>Inventario de la entrega</h2><p>Todos los archivos de las tres carpetas, con enlace a cada uno.</p></div></div>
+  <div class="inv" id="inv"></div>
+  <div class="foot"><a class="btn" href="#inicio">Volver al inicio &nbsp;→</a><a class="ext" href="__REPO__" target="_blank" rel="noopener">Repositorio ↗</a></div>
 </section>
 
 <!-- ================= ACERCA ================= -->
@@ -410,11 +812,12 @@ footer{max-width:1180px;margin:0 auto;padding-block:0 32px;font-size:12px;color:
       <dt>Institución</dt><dd>Facultad de Economía, Universidad Nacional del Centro del Perú, Huancayo</dd>
       <dt>Fuentes</dt><dd>SMV (estados financieros individuales trimestrales), BCRPData (cobre, oro, tipo de cambio), Yahoo Finance (precios de acciones)</dd>
       <dt>Datos</dt><dd>datos_procesados_2024200493L.csv, corte al 31-12-2025</dd>
+      <dt>Entrega</dt><dd>N.º 1 Productos (artículo, beamer, póster, 20 pósteres y 40 artículos de antecedentes) · N.º 2 Desarrollo (fuentes Typst) · N.º 3 Base de datos y código</dd>
     </dl>
   </div>
 </section>
 </main>
-<footer class="gut">Generado por codigo/05_dashboard.py a partir de la base y de salidas/resultados_clave.json. Las razones usan los valores originales sin winsorizar; con patrimonio negativo el ROE queda vacío.</footer>
+<footer class="gut">Generado por codigo/05_dashboard.py (con los recursos de codigo/06_recursos_dashboard.py) a partir de las tres carpetas de la entrega. Las razones usan los valores originales sin winsorizar; con patrimonio negativo el ROE queda vacío.</footer>
 
 <script>
 {
@@ -659,6 +1062,227 @@ document.querySelectorAll("[data-f]").forEach(s=>s.onchange=()=>{
 });
 document.querySelectorAll("#segMapa button").forEach(b=>b.onclick=()=>{ st.modo=b.dataset.m; document.querySelectorAll("#segMapa button").forEach(x=>x.classList.toggle("on",x===b)); mapa(); });
 
+
+// ================= v3: carpetas N.º 1, 2 y 3 =================
+const A = __ARCHIVOS__;
+const CON = A.con || {}, ART = CON.articulo || {secciones:[]}, ANT = CON.antecedentes || [], RS = "dashboard_recursos/";
+const img = (f, alt="") => f? `<img src="${RS}${esc(f)}" alt="${esc(alt)}" loading="lazy">` : "";
+const kb = v => v>=1024? f(v/1024,1)+" MB" : f(v,0)+" KB";
+document.querySelectorAll("[data-pdf]").forEach(a=>{ const u=A.pdf[a.dataset.pdf]; if(u) a.href=u; else a.style.display="none"; });
+
+// ---------- visor de imágenes ----------
+const LB = {items:[], i:0};
+document.body.insertAdjacentHTML("beforeend", `<div id="lb" role="dialog" aria-modal="true"><button class="x" aria-label="Cerrar">×</button><button class="pv" aria-label="Anterior">‹</button><img alt=""><div class="cap"></div><button class="nx" aria-label="Siguiente">›</button></div>`);
+const lbEl = $("lb");
+function lbShow(){ const it=LB.items[LB.i]; lbEl.querySelector("img").src=it.src; lbEl.querySelector(".cap").innerHTML=esc(it.cap||"")+(it.href?` · <a href="${it.href}" target="_blank" rel="noopener">abrir archivo ↗</a>`:"")+(LB.items.length>1?` · ${LB.i+1}/${LB.items.length}`:""); lbEl.querySelector(".pv").style.display=lbEl.querySelector(".nx").style.display=LB.items.length>1?"":"none"; }
+function lb(items,i){ LB.items=items; LB.i=i||0; lbShow(); lbEl.classList.add("on"); }
+lbEl.querySelector(".x").onclick=()=>lbEl.classList.remove("on");
+lbEl.onclick=e=>{ if(e.target===lbEl) lbEl.classList.remove("on"); };
+lbEl.querySelector(".pv").onclick=()=>{ LB.i=(LB.i-1+LB.items.length)%LB.items.length; lbShow(); };
+lbEl.querySelector(".nx").onclick=()=>{ LB.i=(LB.i+1)%LB.items.length; lbShow(); };
+document.addEventListener("keydown",e=>{ if(!lbEl.classList.contains("on")) return; if(e.key==="Escape") lbEl.classList.remove("on"); if(e.key==="ArrowLeft") lbEl.querySelector(".pv").click(); if(e.key==="ArrowRight") lbEl.querySelector(".nx").click(); });
+const GAL = {
+  articulo: () => (ART.paginas_img||[]).map((p,i)=>({src:RS+p, cap:`Artículo, página ${i+1} de ${ART.paginas_img.length}`, href:A.pdf.articulo})),
+  beamer: () => (CON.beamer||[]).map(b=>({src:RS+b.img, cap:`Diapositiva ${b.n}: ${b.titulo}`, href:A.pdf.beamer})),
+  poster: () => CON.poster_img? [{src:RS+CON.poster_img, cap:"Póster de la investigación", href:A.pdf.poster}] : [],
+  posteres: () => ANT.map(p=>({src:RS+p.poster_img, cap:`Póster ${p.n}: ${p.titulo_es}`, href:A.pdf.posteres[p.n-1]})),
+  figuras: () => A.figuras.map(x=>({src:x.f, cap:`${x.k}. ${x.t}`, href:x.svg||x.f}))
+};
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-lbk]"); if(!b) return; e.preventDefault(); const g=GAL[b.dataset.lbk](); if(g.length) lb(g,+b.dataset.i||0); });
+
+// ---------- tarjetas de la portada ----------
+const P4 = ANT.slice(0,4).map(p=>p.portada_img||p.poster_img);
+const TILES_INV = [
+  ["investigacion","El artículo, sección por sección","Pregunta, hipótesis, método, resultados y conclusiones", ART.paginas_img&&ART.paginas_img[0]? `<img class="ph" src="${RS}${ART.paginas_img[0]}" alt="">` : tileArt("hipotesis")],
+  ["antecedentes","Los 20 antecedentes","Fichas buscables con póster, artículo y versión en español", P4.length? `<div class="mos">${P4.map(s=>`<img src="${RS}${s}" alt="">`).join("")}</div>` : tileArt("empresas")],
+  ["productos","Beamer y póster","Las diapositivas de la exposición y el póster A0", CON.beamer&&CON.beamer[0]? `<img class="ph" src="${RS}${CON.beamer[0].img}" alt="" style="object-position:center">` : tileArt("dupont")]
+];
+const svgArt = k => {
+  const bg="var(--land)";
+  if(k==="desarrollo") return `<svg viewBox="0 0 320 272" preserveAspectRatio="xMidYMid slice"><rect width="320" height="272" fill="${bg}"/>${[0,1,2].map(i=>`<g transform="translate(${44+i*84},${70+i*18})"><rect width="78" height="96" rx="4" fill="var(--card)" stroke="var(--stone)"/><rect x="26" y="0" width="26" height="96" fill="var(--cu2)" opacity=".7"/><rect x="31" y="40" width="16" height="16" rx="2" fill="var(--cu)"/><text x="39" y="118" text-anchor="middle" style="font:13px Georgia;fill:var(--ink);stroke:none">${["artículo","beamer","póster"][i]}</text></g>`).join("")}<text x="160" y="250" text-anchor="middle" style="font:15px Georgia;fill:var(--mut);stroke:none">.typ → .pdf</text></svg>`;
+  return `<svg viewBox="0 0 320 272" preserveAspectRatio="xMidYMid slice"><rect width="320" height="272" fill="${bg}"/>${["01 extracción API","02 scraping SMV","03 limpieza","04 análisis","05 dashboard"].map((t,i)=>`<g transform="translate(40,${36+i*42})"><circle cx="14" cy="14" r="14" fill="${i===4?'var(--cu)':'var(--card)'}" stroke="var(--cu)"/><text x="14" y="18" text-anchor="middle" style="font:700 11px 'DM Sans';fill:${i===4?'#fff':'var(--cu)'};stroke:none">${t.slice(0,2)}</text><text x="40" y="19" style="font:15px Georgia;fill:var(--ink);stroke:none">${t.slice(3)}</text>${i<4?'<line x1="14" y1="28" x2="14" y2="42" stroke="var(--stone)"/>':''}</g>`).join("")}</svg>`;
+};
+const TILES_ARC = [
+  ["figuras","Figuras y tablas","15 figuras y 28 tablas del análisis", A.figuras.length? `<img class="ph" src="${A.figuras.find(x=>/figura13/.test(x.f))?.f||A.figuras[0].f}" alt="" style="object-fit:contain;background:#fff">` : tileArt("estructura")],
+  ["desarrollo","Desarrollo en Typst","Fuentes del artículo, beamer y pósteres (carpeta N.º 2)", svgArt("desarrollo")],
+  ["codigo","Base de datos y código","Flujo 01–06, fuentes, diccionario e inventario", svgArt("codigo")]
+];
+const tileHtml = (k,t,s,art) => `<a class="tile" href="#${k}">${art}<div class="tt"><span>${t}<small>${s}</small></span><span class="arrow">→</span></div></a>`;
+
+// ---------- rueda del artículo ----------
+const SEC = (()=>{
+  const by = t => ART.secciones.find(s=>s.t.toLowerCase().startsWith(t));
+  const out = [{k:"resumen", t:"Resumen"}];
+  [["introducción","introduccion","Introducción"],["antecedentes","antecedentes","Antecedentes"],["materiales","metodos","Materiales y métodos"],["resultados","resultados","Resultados"],["discusión","discusion","Discusión"],["conclusiones","conclusiones","Conclusiones"]].forEach(([b,k,t])=>{ const s=by(b); if(s) out.push({k,t,s}); });
+  const anexos = ART.secciones.filter(s=>/^(declaración|anexo)/i.test(s.t));
+  if(anexos.length) out.push({k:"anexo", t:"Anexos", anexos});
+  return out;
+})();
+const W = {i:0, rot:0, anim:null};
+const parrafos = s => s.subs.map(sb=>(sb.t?`<h3>${esc(sb.t)}</h3>`:"")+sb.p.map(p=>`<p>${esc(p)}</p>`).join("")).join("");
+function panel(){
+  const s = SEC[W.i]; let h = `<div class="kick">Sección ${W.i+1} de ${SEC.length}</div><h2>${esc(s.t)}</h2>`;
+  if(s.k==="resumen"){
+    h += `<p>${esc(ART.resumen||"")}</p>`;
+    if(ART.palabras_clave&&ART.palabras_clave.length) h += `<div class="chips" style="margin:4px 0 16px">${ART.palabras_clave.map(k=>`<span class="chip">${esc(k)}</span>`).join("")}${ART.jel?`<span class="chip">JEL: ${esc(ART.jel)}</span>`:""}</div>`;
+    if(ART.abstract) h += `<h3>Abstract</h3><p class="abs">${esc(ART.abstract)}</p>`;
+  } else if(s.k==="introduccion"){
+    if(ART.pregunta) h += `<div class="callout"><div class="l">Pregunta de investigación</div><p>${esc(ART.pregunta)}</p></div>`;
+    h += parrafos(s.s);
+    if(ART.objetivo) h += `<div class="callout"><div class="l">Objetivo general</div><p>${esc(ART.objetivo)}</p>${ART.especificos&&ART.especificos.length?`<div class="l" style="margin-top:10px">Objetivos específicos</div><ol>${ART.especificos.map(o=>`<li>${esc(o)}</li>`).join("")}</ol>`:""}</div>`;
+  } else if(s.k==="resultados"){
+    const sh = R.shapley.find(x=>x.c==="Margen neto");
+    h += `<div class="kpis" style="margin-bottom:14px">${[["Margen en Var(ΔROE)", sh?f(sh.v)+" %":"–", "Shapley, H3"],["β ln(cobre)", f(R.H2.b,2), "H2, p < 0,001"],["β pasivo/patrimonio", f(R.H1.b,2), "H1 no se rechaza"],["Granger ROE → apal.", "p = "+f(R.H4.p,3), "H4"]].map(k=>`<div class="kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="c">${k[2]}</div></div>`).join("")}</div>`;
+    h += parrafos(s.s) + `<div class="btnrow"><a class="lbtn dark" href="#dupont">Factores DuPont →</a><a class="lbtn" href="#hipotesis">Hipótesis</a><a class="lbtn" href="#estructura">Estructura financiera</a><a class="lbtn" href="#figuras">Figuras y tablas</a></div>`;
+  } else if(s.k==="anexo"){
+    h += s.anexos.map(a=>`<h3>${esc(a.t)}</h3>`+parrafos(a)).join("");
+  } else {
+    h += parrafos(s.s);
+    if(s.k==="antecedentes") h += `<div class="btnrow"><a class="lbtn dark" href="#antecedentes">Ver las 20 fichas →</a></div>`;
+    if(s.k==="metodos") h += `<div class="btnrow"><a class="lbtn dark" href="#codigo">Ver el flujo de código →</a><a class="lbtn" href="#mapa">Mapa de las 17 mineras</a></div>`;
+  }
+  const n = SEC[(W.i+1)%SEC.length];
+  h += `<div class="btnrow" style="justify-content:flex-end;border-top:1px solid var(--rule);padding-top:14px;margin-top:18px"><button class="lbtn" data-wgo="${(W.i+1)%SEC.length}">Siguiente: ${esc(n.t)} ›</button></div>`;
+  const sp = $("spanel"); sp.innerHTML = h; sp.scrollTop = 0;
+  sp.querySelectorAll("[data-wgo]").forEach(b=>b.onclick=()=>irSec(+b.dataset.wgo));
+}
+function rueda(){
+  const el=$("wheel"), S=el.clientWidth; if(S<50) return;
+  const c=S/2, R0=S*(S<440?.30:.36), rn=Math.max(20,S*(S<440?.068:.075)), n=SEC.length;
+  let g=`<circle cx="${c}" cy="${c}" r="${R0}" fill="none" stroke="var(--rule)" stroke-width="1.5"/><circle cx="${c}" cy="${c}" r="${R0*.52}" fill="var(--card)" stroke="var(--rule)"/>`;
+  g+=`<text x="${c}" y="${c-8}" text-anchor="middle" style="font:${S<380?15:19}px Georgia;fill:var(--ink);stroke:none">Apalancamiento</text><text x="${c}" y="${c+16}" text-anchor="middle" style="font:${S<380?15:19}px Georgia;fill:var(--ink);stroke:none">y rentabilidad</text><text x="${c}" y="${c+36}" text-anchor="middle" style="font:11px 'DM Sans';fill:var(--mut);stroke:none">DuPont · 2000–2025</text>`;
+  const a0 = W.rot;
+  g+=`<line x1="${c+R0*.52}" y1="${c}" x2="${c+R0-rn}" y2="${c}" stroke="var(--cu)" stroke-width="2"/>`;
+  SEC.forEach((s,i)=>{
+    const a=(i*360/n - a0)*Math.PI/180, x=c+R0*Math.cos(a), y=c+R0*Math.sin(a), on=i===W.i;
+    const lx=c+(R0+rn+10)*Math.cos(a), ly=c+(R0+rn+10)*Math.sin(a), cs=Math.cos(a);
+    const anc = Math.abs(cs)<.3? "middle" : cs>0? "start" : "end";
+    const dy = Math.abs(cs)<.3? (Math.sin(a)>0? 12 : -2) : 4;
+    const words = s.t.split(" "); const lines = s.t.length>13&&words.length>1? [words.slice(0,Math.ceil(words.length/2)).join(" "), words.slice(Math.ceil(words.length/2)).join(" ")] : [s.t];
+    g+=`<g class="node" data-i="${i}" role="button" tabindex="0" aria-label="${esc(s.t)}"><circle class="c" cx="${x}" cy="${y}" r="${rn}" fill="${on?'var(--cu)':'var(--card)'}" stroke="${on?'var(--cu)':'var(--stone)'}" stroke-width="1.5"/><text x="${x}" y="${y+5}" text-anchor="middle" style="font:${S<380?13:16}px Georgia;fill:${on?'#fff':'var(--ink)'}">${String(i+1).padStart(2,"0")}</text>`+
+       (on? "" : lines.map((l,j)=>`<text x="${lx}" y="${ly+dy+(j-(lines.length-1)/2)*14}" text-anchor="${anc}" style="font:${S<380?11:12.5}px 'DM Sans';fill:var(--mut)">${esc(l)}</text>`).join(""))+`</g>`;
+  });
+  el.innerHTML=`<svg viewBox="0 0 ${S} ${S}">${g}</svg>`;
+  el.querySelectorAll(".node").forEach(nd=>{ nd.onclick=()=>irSec(+nd.dataset.i); nd.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); irSec(+nd.dataset.i); } }; });
+}
+function irSec(i){
+  const n=SEC.length; i=(i+n)%n; const from=W.rot, step=360/n;
+  let to=i*step; while(to-from>180) to-=360; while(from-to>180) to+=360;
+  W.i=i; panel(); cancelAnimationFrame(W.anim);
+  const t0=performance.now(), dur=matchMedia("(prefers-reduced-motion: reduce)").matches?0:550;
+  const tick=t=>{ const k=dur?Math.min(1,(t-t0)/dur):1, e=1-Math.pow(1-k,3); W.rot=from+(to-from)*e; rueda(); if(k<1) W.anim=requestAnimationFrame(tick); else W.rot=((to%360)+360)%360; };
+  W.anim=requestAnimationFrame(tick);
+}
+$("wPrev").onclick=()=>irSec(W.i-1); $("wNext").onclick=()=>irSec(W.i+1); $("wReset").onclick=()=>irSec(0);
+$("wheel")._draw=rueda;
+function paginas(){
+  const ps=ART.paginas_img||[]; $("pagN").textContent = ps.length? `${ps.length} páginas · toca una para verla en grande` : "Ejecuta codigo/06_recursos_dashboard.py para ver las páginas";
+  $("pages").innerHTML = ps.map((p,i)=>`<button data-lbk="articulo" data-i="${i}">${img(p,"Página "+(i+1))}<span>${i+1}</span></button>`).join("");
+}
+
+// ---------- antecedentes ----------
+const AS = {q:"", linea:"", open:new Set()};
+const lineas_ = [...new Set(ANT.map(p=>p.linea).filter(Boolean))];
+function antTexto(p){ return [p.titulo_es,p.titulo_en,p.autores,p.revista,p.metodo,p.contexto,p.linea,p.apa,p.credito].join(" ").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,""); }
+function antecedentes(){
+  const q = AS.q.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").trim();
+  const d = ANT.filter(p=>(!AS.linea||p.linea===AS.linea) && (!q || q.split(/\s+/).every(w=>antTexto(p).includes(w))));
+  $("antN").textContent = `${d.length} de ${ANT.length} artículos`;
+  $("antL").innerHTML = [["","Todas las líneas"],...lineas_.map(l=>[l,l])].map(([v,t])=>`<button class="chip ${AS.linea===v?'on':''}" data-l="${esc(v)}">${esc(t)}</button>`).join("");
+  $("antL").querySelectorAll("button").forEach(b=>b.onclick=()=>{ AS.linea=b.dataset.l; antecedentes(); });
+  $("antList").innerHTML = d.length? d.map(p=>{
+    const op = AS.open.has(p.n), anio=(p.autores||"").match(/\((\d{4})\)/);
+    let h = `<div class="ant" data-n="${p.n}">${p.portada_img?`<img src="${RS}${p.portada_img}" alt="Portada del artículo ${p.n}" loading="lazy" data-lbk="posteres" data-i="${ANT.indexOf(p)}">`:"<span></span>"}
+      <div><div class="kick"><span>ANTECEDENTE ${p.n}</span>${p.linea?`<span class="ltag">${esc(p.linea)}</span>`:""}</div><h3>${esc(p.titulo_es)}</h3><p class="en">${esc(p.titulo_en)}</p>
+      <p class="meta"><b>${esc(p.autores||p.credito)}</b>${p.revista?` · <i>${esc(p.revista)}</i>`:""}${p.periodo?` · datos ${esc(p.periodo)}`:""}</p></div>
+      <button class="plus" aria-expanded="${op}" aria-label="${op?'Cerrar':'Abrir'} ficha">${op?"–":"+"}</button>`;
+    if(op){
+      const tab = AS["tab"+p.n]||"ficha";
+      h += `<div class="ax"><div class="tabs">${[["ficha","Resumen"],["poster","Póster por secciones"],["ref","Referencia"]].map(([k,t])=>`<button data-t="${k}" class="${tab===k?'on':''}">${t}</button>`).join("")}</div>`;
+      if(tab==="ficha") h += `<dl class="ficha">${[["Contexto y muestra",p.contexto],["Periodo",p.periodo],["Método",p.metodo],["Hallazgo principal",p.hallazgo],["Aporte a este estudio",p.aporte]].filter(x=>x[1]).map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join("")}</dl>`;
+      if(tab==="poster") h += `<div class="psec"><div>${p.secciones.map(s=>`<h4><small>${esc(s.n)}</small>${esc(s.t)}</h4><p>${esc(s.txt)}</p>`).join("")}</div>${p.poster_img?`<img src="${RS}${p.poster_img}" alt="Póster ${p.n}" loading="lazy" data-lbk="posteres" data-i="${ANT.indexOf(p)}">`:""}</div>`;
+      if(tab==="ref") h += `<p class="apa">${esc(p.apa)}</p><p class="expl" style="margin:6px 0 0">${esc(p.credito)}${p.n_tabla01?` · Fila ${p.n_tabla01} de la tabla01 (matriz de antecedentes)`:""}</p>`;
+      const i=p.n-1;
+      h += `<div class="btnrow">${p.doi?`<a class="lbtn dark" href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">DOI ↗</a>`:""}${A.pdf.posteres[i]?`<a class="lbtn" href="${A.pdf.posteres[i]}" target="_blank">Póster PDF</a>`:""}${A.pdf.en[i]?`<a class="lbtn" href="${A.pdf.en[i]}" target="_blank">Artículo original</a>`:""}${A.pdf.es[i]?`<a class="lbtn" href="${A.pdf.es[i]}" target="_blank">Versión en español</a>`:""}</div></div>`;
+    }
+    return h + `</div>`;
+  }).join("") : `<p class="pad expl">Ningún antecedente coincide con la búsqueda.</p>`;
+  $("antList").querySelectorAll(".ant").forEach(c=>{
+    const n=+c.dataset.n;
+    c.querySelector(".plus").onclick=()=>{ AS.open.has(n)? AS.open.delete(n) : AS.open.add(n); antecedentes(); };
+    c.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{ AS["tab"+n]=b.dataset.t; antecedentes(); });
+  });
+}
+$("antQ").oninput=e=>{ AS.q=e.target.value; antecedentes(); };
+
+// ---------- productos ----------
+function productos(){
+  const ps=ART.paginas_img||[];
+  if(ps[0]) $("prodCover").src=RS+ps[0];
+  $("prodArt").textContent = `${ART.paginas||ps.length} páginas en formato de revista (plantilla elspub de Elsevier, compilada con Typst). Incluye resumen y abstract, 4 hipótesis, 17 mineras y 1489 trimestres, y la declaración de uso de IA.`;
+  $("prodKw").innerHTML = (ART.palabras_clave||[]).map(k=>`<span class="chip">${esc(k)}</span>`).join("");
+  $("slides").innerHTML = (CON.beamer||[]).map((b,i)=>`<button class="slide" data-lbk="beamer" data-i="${i}">${img(b.img,"Diapositiva "+b.n)}<span><b>${String(b.n).padStart(2,"0")}</b>${esc(b.titulo)}</span></button>`).join("");
+  if(CON.poster_img) $("prodPoster").src=RS+CON.poster_img;
+  $("prodPosterTx").innerHTML = `<div class="kick">PÓSTER CIENTÍFICO</div><h2 style="font-size:22px;margin:4px 0 8px">Apalancamiento y rentabilidad de las mineras peruanas</h2><p class="expl" style="margin:0">La investigación completa en una sola lámina, para la sustentación. Toca la imagen para ampliarla o abre el PDF para leerlo a tamaño real.</p><div class="btnrow"><a class="lbtn dark" ${A.pdf.poster?`href="${A.pdf.poster}"`:""} target="_blank">Póster PDF ↓</a><button class="lbtn" data-lbk="poster" data-i="0">Ver en grande</button></div>`;
+  $("posters").innerHTML = ANT.map((p,i)=>`<button data-lbk="posteres" data-i="${i}">${img(p.poster_img,"Póster "+p.n)}<span>${p.n}. ${esc((p.autores||"").replace(/\s*\(.*$/,""))}</span></button>`).join("");
+}
+
+// ---------- figuras y tablas ----------
+const FT = {v:"f", t:0};
+function figTab(){
+  $("vF").hidden = FT.v!=="f"; $("vT").hidden = FT.v!=="t";
+  document.querySelectorAll("#segFT button").forEach(b=>b.classList.toggle("on", b.dataset.v===FT.v));
+  if(FT.v==="f"){
+    $("figs").innerHTML = A.figuras.map((x,i)=>`<div class="figc"><button data-lbk="figuras" data-i="${i}"><img src="${esc(x.f)}" alt="${esc(x.k)}" loading="lazy"></button><div class="tx"><b>${esc(x.k)}</b><span>${esc(x.t)}</span><div class="lk"><a class="lbtn" href="${esc(x.f)}" target="_blank">PNG</a>${x.svg?`<a class="lbtn" href="${esc(x.svg)}" target="_blank">SVG</a>`:""}</div></div></div>`).join("");
+  } else {
+    $("tlist").innerHTML = A.tablas.map((t,i)=>`<button data-i="${i}" class="${i===FT.t?'on':''}"><b>${esc(t.k)}</b>${esc(t.t)}</button>`).join("");
+    $("tlist").querySelectorAll("button").forEach(b=>b.onclick=()=>{ FT.t=+b.dataset.i; figTab(); if(innerWidth<900) $("tT").scrollIntoView({behavior:"smooth",block:"start"}); });
+    const t = A.tablas[FT.t]; if(!t) return;
+    $("tK").textContent = t.k.toUpperCase(); $("tT").textContent = t.t;
+    $("tLinks").innerHTML = `<a class="lbtn" href="${esc(t.csv)}" download>CSV ↓</a>${t.tex?`<a class="lbtn" href="${esc(t.tex)}" target="_blank">TEX</a>`:""}`;
+    const num = v => /^-?[\d.,]+(e-?\d+)?$/i.test(v);
+    $("tBody").innerHTML = `<div class="scroll"><table><thead><tr>${t.cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map(v=>`<td class="${num(v)?'n':''}">${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="expl" style="margin:8px 0 0">${t.rows.length} filas · ${t.cols.length} columnas · archivo <code>salidas/${esc(t.csv)}</code></p>`;
+  }
+}
+document.querySelectorAll("#segFT button").forEach(b=>b.onclick=()=>{ FT.v=b.dataset.v; figTab(); });
+
+// ---------- desarrollo (carpeta 2) ----------
+function desarrollo(){
+  const Z = CON.fuentes_typst||[], prin = Z.filter(z=>!/^Poster \d/.test(z.nombre)), post = Z.filter(z=>/^Poster \d/.test(z.nombre));
+  const desc = {"Articulo":"Plantilla elspub (Elsevier). main.typ arma el texto; cifras.typ y tablas.typ traen los números y tablas de la carpeta N.º 3, y referencias.typ la bibliografía APA.","Beamer":"Tema sleiden (Leiden) para Typst, diez diapositivas con las figuras del análisis.","Póster":"Póster A0 listo para compilar en typst.app."};
+  $("zips").innerHTML = prin.map(z=>`<div class="box zipc"><div class="kick">ZIP · CARPETA N.º 2</div><h3>${esc(z.nombre==="Articulo"?"Artículo":z.nombre)}</h3><div class="s">${z.archivos} archivos · ${kb(z.kb)}</div><p class="expl" style="margin:10px 0">${esc(desc[z.nombre]||"")}</p>${z.url?`<a class="lbtn dark" href="${z.url}">Descargar zip ↓</a>`:""}
+    ${z.leeme_html?`<details style="margin-top:12px"><summary style="cursor:pointer;font-weight:700;font-size:13px">LEEME (instrucciones)</summary><div class="doc" style="padding:6px 0 0">${z.leeme_html}</div></details>`:""}
+    ${z.lista&&z.lista.length?`<details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700;font-size:13px">Archivos del zip</summary><ul class="flist">${z.lista.map(n=>`<li><span style="color:var(--ink)">${esc(n.replace(/^[^/]*\//,""))}</span></li>`).join("")}</ul></details>`:""}</div>`).join("") || `<p class="expl">Ejecuta codigo/06_recursos_dashboard.py para leer la carpeta N.º 2.</p>`;
+  $("zpN").textContent = post.length? `${post.length} zips, uno por póster, ${kb(post.reduce((s,z)=>s+z.kb,0))} en total` : "";
+  $("zpList").innerHTML = post.map(z=>{ const n=+z.nombre.replace(/\D/g,""), p=ANT.find(a=>a.n===n); return `<li><a ${z.url?`href="${z.url}"`:""}>${esc(z.nombre)}${p?` · ${esc(p.autores||"")}`:""}</a><span>${kb(z.kb)}</span></li>`; }).join("");
+}
+
+// ---------- código y datos (carpeta 3) ----------
+const PASOS = {
+  "01_extraccion_api.py":["Extracción por API","BCRPData (cobre, oro y tipo de cambio) y Yahoo Finance (9 acciones).","datos_crudos/api_*.csv y .json"],
+  "02_scraping_web.py":["Descarga programática de la SMV","Estados financieros individuales trimestrales de 17 mineras, vigentes y retiradas; guarda cada página HTML.","datos_crudos/smv_html/ y datos_crudos_2024200493L.csv"],
+  "03_limpieza_datos.py":["Limpieza y construcción del panel","Une las fuentes, homologa cuentas pre y post NIIF, calcula DuPont y marca la calidad.","datos_procesados/datos_procesados_2024200493L.csv"],
+  "04_analisis.py":["Análisis econométrico","Descriptivos, Shapley, efectos fijos con Driscoll-Kraay, Granger, robustez y Monte Carlo.","salidas/tabla01–28, figura01–15, resultados_clave.json"],
+  "05_dashboard.py":["Este sitio","Une la base, los resultados y el contenido de las tres carpetas en un HTML.","salidas/dashboard_apalancamiento.html"],
+  "06_recursos_dashboard.py":["Recursos del sitio","Lee los PDF de la carpeta N.º 1 y los zips de la N.º 2 (textos, miniaturas y LEEME).","salidas/dashboard_recursos/"]
+};
+function codigo(){
+  const inv = CON.inventario||[], n3 = inv.find(c=>/^Nº 3/.test(c.carpeta));
+  $("cKpi").innerHTML = [["Observaciones","1489","empresa-trimestre"],["Mineras","17","13 vigentes, 4 retiradas"],["Columnas","47","ver diccionario"],["Páginas SMV",n3?String(n3.html_smv):"1490","HTML originales"],["Scripts",String(A.scripts.length),"Python 3.13"]].map(k=>`<div class="kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="c">${k[2]}</div></div>`).join("");
+  $("steps").innerHTML = A.scripts.map(s=>{ const p=PASOS[s.f]||[s.f,"",""]; return `<div class="step"><div class="sn">${s.f.slice(0,2)}</div><div><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p><div class="io">→ <code>${esc(p[2])}</code></div></div><a class="lbtn" href="${s.u}" target="_blank">${esc(s.f)} · ${s.lineas} líneas</a></div>`; }).join("") +
+    `<div class="btnrow"><a class="lbtn dark" href="${A.rutas.datos}" download>Base de datos CSV ↓</a><a class="lbtn" href="${A.rutas.readme}" target="_blank">README.md</a><a class="lbtn" href="${A.rutas.dicc}" target="_blank">Diccionario</a><a class="lbtn" href="${A.rutas.req}" target="_blank">requirements.txt</a><a class="lbtn" href="${A.rutas.log}" target="_blank">log_ejecucion.txt</a></div>`;
+  const tf = A.tablas.find(t=>/tabla26/.test(t.id)), ta = A.tablas.find(t=>/tabla05/.test(t.id));
+  $("fuentes").innerHTML = tf? tf.rows.map(r=>`<div class="mrow" style="display:block"><b style="font-family:Georgia;font-weight:400;font-size:16px">${esc(r[0])}</b> <span class="ltag">${esc(r[1])}</span><div style="margin-top:4px;color:var(--ink)">${esc(r[2])}</div><div>${esc(r[4])} · consulta: ${esc(r[5])}</div><div style="overflow-wrap:anywhere"><a href="${esc(r[3])}" target="_blank" rel="noopener" style="color:var(--cu)">${esc(r[3])}</a></div></div>`).join("") : "";
+  $("audit").innerHTML = ta? ta.rows.map(r=>`<div class="mrow">${esc(r[0])}<b>${esc(r[1])}</b></div>`).join("") : "";
+  $("docReadme").innerHTML = A.docs["README.md"]||""; $("docDicc").innerHTML = A.docs["diccionario_variables.md"]||"";
+  $("inv").innerHTML = inv.map(c=>{
+    const grupos = {}; c.archivos.forEach(a=>{ const k=a.r.includes("/")? a.r.split("/")[0] : "(raíz)"; (grupos[k]=grupos[k]||[]).push(a); });
+    const tot = c.archivos.reduce((s,a)=>s+a.kb,0);
+    return `<div class="box"><div class="kick">${esc(c.carpeta.split(" - ")[0])}</div><h3>${esc(c.carpeta.replace(/^Nº \d+ /,"").replace(/ - .*$/,""))}</h3><div class="big">${c.archivos.length+c.html_smv}</div><div class="count">archivos · ${kb(tot)}${c.html_smv?` · incluye ${c.html_smv} páginas HTML de la SMV`:""}</div>` +
+      Object.entries(grupos).map(([g,as])=>`<details><summary>${esc(g.replace(/ - Nils Georgia Chavez Vilchez$/,""))} <span>(${as.length})</span></summary><ul class="flist">${as.map(a=>`<li><a href="${a.u}" target="_blank">${esc(a.r.slice(g==="(raíz)"?0:g.length+1).replace(/ - Nils Georgia Chavez Vilchez/g,""))}</a><span>${kb(a.kb)}</span></li>`).join("")}</ul></details>`).join("") + `</div>`;
+  }).join("");
+}
+
 // ---------- render y rutas ----------
 function render(){
   document.querySelectorAll("[data-f]").forEach(s=>{ s.value = st[s.dataset.f]; });
@@ -679,22 +1303,31 @@ function render(){
   }
   if(pg==="estructura"){ estructura(); dispersion($("figSc")); }
   if(pg==="empresas") tabla();
+  if(pg==="investigacion"){ if(!$("spanel").innerHTML){ panel(); paginas(); } rueda(); }
+  if(pg==="antecedentes") antecedentes();
+  if(pg==="productos") productos();
+  if(pg==="figuras") figTab();
+  if(pg==="desarrollo") desarrollo();
+  if(pg==="codigo") codigo();
 }
-const PAGES = ["inicio","mapa","evolucion","dupont","estructura","hipotesis","empresas","acerca"];
+const PAGES = ["inicio","investigacion","antecedentes","productos","mapa","evolucion","dupont","estructura","hipotesis","empresas","figuras","desarrollo","codigo","acerca"];
 function ruta(){
   const h = (location.hash||"").replace(/^#\/?/,"");
   st.page = PAGES.includes(h)? h : "inicio";
   document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on", p.id==="p-"+st.page));
-  document.querySelectorAll("[data-nav]").forEach(a=>a.classList.toggle("on", a.dataset.nav===st.page));
+  const SECC = {investigacion:"investigacion",antecedentes:"investigacion",productos:"investigacion",mapa:"mapa",evolucion:"mapa",dupont:"mapa",estructura:"mapa",hipotesis:"mapa",empresas:"mapa",figuras:"figuras",desarrollo:"figuras",codigo:"figuras"};
+  document.querySelectorAll("[data-nav]").forEach(a=>a.classList.toggle("on", a.dataset.nav===(SECC[st.page]||st.page)));
   window.scrollTo(0,0); render();
 }
-$("cards").innerHTML = TILES.map(t=>`<a class="tile" href="#${t[0]}">${tileArt(t[0])}<div class="tt"><span>${t[1]}<small>${t[2]}</small></span><span class="arrow">→</span></div></a>`).join("");
+$("cardsInv").innerHTML = TILES_INV.map(t=>tileHtml(...t)).join("");
+$("cardsPan").innerHTML = TILES.map(t=>tileHtml(t[0],t[1],t[2],tileArt(t[0]))).join("");
+$("cardsArc").innerHTML = TILES_ARC.map(t=>tileHtml(...t)).join("");
 $("legGrp").innerHTML = Object.entries(GCOL).map(([g,c])=>`<span><b style="background:${c}"></b>${g}</span>`).join("");
 estaticos();
 window.addEventListener("hashchange", ruta);
 ruta();
 const ro = new ResizeObserver(ents => ents.forEach(en => en.target._draw && en.target._draw()));
-document.querySelectorAll(".fig,.mapwrap").forEach(el => ro.observe(el));
+document.querySelectorAll(".fig,.mapwrap,.wheel").forEach(el => ro.observe(el));
 }
 </script>
 </body>
@@ -722,6 +1355,7 @@ def main():
             .replace("__FILAS__", js(filas))
             .replace("__MACRO__", js(macro))
             .replace("__RESULTADOS__", js(res))
+            .replace("__ARCHIVOS__", js(preparar_archivos()))
             .replace("__REPO__", REPO)
             .replace("__NBASE__", str(res["n_base"]))
             .replace("__CORR_CU__", f'{res["corr"]["pearson_roe_cobre"]:.3f} / {res["corr"]["spearman_roe_cobre"]:.3f}'.replace(".", ","))
